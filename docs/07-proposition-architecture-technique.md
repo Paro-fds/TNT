@@ -33,24 +33,25 @@ Les accès à la base resteraient côté serveur. Une couche d’accès aux donn
 
 Les trois rôles sont des rôles **dans le projet**, conservés dans l’association entre utilisateur et projet : responsable, membre, encadreur. Ils ne doivent pas devenir des privilèges d’administration globaux du fournisseur d’authentification.
 
-## Authentification : recommandation et condition restante
+## Authentification : Better Auth retenu
 
 Le responsable du projet créera les comptes. Je recommande Better Auth pour l’authentification et les sessions, avec autorisations métier maintenues dans l’application et vérifiées côté serveur. Next.js recommande l’usage d’une bibliothèque d’authentification pour réduire le travail de sécurité et de gestion de session. Le plugin username de Better Auth ajoute une connexion par nom d’utilisateur au flux courriel/mot de passe, mais l’inscription requiert quand même un courriel.
 
-**Condition avant l’implémentation :** confirmer que chaque membre et l’encadreur peuvent disposer d’un courriel unique. N’inventer ni adresse ni mot de passe.
+**Condition remplie :** chaque membre et l’encadreur disposent d’un courriel unique. Better Auth est retenu, en courriel et mot de passe.
 
-- **Courriels disponibles :** provisionnement des comptes par le responsable via une opération serveur protégée ; nom d’utilisateur possible en plus du courriel.
-- **Pas de courriels disponibles :** ne pas détourner Better Auth avec des adresses factices ; comparer et valider une solution adaptée à des comptes username/mot de passe avant tout développement d’authentification.
+- Inscription publique désactivée ; le responsable crée les comptes via une opération serveur protégée.
+- Mot de passe temporaire remis en main propre ; un indicateur `must_change_password` impose son changement à la première connexion.
+- Aucun service d’envoi de courriel n’est nécessaire dans le MVP.
 
-La procédure de remise initiale des accès et de récupération reste à définir. Aucun mot de passe en clair ne sera conservé ou affiché.
+La procédure de récupération en cas d’oubli reste à confirmer. Aucun mot de passe en clair ne sera conservé ni affiché après la création du compte.
 
 ## Questions techniques restantes
 
 1. ORM Drizzle et migrations SQL versionnées retenus comme recommandation d’architecture.
 2. Pilote initial recommandé : Neon WebSocket pour prendre en charge les transactions interactives nécessaires aux opérations multi-tables.
-3. Valider la disponibilité des courriels avant d’arrêter l’authentification ; Better Auth est le choix recommandé si ces courriels sont disponibles.
-4. Fixer la procédure initiale de remise des accès et de récupération.
-5. Valider le modèle métier proposé dans [08-proposition-modele-metier.md](08-proposition-modele-metier.md) avant de définir le schéma de données.
+3. Better Auth retenu (courriels uniques confirmés) ; remise des accès par mot de passe temporaire.
+4. Fixer la procédure de récupération en cas d’oubli de mot de passe.
+5. Valider le schéma proposé dans [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant de créer les migrations.
 
 ## Références officielles consultées
 

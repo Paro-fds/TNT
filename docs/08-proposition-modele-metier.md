@@ -1,6 +1,6 @@
 # Proposition de modèle métier
 
-> Brouillon de conception à valider. Ce document ne décrit pas encore un schéma SQL et n’autorise pas la création de tables ou de migrations.
+> Modèle validé par le groupe comme base du schéma de données. Sa traduction en tables est proposée dans [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md), à valider avant toute migration.
 
 ## Principes
 
@@ -45,7 +45,7 @@ Projet ──< Participations >── Personnes
                   └──< Commentaires
 ```
 
-La relation entre tâches, exigences et livrables est une proposition de traçabilité. Elle ne définit pas à elle seule qu’une exigence est satisfaite : cette règle reste à choisir par le groupe.
+La relation entre tâches et exigences sert à la traçabilité. Une exigence est satisfaite lorsque les livrables qui lui sont liés (au moins un) sont tous approuvés par l’encadreur ; les tâches n’interviennent pas dans ce calcul.
 
 ## Questions avant le schéma de données
 

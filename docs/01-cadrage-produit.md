@@ -39,7 +39,9 @@ Le brief indique Skin-Paolatchi Dorfilus, Joas Guerrier, Valcin Vaillant et Widm
 - Les commentaires sont permis sur tâches, livrables et jalons.
 - Les semaines restent relatives jusqu’à communication de la date de démarrage. Si le démarrage est retardé, seules les semaines de marge S19–S24 sont réduites.
 - Les livrables attendus, soumissions et décisions de revue sont des éléments distincts ; l’historique des soumissions et évaluations est conservé.
-- Le groupe préfère un pourcentage d’exigences satisfaites sur 9, avec le compte affiché. Ne pas calculer de taux réel avant validation de la règle de satisfaction.
+- Une exigence est satisfaite lorsque les livrables qui lui sont liés (au moins un) sont tous approuvés par l’encadreur. L’avancement est le pourcentage d’exigences satisfaites sur 9, affiché avec le compte.
+- Un membre affecté ou le responsable peut bloquer et débloquer une tâche avec un motif ; un refus de clôture renvoie la tâche « En cours » avec un commentaire obligatoire.
+- Le responsable crée les comptes avec un mot de passe temporaire remis en main propre, à changer à la première connexion.
 
 ## Données sources et limites
 
@@ -47,4 +49,4 @@ Le calendrier détaillé et la répartition des responsabilités sont transcrits
 
 ## Architecture envisagée
 
-Choix technique approuvé comme orientation : **Next.js, TypeScript, PostgreSQL sur Neon et déploiement Vercel**. Architecture : monolithe modulaire, avec séparation raisonnable du domaine, des cas d’usage, de la persistance et de la présentation. Le frontend peut suivre les principes FSD sans surcouche inutile. Les détails ORM, authentification, API, connexion/pooling et migrations restent à préciser dans [02-decisions-et-questions.md](02-decisions-et-questions.md).
+Choix technique approuvé comme orientation : **Next.js, TypeScript, PostgreSQL sur Neon et déploiement Vercel**. Architecture : monolithe modulaire, avec séparation raisonnable du domaine, des cas d’usage, de la persistance et de la présentation. Le frontend peut suivre les principes FSD sans surcouche inutile. Les choix ORM, authentification et pilote sont dans [07-proposition-architecture-technique.md](07-proposition-architecture-technique.md) ; le schéma proposé est dans [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md).

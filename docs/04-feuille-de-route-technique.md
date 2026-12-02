@@ -6,7 +6,7 @@ La première tranche fournit le socle visuel : App Router Next.js/TypeScript, ta
 
 ## Étape 1 — Fermer les décisions métier
 
-Répondre aux questions de [02-decisions-et-questions.md](02-decisions-et-questions.md), notamment transitions du statut Bloquée, critère de satisfaction des exigences, accès aux comptes, phases et référence juridique.
+Fait pour les comptes et l’accès initial, le statut Bloquée et le refus de clôture, le critère de satisfaction des exigences et le modèle métier. Restent ouverts : récupération d’accès, phases, référence juridique, suites d’un rejet de livrable (voir [02-decisions-et-questions.md](02-decisions-et-questions.md)).
 
 ## Étape 2 — Valider l’architecture détaillée
 
@@ -14,14 +14,14 @@ Répondre aux questions de [02-decisions-et-questions.md](02-decisions-et-questi
 - Backend organisé autour du domaine et des cas d’usage, avec adaptateurs de persistance et routes de présentation.
 - Frontend inspiré de FSD : app, pages, widgets, features, entities et shared selon les besoins réels.
 - PostgreSQL sur Neon avec Drizzle et migrations SQL versionnées recommandés ; pilote WebSocket recommandé pour les opérations multi-tables transactionnelles.
-- Better Auth recommandé si chaque personne peut disposer d’un courriel unique ; le responsable créera les comptes. La disponibilité des courriels et la remise des accès restent à confirmer.
+- Better Auth retenu (courriels uniques confirmés) ; le responsable crée les comptes avec un mot de passe temporaire à changer à la première connexion.
 - Autorisations vérifiées côté serveur ; aucune logique de permission ne repose seulement sur l’interface.
 
 ## Étape 3 — Modèle métier et données initiales
 
 Valider le modèle métier avant de définir les relations entre projet, membres, exigences, semaines, activités, tâches, affectations, dépendances, livrables, soumissions, revues, commentaires, jalons et journal d’activité. Ajouter les contraintes d’intégrité et initialiser les données à partir de [05-calendrier-projet.md](05-calendrier-projet.md).
 
-Un premier brouillon métier, sans choix SQL ni migration, est consigné dans [08-proposition-modele-metier.md](08-proposition-modele-metier.md). Il doit être validé avant de réaliser cette étape.
+Le modèle métier [08-proposition-modele-metier.md](08-proposition-modele-metier.md) est validé. Le schéma proposé est dans [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) et doit être validé avant la création des migrations.
 
 ## Étape 4 — Livraison progressive
 

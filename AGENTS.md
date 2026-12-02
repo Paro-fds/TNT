@@ -15,7 +15,8 @@ Avant toute modification, lire les documents de cadrage dans `docs/`, examiner l
 - `docs/05-calendrier-projet.md` : exigences E1–E9, tâches détaillées S1–S18 par membre, marge S19–S24, jalons et risques.
 - `docs/06-direction-visuelle.md` : identité et illustrations approuvées.
 - `docs/07-proposition-architecture-technique.md` : proposition Drizzle/Neon, organisation modulaire et choix d’authentification à valider.
-- `docs/08-proposition-modele-metier.md` : brouillon des entités et relations métier ; à valider avant schéma SQL ou migrations.
+- `docs/08-proposition-modele-metier.md` : entités et relations métier, validées comme base du schéma.
+- `docs/09-proposition-schema-donnees.md` : schéma de données proposé (tables Drizzle) ; à valider avant toute migration.
 - Les documents sources fournis sont `PROJECT_BRIEF_CODEX.md`, `plan de travail PFE.docx` et `plan_de_travail_pfe.md` dans le dossier Téléchargements de l’utilisateur. Le Markdown et le Word du plan de travail concordent sur les informations métier examinées.
 
 Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, états réels du projet, données de couverture radio ou références juridiques validées. Le groupe communiquera la date de démarrage ultérieurement. Le plan cite le CIMTN et un décret daté du 26 mars 2026 ; vérifier la référence officielle avant de la présenter comme validée.
@@ -24,17 +25,19 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 
 - Un seul projet dans le MVP ; aucun multi-tenant, facturation ou stockage de fichiers pour l’instant.
 - Rôles : responsable du projet, membres et encadreur. Un seul rôle de responsable, sans rôle admin distinct.
-- Les livrables peuvent être confiés à plusieurs membres ; le responsable du projet crée les comptes. La procédure de remise des accès et la disponibilité des courriels restent à confirmer.
-- Le groupe préfère un avancement en pourcentage ; recommandation : exigences satisfaites sur 9, avec le compte visible. Ne pas calculer de valeur réelle avant validation de la règle de satisfaction.
+- Les livrables peuvent être confiés à plusieurs membres ; le responsable du projet crée les comptes.
+- Chaque membre et l’encadreur ont un courriel unique. Le responsable crée chaque compte avec un mot de passe temporaire remis en main propre, à changer à la première connexion ; pas d’envoi de courriel. Better Auth (courriel/mot de passe) est retenu.
+- Une exigence est satisfaite lorsque les livrables qui lui sont liés (au moins un) sont tous approuvés par l’encadreur. Cet état est calculé, jamais stocké ni saisi. L’avancement = exigences satisfaites / 9, en pourcentage avec le compte visible.
 - Tous les membres voient toutes les tâches ; ils ne modifient que les tâches qui leur sont affectées.
 - Une tâche peut être attribuée à plusieurs membres.
 - Le responsable crée, modifie et supprime les tâches, gère les semaines et activités, et approuve les tâches soumises comme terminées.
-- Cycle de tâche proposé : À faire → En cours → En révision → Terminée, avec un état Bloquée.
+- Cycle de tâche : À faire → En cours → En révision → Terminée, avec un état Bloquée. Un membre affecté ou le responsable peut bloquer/débloquer avec un motif. Un refus de clôture renvoie la tâche « En cours » avec un commentaire obligatoire.
+- Le modèle métier de `docs/08` est validé ; le schéma de `docs/09` attend validation avant migrations.
 - Les commentaires sont autorisés sur les tâches, livrables et jalons.
 - L’encadreur supervise les livrables et ne gère pas la planification.
 - Les soumissions sans fichier contiennent un titre, un commentaire et un lien externe facultatif. Après une demande de correction, le livrable retourne en cours ; l’historique des revues reste conservé.
 - Les semaines restent relatives S1–S24 jusqu’à ce que le groupe donne la date de démarrage. Si le début est retardé, seules S19–S24 se réduisent.
-- Orientation technique approuvée : Next.js, TypeScript, PostgreSQL/Neon, Vercel, monolithe modulaire. Recommandation retenue pour conception : Drizzle ORM, migrations SQL versionnées, pilote Neon WebSocket pour les transactions multi-tables ; Better Auth reste conditionnel à la disponibilité de courriels uniques.
+- Orientation technique approuvée : Next.js, TypeScript, PostgreSQL/Neon, Vercel, monolithe modulaire. Drizzle ORM, migrations SQL versionnées, pilote Neon WebSocket pour les transactions multi-tables, Better Auth.
 - Direction visuelle approuvée : interface épurée en français, palette claire bleu nuit/turquoise, symbole d’ondes radio qui deviennent des nœuds de réseau, illustrations vectorielles cohérentes pour les espaces du produit.
 
 ## État actuel du dépôt
@@ -52,27 +55,26 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 - La page `/revues` est dans `src/app/revues/page.tsx` et tire ses quatre rencontres des semaines avec jalon dans `projectWeeks`. Il s’agit du calendrier prévu, pas de l’historique réel des revues ; aucune date ni décision n’est préremplie.
 - La page `/equipe` est dans `src/app/equipe/page.tsx`, avec les noms et responsabilités source importés de `src/entities/project/model/team.ts`. Les comptes et courriels restent inconnus ; Widmaken Louis est orthographié conformément au brief et au plan Markdown.
 - La page `/projet` est dans `src/app/projet/page.tsx`, avec les données de contexte et risques fournies par `src/entities/project/model/overview.ts`. Le nombre de stations est présenté comme une estimation du plan ; les références réglementaires restent à confirmer.
+- Persistance (non encore branchée aux pages) : schéma Drizzle dans `src/server/db/schema.ts` (tables Better Auth + tables métier de `docs/09`), connexion Neon WebSocket dans `src/server/db/client.ts`, initialisation idempotente du plan dans `src/server/db/seed.ts`, configuration `drizzle.config.ts`. Projet Vercel `suivi-pfe-tnt` lié (`.vercel/`), base Neon `suivi-pfe-tnt-db` (plan gratuit, région iad1) connectée par l’intégration Marketplace. Migration `drizzle/0000_initial.sql` appliquée et données du plan initialisées (1 projet, 24 semaines, 72 responsabilités, 4 jalons, 9 exigences, 9 livrables). Scripts : `npm run db:generate`, `db:migrate`, `db:seed`. Variables récupérées par `vercel env pull .env.local` (`DATABASE_URL`, `DATABASE_URL_UNPOOLED` pour les migrations) ; les variables `NEON_AUTH_*` ajoutées par l’intégration ne sont pas utilisées (Better Auth retenu).
+- Better Auth n’est pas encore installé : ses tables sont écrites à la main dans le schéma ; la configuration de l’authentification est la prochaine tranche.
 - Les illustrations par espace sont dans `src/components/illustrations.tsx`.
 - Le respect de `prefers-reduced-motion` est appliqué dans `src/app/globals.css`.
 - `src/components/project-progress-visual.tsx` contient une démonstration interactive : neuf nœuds E1–E9, une impulsion animée et un pourcentage local fondé sur le nombre de nœuds simulés comme satisfaits.
 - Cette démonstration est locale et non enregistrée. Elle n’est pas reliée à des données réelles. Ne la présentez pas comme l’avancement effectif du groupe.
-- La règle qui détermine qu’une exigence est satisfaite n’est pas encore choisie ; aucune déduction automatique à partir des tâches ou livrables ne doit être ajoutée sans validation.
+- La règle de satisfaction est validée (livrables liés approuvés), mais la démonstration reste locale tant que la persistance n’existe pas ; ne jamais déduire la satisfaction des tâches.
 - `package.json` et `package-lock.json` sont présents. L’installation npm s’est achevée avec succès (338 paquets ; 0 vulnérabilité rapportée). Les versions installées vues lors du dernier inventaire étaient Next.js 16.4.6, React 19.3.1 et ESLint 10.16.0.
 - Démarrage local : `npm run dev` (après installation `npm install`). Le build et le lint n’ont pas été exécutés dans cette session.
 - La documentation est dans `docs/`. Mettre à jour les documents concernés quand une décision produit change.
 
 ## Questions ouvertes à garder visibles
 
-1. Comment le responsable remet-il les accès initiaux et gère-t-il la récupération ? Les courriels uniques disponibles ?
-2. Valider la formule d’avancement proposée : exigences satisfaites sur 9, chacune comptée de façon égale ; définir auparavant la règle de satisfaction.
-3. Comment le responsable refuse-t-il une tâche soumise comme terminée, et qui peut marquer/débloquer une tâche bloquée ?
-4. Quand une exigence devient-elle satisfaite : selon les tâches approuvées, un livrable approuvé, une validation collective, ou une action manuelle ?
-5. Quels regroupements de semaines en phases le groupe souhaite-t-il ? Ne pas les inventer.
-6. Valider l’authentification (Better Auth recommandé si courriels uniques disponibles) et confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
-7. Vérifier la référence officielle du décret cité par le plan de travail.
-8. Le plan de travail mentionne des contributions connexes aux exigences en S3/S7 en plus des semaines principales listées dans son tableau de couverture ; garder cette distinction visible plutôt que de fusionner les deux calendriers.
-9. Valider le brouillon des entités et relations dans `docs/08-proposition-modele-metier.md` avant de créer le schéma de données.
-10. Valider la procédure de remise des accès aux comptes créés par le responsable.
+1. Récupération d’accès en cas d’oubli de mot de passe, y compris pour le responsable.
+2. Quels regroupements de semaines en phases le groupe souhaite-t-il ? Ne pas les inventer.
+3. Vérifier la référence officielle du décret cité par le plan de travail.
+4. Le plan mentionne des contributions connexes aux exigences en S3/S7 en plus des semaines principales ; garder cette distinction visible.
+5. Que se passe-t-il après le rejet d’un livrable (nouvelle soumission possible ?) et une exigence satisfaite le reste-t-elle pendant une nouvelle soumission ?
+6. Confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
+7. Valider le schéma `docs/09`, dont : initialiser un livrable par exigence, statut des livrables hebdomadaires, unité de la durée estimée.
 
 ## Principes de réalisation
 
