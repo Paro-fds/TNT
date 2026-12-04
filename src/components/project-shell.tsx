@@ -28,6 +28,7 @@ export function SidebarIcon({ kind }: { kind: string }) {
     deliverables: <><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h6"/></>,
     reviews: <><path d="M4 5.5h16v11H11l-4 4v-4H4z"/><path d="m8 11 2.5 2.5L16 8"/></>,
     team: <><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM16 5.5a3 3 0 0 1 0 5.8m1.5 3.1a5 5 0 0 1 3 4.6V20h-3"/></>,
+    phases: <><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h3a2 2 0 0 1 2 2v2M14 12h3a2 2 0 0 1 2 2v2"/></>,
     project: <><path d="M4 6.5 12 3l8 3.5v11L12 21l-8-3.5z"/><path d="m4 6.5 8 3.7 8-3.7M12 10.2V21m-4-6.8 2 1m6-1-2 1"/></>,
   };
 
@@ -41,6 +42,7 @@ export function SidebarIcon({ kind }: { kind: string }) {
 const navigation = [
   { label: "Vue d’ensemble", href: "/", icon: "overview" },
   { label: "Fiche projet", href: "/projet", icon: "project" },
+  { label: "Gestion de projet", href: "/gestion-projet", icon: "phases" },
   { label: "Équipe", href: "/equipe", icon: "team" },
   { label: "Planification", href: "/planification", icon: "plan" },
   { label: "Tâches", href: "/taches", icon: "tasks" },

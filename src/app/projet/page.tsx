@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
+import { projectStatement } from "@/entities/management/model/statement";
 import { projectOverview } from "@/entities/project/model/overview";
 
 export default function ProjectPage() {
@@ -19,6 +21,34 @@ export default function ProjectPage() {
           <h2>{projectOverview.title}</h2>
           <p>{projectOverview.summary}</p>
         </article>
+
+        <section aria-labelledby="enonce-title" className="pm-statement" id="enonce">
+          <header>
+            <div>
+              <p className="section-kicker">ÉNONCÉ OFFICIEL</p>
+              <h2 id="enonce-title">{projectStatement.subject}</h2>
+              <p>{projectStatement.issuer} · {projectStatement.program}</p>
+            </div>
+            <dl>
+              <div><dt>Encadrement</dt><dd>{projectStatement.coordinator}</dd></div>
+              <div><dt>Délai</dt><dd>{projectStatement.deadline}</dd></div>
+            </dl>
+          </header>
+          <div className="pm-statement-body">
+            <div>
+              <p className="pm-subtitle">Contexte et problématique</p>
+              <ul className="pm-bullets">{projectStatement.context.map((item) => <li key={item}>{item}</li>)}</ul>
+              <p className="pm-statement-problem">{projectStatement.problem}</p>
+            </div>
+            <div>
+              <p className="pm-subtitle">Cahier des charges</p>
+              <ol className="pm-spec-list">
+                {projectStatement.specification.map((item) => <li key={item.ref}><Link href="/exigences">{item.ref}</Link><p>{item.text}</p></li>)}
+              </ol>
+            </div>
+          </div>
+          <p className="pm-note">{projectStatement.deadlineNote} La conduite du projet est détaillée dans <Link href="/gestion-projet">Gestion de projet</Link>.</p>
+        </section>
 
         <section aria-label="Repères du projet" className="project-fact-grid">
           <article><span>ZONE D’ÉTUDE</span><strong>{projectOverview.zone}</strong></article>
