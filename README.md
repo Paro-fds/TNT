@@ -36,3 +36,6 @@ Le dépôt contient le cadrage fonctionnel dans `docs/`, un tableau de bord avec
 - `docs/07-proposition-architecture-technique.md` : choix techniques (Drizzle, Neon, Better Auth).
 - `docs/08-proposition-modele-metier.md` : modèle métier validé.
 - `docs/09-proposition-schema-donnees.md` : schéma de données proposé, à valider.
+- `docs/10-enonce-du-projet.md` : énoncé officiel du projet de sortie (titre, cahier des charges, délai).
+- `docs/11-phase-1-prealable-et-demarrage.md` : étude d’opportunité et de viabilité, business plan.
+- `docs/12-phase-2-definition.md` : définition du projet de migration (acteurs, objectifs, standards, WBS, budget, dépendances, risques).

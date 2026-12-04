@@ -30,7 +30,7 @@
 
 1. **Récupération d’accès :** en cas d’oubli de mot de passe, le responsable attribue-t-il un nouveau mot de passe temporaire ? Qui réinitialise le compte du responsable lui-même ?
 2. **Phases :** le regroupement des semaines en phases n’est pas encore défini. Aucune phase officielle ne sera préremplie avant validation.
-3. **Référence juridique :** confirmer la référence officielle et le statut du décret du 26 mars 2026 cité dans le plan avant de l’utiliser comme donnée validée.
+3. **Référence juridique :** confirmer la référence officielle et le statut du décret avant de l’utiliser comme donnée validée. Le plan le date du 26 mars 2026, l’énoncé officiel (`docs/10`) du 31 mars 2026 ; l’extinction de l’analogique est annoncée par la presse pour le 30 septembre 2027.
 4. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
 5. **Rejet d’un livrable :** que se passe-t-il après un rejet (et non une demande de correction) : le livrable peut-il être soumis à nouveau ?
 6. **Exigence déjà satisfaite :** si un livrable approuvé reçoit plus tard une nouvelle soumission, l’exigence liée reste-t-elle satisfaite jusqu’à la nouvelle décision ?

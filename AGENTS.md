@@ -17,9 +17,11 @@ Avant toute modification, lire les documents de cadrage dans `docs/`, examiner l
 - `docs/07-proposition-architecture-technique.md` : proposition Drizzle/Neon, organisation modulaire et choix d’authentification à valider.
 - `docs/08-proposition-modele-metier.md` : entités et relations métier, validées comme base du schéma.
 - `docs/09-proposition-schema-donnees.md` : schéma de données proposé (tables Drizzle) ; à valider avant toute migration.
+- `docs/10-enonce-du-projet.md` : énoncé officiel du projet de sortie (lettre d’assignation) : titre, cahier des charges (E1–E9), délai de six mois.
+- `docs/11-phase-1-prealable-et-demarrage.md` et `docs/12-phase-2-definition.md` : documents de gestion de projet des phases 1 et 2 (le groupe suit six phases : préalable et démarrage, définition, planification, exécution et suivi, recette et mise en exploitation, évaluation). Ce sont des documents de travail ; leurs propositions (WBS, risques, parties prenantes) ne sont pas des données officielles.
 - Les documents sources fournis sont `PROJECT_BRIEF_CODEX.md`, `plan de travail PFE.docx` et `plan_de_travail_pfe.md` dans le dossier Téléchargements de l’utilisateur. Le Markdown et le Word du plan de travail concordent sur les informations métier examinées.
 
-Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, états réels du projet, données de couverture radio ou références juridiques validées. Le groupe communiquera la date de démarrage ultérieurement. Le plan cite le CIMTN et un décret daté du 26 mars 2026 ; vérifier la référence officielle avant de la présenter comme validée.
+Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, états réels du projet, données de couverture radio ou références juridiques validées. Le groupe communiquera la date de démarrage ultérieurement. Le plan cite le CIMTN et un décret daté du 26 mars 2026 ; l’énoncé officiel et une source de presse le datent du 31 mars 2026. Vérifier la date et le numéro du *Moniteur* avant de présenter la référence comme validée.
 
 ## Décisions utilisateur validées
 
