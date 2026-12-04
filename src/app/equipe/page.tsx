@@ -1,8 +1,27 @@
+import { eq } from "drizzle-orm";
+import { AccountManager, type AccountRow } from "@/components/account-manager";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
 import { milestoneWeeks } from "@/entities/planning/model/plan";
 import { advisor, groupPractices, projectMembers } from "@/entities/project/model/team";
+import { requireMember } from "@/server/auth/session";
+import { getDb } from "@/server/db";
+import { projectMember, user } from "@/server/db/schema";
+import { canManageAccounts, roleLabels } from "@/server/domain/permissions";
 
-export default function TeamPage() {
+/** Comptes du projet, lus seulement pour le responsable. */
+async function loadAccounts(projectId: string): Promise<AccountRow[]> {
+  const rows = await getDb()
+    .select({ memberId: projectMember.id, name: user.name, email: user.email, role: projectMember.role, planRef: projectMember.planRef, pending: user.mustChangePassword })
+    .from(projectMember)
+    .innerJoin(user, eq(user.id, projectMember.userId))
+    .where(eq(projectMember.projectId, projectId))
+    .orderBy(projectMember.role, projectMember.planRef, user.name);
+  return rows.map(({ role, ...row }) => ({ ...row, roleLabel: roleLabels[role] }));
+}
+
+export default async function TeamPage() {
+  const member = await requireMember();
+  const accounts = canManageAccounts(member.role) ? await loadAccounts(member.projectId) : null;
   return (
     <ProjectShell currentPage="Équipe">
       <section className="team-page">
@@ -42,7 +61,8 @@ export default function TeamPage() {
           </article>
         </section>
 
-        <p className="team-note">Les comptes utilisateurs, adresses électroniques et identifiants ne sont pas encore définis.</p>
+        {accounts && <AccountManager accounts={accounts} planMembers={projectMembers.map(({ role, name, initials }) => ({ role, name, initials }))} />}
+        {!accounts && <p className="team-note">Les comptes sont créés par le responsable du projet.</p>}
         <PageFooter />
       </section>
     </ProjectShell>

@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { signOut } from "@/app/connexion/actions";
 import { projectMembers } from "@/entities/project/model/team";
+import { requireMember } from "@/server/auth/session";
+import { roleLabels } from "@/server/domain/permissions";
 
 type ProjectShellProps = {
   children: ReactNode;
@@ -51,7 +54,9 @@ const navigation = [
   { label: "Revues", href: "/revues", icon: "reviews" },
 ];
 
-export function ProjectShell({ children, currentPage }: ProjectShellProps) {
+/** Cadre des pages du projet : exige une personne connectée, membre du projet, à chaque rendu. */
+export async function ProjectShell({ children, currentPage }: ProjectShellProps) {
+  const member = await requireMember();
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -87,8 +92,13 @@ export function ProjectShell({ children, currentPage }: ProjectShellProps) {
         <header className="topbar">
           <div className="breadcrumb"><span>Projet</span><span className="crumb-separator">/</span><strong>{currentPage}</strong></div>
           <div className="topbar-right">
-            <span className="topbar-label">Espace collaboratif</span>
-            <div aria-label={`Groupe de ${projectMembers.length} étudiants`} className="avatar-stack">{projectMembers.map((member) => <span key={member.role} title={member.name}>{member.initials}</span>)}</div>
+            <div aria-label={`Groupe de ${projectMembers.length} étudiants`} className="avatar-stack">{projectMembers.map((item) => <span key={item.role} title={item.name}>{item.initials}</span>)}</div>
+            <div className="topbar-user">
+              <span aria-hidden="true" className="topbar-user-avatar">{member.initials}</span>
+              <span className="topbar-user-copy"><strong>{member.name}</strong><small>{roleLabels[member.role]}</small></span>
+              <Link className="topbar-user-link" href="/changer-mot-de-passe">Mot de passe</Link>
+              <form action={signOut}><button className="topbar-signout" type="submit">Se déconnecter</button></form>
+            </div>
           </div>
         </header>
         <div className="page-content">{children}</div>

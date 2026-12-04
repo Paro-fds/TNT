@@ -19,11 +19,21 @@ Ouvrir ensuite [http://localhost:3000](http://localhost:3000).
 2. Appliquer les migrations : `npm run db:migrate`.
 3. Initialiser les données du plan : `npm run db:seed` (relançable sans doublons).
 
+## Premier accès
+
+Aucun compte n’existe au départ. Le responsable du projet crée le sien une seule fois :
+
+```bash
+npm run auth:bootstrap -- --name "Prénom Nom" --email adresse@exemple.org --initials PN --plan-ref R1
+```
+
+Le mot de passe temporaire s’affiche une seule fois ; il doit être changé à la première connexion sur `/connexion`. Le responsable crée ensuite les comptes des membres et de l’encadreur depuis la page Équipe.
+
 Après une modification de `src/server/db/schema.ts`, générer une nouvelle migration avec `npm run db:generate` et la relire avant de l’appliquer.
 
 ## État actuel
 
-Le dépôt contient le cadrage fonctionnel dans `docs/`, un tableau de bord avec une démonstration locale du signal de progression, et des pages de projet, planification, exigences, tâches, livrables, revues prévues et équipe. Les informations affichées reprennent les sources fournies. Le schéma de base de données et la première migration sont prêts, mais les pages ne lisent pas encore la base ; aucun compte, authentification ou formulaire connecté n’est encore implémenté.
+Le dépôt contient le cadrage fonctionnel dans `docs/`, un tableau de bord avec une démonstration locale du signal de progression, et des pages de projet, planification, exigences, tâches, livrables, revues prévues et équipe. Les informations affichées reprennent les sources fournies. Le schéma de base de données et la première migration sont prêts, mais les pages ne lisent pas encore la base ; la connexion, le changement de mot de passe et la création de comptes par le responsable sont en place.
 
 ## Documentation
 
