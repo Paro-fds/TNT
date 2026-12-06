@@ -25,3 +25,6 @@ pnpm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 .vercel
+
+# documents Word générés (npm run docs:docx)
+/exports/

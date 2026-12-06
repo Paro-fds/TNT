@@ -49,3 +49,5 @@ Le dépôt contient le cadrage fonctionnel dans `docs/`, un tableau de bord avec
 - `docs/10-enonce-du-projet.md` : énoncé officiel du projet de sortie (titre, cahier des charges, délai).
 - `docs/11-phase-1-prealable-et-demarrage.md` : étude d’opportunité et de viabilité, business plan.
 - `docs/12-phase-2-definition.md` : définition du projet de migration (acteurs, objectifs, standards, WBS, budget, dépendances, risques).
+
+Export Word : dans l’application, les boutons « Télécharger en Word » (phases 1 et 2, énoncé sur la Fiche projet) génèrent le `.docx` à la demande à partir de `docs/10` à `docs/12`, pour les membres connectés. En local, `npm run docs:docx` produit les mêmes fichiers dans `exports/docx/` (dossier ignoré par Git) ; on peut aussi passer des fichiers : `npm run docs:docx -- docs/05-calendrier-projet.md`. Les diagrammes Mermaid deviennent des tableaux Word, les formules du texte mis en forme ; le Markdown reste la source.

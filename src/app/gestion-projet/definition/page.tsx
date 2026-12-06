@@ -35,7 +35,7 @@ export default function DefinitionPhasePage() {
   return (
     <ProjectShell currentPage="Gestion de projet">
       <section className="pm-page">
-        <PhaseHero description={phase.lead} number={2} question="Que livrer, avec qui, sous quelles contraintes ?" title="Définition du projet." />
+        <PhaseHero description={phase.lead} document="phase-2" number={2} question="Que livrer, avec qui, sous quelles contraintes ?" title="Définition du projet." />
 
         <SectionNav items={sections} label="Sections de la phase 2" />
 

@@ -1,6 +1,18 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { type SourceKey, sources } from "@/entities/management/model/sources";
+import { type WordDocumentKey, wordDownloadHref } from "@/server/documents/catalog";
+
+/** Lien de téléchargement du document Word généré à partir de docs/ (route protégée). */
+export function WordDownloadLink({ document, label = "Télécharger en Word" }: { document: WordDocumentKey; label?: string }) {
+  return (
+    <a className="pm-word-link" download href={wordDownloadHref(document)}>
+      <svg aria-hidden="true" fill="none" viewBox="0 0 24 24"><g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v5h5M12 11v6m-2.5-2.5L12 17l2.5-2.5"/></g></svg>
+      {label}
+      <span>.docx</span>
+    </a>
+  );
+}
 
 /** Sommaire de page : ancres vers chaque section, collé en haut à l’écran. */
 export function SectionNav({ items, label }: { items: { id: string; label: string }[]; label: string }) {
@@ -46,7 +58,7 @@ export function PmNote({ children }: { children: ReactNode }) {
   return <p className="pm-note">{children}</p>;
 }
 
-export function PhaseHero({ number, title, question, description }: { number: number; title: string; question: string; description: string }) {
+export function PhaseHero({ number, title, question, description, document }: { number: number; title: string; question: string; description: string; document?: WordDocumentKey }) {
   return (
     <div className="pm-hero">
       <div>
@@ -54,7 +66,10 @@ export function PhaseHero({ number, title, question, description }: { number: nu
         <h1>{title}<br/><span>{question}</span></h1>
         <p className="welcome-description">{description}</p>
       </div>
-      <Link className="pm-back-link" href="/gestion-projet">← Les six phases</Link>
+      <div className="pm-hero-actions">
+        <Link className="pm-back-link" href="/gestion-projet">← Les six phases</Link>
+        {document ? <WordDownloadLink document={document} /> : null}
+      </div>
     </div>
   );
 }

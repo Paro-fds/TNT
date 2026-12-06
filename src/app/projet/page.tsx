@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WordDownloadLink } from "@/components/management/management-ui";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
 import { projectStatement } from "@/entities/management/model/statement";
 import { projectOverview } from "@/entities/project/model/overview";
@@ -32,6 +33,7 @@ export default function ProjectPage() {
             <dl>
               <div><dt>Encadrement</dt><dd>{projectStatement.coordinator}</dd></div>
               <div><dt>Délai</dt><dd>{projectStatement.deadline}</dd></div>
+              <div><dt>Document</dt><dd><WordDownloadLink document="enonce" label="Énoncé en Word" /></dd></div>
             </dl>
           </header>
           <div className="pm-statement-body">

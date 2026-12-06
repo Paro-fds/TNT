@@ -23,6 +23,7 @@ export default function OpportunityPhasePage() {
       <section className="pm-page">
         <PhaseHero
           description={`Porteur retenu : ${phase.owner}. ${phase.status}`}
+          document="phase-1"
           number={1}
           question="Pourquoi migrer, et est-ce viable ?"
           title="Préalable et démarrage."

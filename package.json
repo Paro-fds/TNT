@@ -10,11 +10,13 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/server/db/seed.ts",
-    "auth:bootstrap": "tsx src/server/accounts/bootstrap-responsable.ts"
+    "auth:bootstrap": "tsx src/server/accounts/bootstrap-responsable.ts",
+    "docs:docx": "tsx scripts/export-docx.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
     "better-auth": "^1.7.29",
+    "docx": "^9.16.2",
     "drizzle-orm": "^0.45.4",
     "next": "^16.4.0",
     "react": "^19.2.0",

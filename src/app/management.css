@@ -6,6 +6,12 @@
 .pm-hero .welcome-description { max-width: 760px; margin-bottom: 0; font-size: 11px; }
 .pm-back-link { align-self: flex-start; border: 1px solid #dfeae7; border-radius: 7px; background: #fff; padding: 7px 10px; color: #3f7f77; font-size: 10px; font-weight: 600; white-space: nowrap; }
 .pm-back-link:hover { border-color: #bfdcd6; }
+.pm-hero-actions { display: flex; align-self: flex-start; flex-direction: column; align-items: flex-end; gap: 8px; }
+.pm-word-link { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #142445; border-radius: 7px; background: #142445; padding: 7px 10px; color: #fff; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.pm-word-link svg { width: 14px; height: 14px; }
+.pm-word-link span { border-radius: 4px; background: rgb(255 255 255 / 16%); padding: 1px 4px; font-size: 9px; font-weight: 700; }
+.pm-word-link:hover { background: #1f3560; }
+.pm-word-link:focus-visible { outline: 3px solid #8bd2c9; outline-offset: 2px; }
 
 /* Sommaire des sections */
 .pm-section-nav { position: sticky; top: 70px; z-index: 5; display: flex; flex-wrap: wrap; gap: 5px; border: 1px solid #e7eeec; border-radius: 10px; background: rgb(255 255 255 / 94%); padding: 7px; backdrop-filter: blur(6px); }
@@ -231,6 +237,7 @@
 
 @media (max-width: 560px) {
   .pm-hero { flex-direction: column; align-items: flex-start; padding: 18px; }
+  .pm-hero-actions { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
   .pm-phase-track, .pm-card-grid, .pm-pillars, .pm-objective-columns, .pm-wbs-lots, .pm-roadmap { grid-template-columns: 1fr; }
   .pm-section { padding: 15px 14px 16px; }
   .pm-roadmap-phase { margin-right: 0; }

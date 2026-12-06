@@ -1,0 +1,16 @@
+/** Documents Markdown de `docs/` (nom de fichier dans ce dossier) téléchargeables en Word depuis l'application. */
+export const wordDocuments = {
+  enonce: { source: "10-enonce-du-projet.md", fileName: "PFE-TNT-enonce-du-projet.docx" },
+  "phase-1": { source: "11-phase-1-prealable-et-demarrage.md", fileName: "PFE-TNT-phase-1-prealable-et-demarrage.docx" },
+  "phase-2": { source: "12-phase-2-definition.md", fileName: "PFE-TNT-phase-2-definition.docx" },
+} as const;
+
+export type WordDocumentKey = keyof typeof wordDocuments;
+
+export function isWordDocumentKey(value: string): value is WordDocumentKey {
+  return Object.hasOwn(wordDocuments, value);
+}
+
+export function wordDownloadHref(key: WordDocumentKey) {
+  return `/gestion-projet/export/${key}`;
+}
