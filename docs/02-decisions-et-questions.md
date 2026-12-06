@@ -25,6 +25,9 @@
 | Retard au démarrage | Seules les semaines de marge S19–S24 sont réduites. |
 | Rôles de gestion | Un seul rôle de responsable du projet ; pas de séparation responsable/administrateur. |
 | Orientation technique | Next.js, TypeScript, PostgreSQL/Neon et Vercel approuvés comme orientation. |
+| Origine des tâches réelles | Le responsable crée une tâche à la main ou à partir d’une responsabilité du plan (semaine, description et membre R1–R4 préremplis, lien conservé vers le plan). Les responsabilités du plan restent distinctes des tâches. |
+| Droits d’un membre affecté | Il ne modifie que l’état de sa tâche : la faire avancer, la reprendre tant qu’elle n’est pas jugée, la bloquer ou la débloquer. Titre, description, semaine, priorité, durée et affectations restent au responsable. |
+| Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer
 

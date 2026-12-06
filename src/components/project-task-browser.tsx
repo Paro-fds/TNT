@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { projectWeeks } from "@/entities/planning/model/plan";
 import { projectMembers } from "@/entities/project/model/team";
@@ -18,7 +19,10 @@ const plannedTasks = projectWeeks.flatMap((week) =>
 
 const roleOptions = projectMembers.map((member) => ({ value: member.role, name: member.name }));
 
-export function ProjectTaskBrowser() {
+/** Lien d'une responsabilité du plan vers les tâches réelles, indexé par `semaine-Rn`. */
+export type PlanLink = { createHref?: string; taskCount: number };
+
+export function ProjectTaskBrowser({ planLinks = {} }: { planLinks?: Record<string, PlanLink> }) {
   const [memberFilter, setMemberFilter] = useState("");
   const [weekFilter, setWeekFilter] = useState("");
   const [search, setSearch] = useState("");
@@ -100,7 +104,7 @@ export function ProjectTaskBrowser() {
                       <span className={`role-badge role-${task.role.toLowerCase()}`}>{task.role}</span>
                       <div className="task-assignment-owner"><strong>{task.name}</strong><small>{task.domain}</small></div>
                       <p>{task.task}</p>
-                      <span className="task-plan-label">Planifiée</span>
+                      <PlanLinkCell link={planLinks[`${task.weekNumber}-${task.role}`]} />
                     </article>
                   ))}
                   <div className="task-week-deliverable"><span>LIVRABLE DE LA SEMAINE</span><strong>{week.deliverable}</strong></div>
@@ -113,5 +117,15 @@ export function ProjectTaskBrowser() {
         <div className="task-empty-state"><span>⌕</span><strong>Aucune responsabilité ne correspond</strong><p>Modifiez les filtres ou effacez votre recherche.</p><button onClick={clearFilters} type="button">Réinitialiser les filtres</button></div>
       )}
     </>
+  );
+}
+
+function PlanLinkCell({ link }: { link?: PlanLink }) {
+  if (!link) return <span className="task-plan-label">Planifiée</span>;
+  return (
+    <span className="task-plan-links">
+      {link.taskCount ? <span className="task-plan-label">{link.taskCount} {link.taskCount > 1 ? "tâches créées" : "tâche créée"}</span> : <span className="task-plan-label">Planifiée</span>}
+      {link.createHref ? <Link className="task-plan-create" href={link.createHref}>Créer la tâche</Link> : null}
+    </span>
   );
 }

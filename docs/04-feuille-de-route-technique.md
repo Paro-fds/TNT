@@ -27,7 +27,7 @@ Le modèle métier [08-proposition-modele-metier.md](08-proposition-modele-metie
 
 1. Accès, rôles et fiche projet. **Accès et rôles en place** : connexion Better Auth, mot de passe temporaire à changer, pages protégées côté serveur, création des comptes par le responsable. La fiche projet lit encore les données statiques.
 2. Exigences, semaines, activités, jalons et import du plan.
-3. Tâches, affectations, dépendances, transitions et approbation.
+3. Tâches, affectations, dépendances, transitions et approbation. **Périmètre validé** (voir `docs/02`) : 3a tâches, affectations, états, approbation et refus de clôture, blocage, historique, création depuis le plan ; 3b dépendances, activités et liens vers les exigences. **3a réalisée** : registre, création (dont depuis le plan), modification, suppression, affectations, transitions, approbation et refus de clôture, blocage avec motif, historique.
 4. Livrables, soumissions, revues et historique.
 5. Commentaires et tableaux de suivi.
 

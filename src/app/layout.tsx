@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./management.css";
+import "./tasks.css";
 
 export const metadata: Metadata = {
   title: "Suivi PFE TNT",
