@@ -1,6 +1,6 @@
 /**
  * Les six phases de gestion de projet suivies par le groupe.
- * Seules les phases 1 et 2 ont un document rédigé ; la phase 3 correspond au plan S1–S24 déjà établi.
+ * Les phases 1, 2 et 4 ont un document rédigé ; la phase 3 correspond au plan S1–S24 déjà établi.
  */
 export type PhaseStatus = "redigee" | "etablie" | "a-venir";
 
@@ -48,7 +48,15 @@ export const managementPhases: ManagementPhase[] = [
     href: "/planification",
     contents: ["Semaines S1–S24", "Responsabilités R1–R4", "Jalons et revues"],
   },
-  { number: 4, slug: "execution", title: "Exécution et suivi", question: "Le travail avance-t-il comme prévu ?", status: "a-venir", contents: [] },
+  {
+    number: 4,
+    slug: "execution",
+    title: "Exécution et suivi",
+    question: "Le travail avance-t-il comme prévu ?",
+    status: "redigee",
+    href: "/gestion-projet/execution",
+    contents: ["Lancement, rôles et réunions", "Indicateurs et marge", "Risques, changements et qualité"],
+  },
   { number: 5, slug: "recette", title: "Recette et mise en exploitation", question: "Les livrables sont-ils acceptés ?", status: "a-venir", contents: [] },
   { number: 6, slug: "evaluation", title: "Évaluation", question: "Qu’a-t-on appris ?", status: "a-venir", contents: [] },
 ];

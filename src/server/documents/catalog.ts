@@ -3,6 +3,7 @@ export const wordDocuments = {
   enonce: { source: "10-enonce-du-projet.md", fileName: "PFE-TNT-enonce-du-projet.docx" },
   "phase-1": { source: "11-phase-1-prealable-et-demarrage.md", fileName: "PFE-TNT-phase-1-prealable-et-demarrage.docx" },
   "phase-2": { source: "12-phase-2-definition.md", fileName: "PFE-TNT-phase-2-definition.docx" },
+  "phase-4": { source: "13-phase-4-execution-et-suivi.md", fileName: "PFE-TNT-phase-4-execution-et-suivi.docx" },
 } as const;
 
 export type WordDocumentKey = keyof typeof wordDocuments;

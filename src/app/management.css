@@ -220,6 +220,34 @@
 .pm-statement-body .pm-bullets { margin-top: 0; }
 .pm-statement-problem { margin: 10px 0 0; border-left: 3px solid #e2b66b; padding: 4px 10px; color: #6b5a39; font-size: 10.5px; font-style: italic; line-height: 1.55; }
 
+/* Phase 4 : origine des règles, matrice des rôles, frise des rencontres */
+.pm-origin-plan { background: #e8f0fb; color: #3a5f93; }
+.pm-origin-decisions { background: #e5f4ef; color: #1f7a63; }
+.pm-origin-proposal { background: #fbf1df; color: #94672a; }
+.pm-table th .pm-badge { display: block; width: fit-content; margin-top: 4px; }
+.pm-raci td { text-align: center; }
+.pm-raci-cell { display: inline-block; border-radius: 5px; padding: 2px 7px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+.pm-raci-decide { background: #142445; color: #fff; }
+.pm-raci-execute { background: #dff1ed; color: #1f6e64; }
+.pm-raci-peut { background: #eef4f3; color: #3f6f69; }
+.pm-raci-consulte { background: #fbf1df; color: #94672a; }
+.pm-raci-informe { background: #f0f2f4; color: #6b7a86; }
+.pm-roadmap.pm-roadmap-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 14px; }
+.pm-req-link { margin-right: 4px; border-radius: 4px; background: #eaf5f2; padding: 1px 5px; color: #2d7d73; font-size: 9.5px; font-weight: 700; }
+.pm-table tr.is-main th, .pm-table tr.is-main td { background: #f3faf8; }
+.pm-checklist { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pm-checklist li { position: relative; padding-left: 22px; color: #4b6367; font-size: 10.5px; line-height: 1.5; }
+.pm-checklist li::before { position: absolute; top: 1px; left: 0; width: 12px; height: 12px; border: 1.5px solid #4f8f88; border-radius: 3px; background: #fff; content: ""; }
+.pm-cycle { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; counter-reset: cycle; }
+.pm-cycle li { position: relative; border: 1px solid #e3ecea; border-radius: 8px; background: #fcfdfd; padding: 9px 11px 9px 38px; counter-increment: cycle; }
+.pm-cycle li::before { position: absolute; top: 9px; left: 11px; display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; background: #142445; color: #fff; content: counter(cycle); font-size: 9px; font-weight: 700; }
+.pm-cycle strong { color: #284a50; font-size: 11px; }
+.pm-cycle p { margin: 2px 0 0; color: #5c7275; font-size: 10px; }
+
+@media (max-width: 1180px) {
+  .pm-roadmap.pm-roadmap-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
+}
+
 @media (max-width: 1180px) {
   .pm-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pm-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -230,7 +258,7 @@
 
 @media (max-width: 820px) {
   .pm-phase-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pm-roadmap { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  .pm-roadmap, .pm-roadmap.pm-roadmap-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
   .pm-collect-list { grid-template-columns: 1fr; }
   .pm-statement-body, .pm-verdict { grid-template-columns: 1fr; }
 }
@@ -238,7 +266,7 @@
 @media (max-width: 560px) {
   .pm-hero { flex-direction: column; align-items: flex-start; padding: 18px; }
   .pm-hero-actions { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
-  .pm-phase-track, .pm-card-grid, .pm-pillars, .pm-objective-columns, .pm-wbs-lots, .pm-roadmap { grid-template-columns: 1fr; }
+  .pm-phase-track, .pm-card-grid, .pm-pillars, .pm-objective-columns, .pm-wbs-lots, .pm-roadmap, .pm-roadmap.pm-roadmap-6 { grid-template-columns: 1fr; }
   .pm-section { padding: 15px 14px 16px; }
   .pm-roadmap-phase { margin-right: 0; }
 }

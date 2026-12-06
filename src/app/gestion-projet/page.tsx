@@ -36,7 +36,7 @@ export default function ManagementPage() {
           })}
         </ol>
 
-        <p className="pm-note">Les documents des phases sont des documents de travail : leurs propositions (WBS, matrices, évaluations de risques) ne sont pas des données officielles. Leur version texte est dans <code>docs/11</code> et <code>docs/12</code>. L’énoncé officiel du projet est sur la <Link href="/projet#enonce">Fiche projet</Link>.</p>
+        <p className="pm-note">Les documents des phases sont des documents de travail : leurs propositions (WBS, matrices, évaluations de risques) ne sont pas des données officielles. Leur version texte est dans <code>docs/11</code>, <code>docs/12</code> et <code>docs/13</code>. L’énoncé officiel du projet est sur la <Link href="/projet#enonce">Fiche projet</Link>.</p>
 
         <PageFooter />
       </section>
