@@ -2,6 +2,13 @@ import Link from "next/link";
 import { milestoneWeeks } from "@/entities/planning/model/plan";
 import { ProjectProgressVisual } from "@/components/project-progress-visual";
 import { PageFooter, ProjectShell, SidebarIcon, SignalMark } from "@/components/project-shell";
+import { DeliverableStatusChip } from "@/components/deliverables/deliverable-ui";
+import { TaskStatusChip } from "@/components/tasks/task-ui";
+import { requireMember } from "@/server/auth/session";
+import { getDb } from "@/server/db";
+import { getDashboard } from "@/server/dashboard/dashboard-store";
+import type { DeliverableStatus } from "@/server/domain/deliverable-rules";
+import type { TaskStatus } from "@/server/domain/task-rules";
 import {
   DeliverablesIllustration,
   MilestonesIllustration,
@@ -52,7 +59,12 @@ const sections = [
 
 const weeks = Array.from({ length: 24 }, (_, index) => index + 1);
 
-export default function Home() {
+export default async function Home() {
+  const member = await requireMember();
+  const dashboard = await getDashboard(getDb(), { projectId: member.projectId, memberId: member.memberId, role: member.role });
+  const { counts } = dashboard;
+  const pad = (n: number) => String(n).padStart(2, "0");
+
   return (
     <ProjectShell currentPage="Vue d’ensemble">
       <section id="accueil">
@@ -75,30 +87,61 @@ export default function Home() {
             </div>
           </section>
 
-          <section aria-label="Repères du projet" className="metric-grid">
-            <article className="metric-card">
-              <div className="metric-top"><span className="metric-icon icon-teal"><SidebarIcon kind="plan"/></span><span className="metric-kicker">CALENDRIER</span></div>
-              <div className="metric-value">24 <small>semaines</small></div>
-              <p><strong>18</strong> de travail <span className="metric-dot">·</span> <strong>6</strong> de finalisation</p>
-            </article>
-            <article className="metric-card">
-              <div className="metric-top"><span className="metric-icon icon-blue"><SidebarIcon kind="requirements"/></span><span className="metric-kicker">OBJECTIFS</span></div>
-              <div className="metric-value">09 <small>exigences</small></div>
-              <p>De l’inventaire à la transition</p>
-            </article>
-            <article className="metric-card">
-              <div className="metric-top"><span className="metric-icon icon-amber"><SidebarIcon kind="reviews"/></span><span className="metric-kicker">VALIDATIONS</span></div>
-              <div className="metric-value">{String(milestoneWeeks.length).padStart(2, "0")} <small>rencontres</small></div>
-              <p>Avec l’encadreur aux semaines clés</p>
-            </article>
-            <article className="metric-card">
-              <div className="metric-top"><span className="metric-icon icon-violet"><SidebarIcon kind="tasks"/></span><span className="metric-kicker">ÉQUIPE</span></div>
-              <div className="metric-value">04 <small>étudiants</small></div>
-              <p>Des responsabilités complémentaires</p>
-            </article>
+          <section aria-label="Chiffres du projet" className="metric-grid">
+            <Link className="metric-card" href="/exigences">
+              <div className="metric-top"><span className="metric-icon icon-blue"><SidebarIcon kind="requirements"/></span><span className="metric-kicker">AVANCEMENT</span></div>
+              <div className="metric-value">{dashboard.satisfied}/{dashboard.total} <small>exigences</small></div>
+              <p><strong>{dashboard.percent} %</strong> satisfaites, d’après les livrables approuvés</p>
+            </Link>
+            <Link className="metric-card" href="/taches">
+              <div className="metric-top"><span className="metric-icon icon-violet"><SidebarIcon kind="tasks"/></span><span className="metric-kicker">TÂCHES</span></div>
+              <div className="metric-value">{pad(counts.tasksDone)} <small>/ {counts.tasks} terminées</small></div>
+              <p>{counts.tasksBlocked ? <><strong>{counts.tasksBlocked}</strong> bloquée{counts.tasksBlocked > 1 ? "s" : ""}</> : "Aucune tâche bloquée"}</p>
+            </Link>
+            <Link className="metric-card" href="/livrables">
+              <div className="metric-top"><span className="metric-icon icon-teal"><SidebarIcon kind="deliverables"/></span><span className="metric-kicker">LIVRABLES</span></div>
+              <div className="metric-value">{pad(counts.deliverablesApproved)} <small>/ {counts.deliverables} approuvés</small></div>
+              <p>L’approbation de l’encadreur est définitive</p>
+            </Link>
+            <Link className="metric-card" href="/revues">
+              <div className="metric-top"><span className="metric-icon icon-amber"><SidebarIcon kind="reviews"/></span><span className="metric-kicker">REVUES</span></div>
+              <div className="metric-value">{pad(counts.pendingReviews)} <small>{counts.pendingReviews > 1 ? "versions à examiner" : "version à examiner"}</small></div>
+              <p><strong>{milestoneWeeks.length}</strong> rencontres prévues au plan</p>
+            </Link>
           </section>
 
-          <ProjectProgressVisual />
+          <ProjectProgressVisual nodes={dashboard.progress} percent={dashboard.percent} satisfied={dashboard.satisfied} total={dashboard.total} />
+
+          <section aria-labelledby="a-faire" className="panel dashboard-actions">
+            <div className="panel-heading">
+              <div><p className="section-kicker">{member.role === "responsable" ? "RESPONSABLE DU PROJET" : member.role === "encadreur" ? "ENCADREUR" : "MEMBRE DU GROUPE"}</p><h2 id="a-faire">À faire pour vous</h2></div>
+              <span className="relative-badge"><span/>Tri par semaine</span>
+            </div>
+            <div className="dashboard-action-groups">
+              {dashboard.groups.map((group) => (
+                <div className="dashboard-action-group" key={group.title}>
+                  <h3>{group.title} <span>{group.items.length}</span></h3>
+                  {group.items.length ? (
+                    <ul>
+                      {group.items.slice(0, 6).map((item) => (
+                        <li key={item.href}>
+                          <span className="dashboard-action-week">{item.week ? `S${item.week}` : "—"}</span>
+                          <span className="dashboard-action-main">
+                            <Link href={item.href}>{item.title}</Link>
+                            {item.note ? <small>{item.note}</small> : null}
+                          </span>
+                          {item.kind === "tache" ? <TaskStatusChip status={item.status as TaskStatus} /> : <DeliverableStatusChip status={item.status as DeliverableStatus} />}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="task-muted">{group.empty}</p>
+                  )}
+                  {group.items.length > 6 ? <p className="task-muted">et {group.items.length - 6} de plus…</p> : null}
+                </div>
+              ))}
+            </div>
+          </section>
 
           <section className="content-grid">
             <article className="panel timeline-panel" id="planification">

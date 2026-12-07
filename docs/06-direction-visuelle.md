@@ -18,13 +18,13 @@ Ce symbole peut être construit en SVG à partir de formes simples afin de reste
 - Typographie sans empattement, hiérarchie simple, espaces généreux et tableaux compacts.
 - Interface responsive et entièrement en français.
 - Navigation centrée sur Projet, Planification, Tâches, Exigences, Livrables et Revues.
-- Le tableau de bord met en avant les tâches par statut, les prochaines échéances, les retards, les livrables à examiner et les jalons à venir. Il ne présente pas de pourcentage global réel avant validation de sa méthode de calcul ; seule la démonstration locale du signal de progression affiche un pourcentage simulé, signalé comme tel et non enregistré.
+- Le tableau de bord met en avant les tâches par statut, les prochaines échéances, les retards, les livrables à examiner et les jalons à venir. Le pourcentage global réel (exigences satisfaites / 9, avec le compte) est affiché depuis la validation de la règle de satisfaction. Retards et semaine courante attendent la date de démarrage.
 
 ## Motif de données
 
 Les graphiques doivent servir la lecture du projet : une frise S1–S24, les étapes liées aux exigences E1–E9 et une représentation simple des stations ou des liaisons lorsqu’une donnée géographique est disponible. Les cartes de couverture radio ne seront affichées que lorsqu’elles seront fournies ; le MVP ne simulera pas de données radio.
 
-L’image d’avancement représente les neuf exigences comme des nœuds rattachés au projet. Une exigence en cours reçoit une impulsion animée ; une exigence satisfaite garde un tracé lumineux. L’animation se déclenche à la suite d’un changement d’état, sans animation en boucle. Les états définitifs doivent provenir des données métier, selon une règle à valider ; aucun pourcentage réel n’est calculé tant que sa formule et la règle de satisfaction ne sont pas approuvées (la démonstration locale n’affiche qu’un pourcentage simulé).
+L’image d’avancement représente les neuf exigences comme des nœuds rattachés au projet. Une exigence en cours reçoit une impulsion animée ; une exigence satisfaite garde un tracé lumineux. L’animation se déclenche à la suite d’un changement d’état, sans animation en boucle. Les états proviennent des données métier : satisfaite quand tous les livrables liés sont approuvés, en cours dès qu’un livrable lié a reçu une version. L’impulsion se joue une fois sur les exigences qui ont progressé depuis la dernière visite.
 
 ## Illustrations des espaces
 

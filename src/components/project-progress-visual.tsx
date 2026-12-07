@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 
-type RequirementState = "pending" | "active" | "done";
+export type RequirementNode = { ref: string; state: "pending" | "active" | "done" };
 
-const requirements = [
+const layout = [
   { id: "E1", short: "Inventaire", x: 84, y: 76 },
   { id: "E2", short: "Norme ATSC", x: 190, y: 47 },
   { id: "E3", short: "Architecture", x: 310, y: 47 },
@@ -16,49 +17,45 @@ const requirements = [
   { id: "E9", short: "Simulcast", x: 84, y: 158 },
 ] as const;
 
-const initialStates = (): RequirementState[] => requirements.map((): RequirementState => "pending");
+const rank = { pending: 0, active: 1, done: 2 } as const;
+const STORAGE_KEY = "suivi-pfe-tnt:signal-vu";
 
-export function ProjectProgressVisual() {
-  const [states, setStates] = useState<RequirementState[]>(initialStates);
-  const [cursor, setCursor] = useState(0);
-  const [finishingStep, setFinishingStep] = useState(false);
-  const [pulseKey, setPulseKey] = useState(-1);
+type Props = { nodes: RequirementNode[]; satisfied: number; total: number; percent: number };
 
-  const complete = cursor >= requirements.length;
-  const completedCount = states.filter((state) => state === "done").length;
-  const completionPercentage = Math.round((completedCount / requirements.length) * 100);
-  const targetIndex = complete ? -1 : cursor;
-  const target = targetIndex >= 0 ? requirements[targetIndex] : null;
-  const actionLabel = complete
-    ? "Réinitialiser la démonstration"
-    : finishingStep
-      ? `Simuler la validation · ${target?.id}`
-      : `Simuler une avancée · ${target?.id}`;
+/**
+ * Signal de progression réel : chaque nœud reprend l'état calculé de son exigence (livrables liés).
+ * L'impulsion ne se joue qu'une fois, sur les exigences qui ont progressé depuis la dernière visite
+ * dans ce navigateur ; jamais en boucle (et neutralisée par prefers-reduced-motion).
+ */
+export function ProjectProgressVisual({ nodes, satisfied, total, percent }: Props) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const stateOf = (ref: string) => nodes.find((n) => n.ref === ref)?.state ?? "pending";
+  const activeCount = nodes.filter((n) => n.state === "active").length;
+  const signature = nodes.map((n) => `${n.ref}:${n.state}`).join(",");
 
-  function advanceDemo() {
-    if (complete) {
-      setStates(initialStates());
-      setCursor(0);
-      setFinishingStep(false);
-      setPulseKey(-1);
-      return;
+  useEffect(() => {
+    let seen: Record<string, RequirementNode["state"]> = {};
+    try {
+      seen = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "{}");
+    } catch {
+      seen = {};
     }
-
-    setStates((current) =>
-      current.map((state, index) => {
-        if (index !== cursor) return state;
-        return finishingStep ? "done" : "active";
-      }),
-    );
-
-    if (finishingStep) {
-      setCursor((current) => current + 1);
-      setFinishingStep(false);
-    } else {
-      setFinishingStep(true);
+    const current = Object.fromEntries(signature.split(",").map((pair) => pair.split(":") as [string, RequirementNode["state"]]));
+    const progressed = Object.keys(current).filter((ref) => rank[current[ref]] > rank[seen[ref] ?? "pending"]);
+    const svg = svgRef.current;
+    if (svg) {
+      for (const ref of progressed) {
+        svg.querySelector(`[data-route="${ref}"]`)?.classList.add("route-pulse", "route-pulse-0");
+        svg.querySelector(`[data-node="${ref}"]`)?.classList.add("node-target", "node-target-0");
+        svg.querySelector(`[data-ring="${ref}"]`)?.classList.add("signal-pulse-0");
+      }
     }
-    setPulseKey((current) => current + 1);
-  }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+    } catch {
+      /* stockage indisponible : pas d'impulsion mémorisée */
+    }
+  }, [signature]);
 
   return (
     <section aria-labelledby="progress-visual-title" className="progress-visual-card">
@@ -67,18 +64,19 @@ export function ProjectProgressVisual() {
           <p className="section-kicker">LE PROJET PREND FORME</p>
           <h2 id="progress-visual-title">Le signal de progression</h2>
           <p className="progress-visual-description">
-            Chaque étape franchie illumine une exigence et transmet une nouvelle impulsion au réseau.
+            Une exigence s’illumine quand tous ses livrables liés sont approuvés par l’encadreur.
           </p>
         </div>
-        <div className="progress-demo-tag"><span />Aperçu interactif</div>
+        <div className="progress-demo-tag"><span />Avancement réel</div>
       </div>
 
       <div className="progress-visual-content">
         <div className="progress-network-wrap">
           <svg
             aria-describedby="progress-visual-status"
-            aria-label="Schéma des neuf exigences reliées au projet TNT"
+            aria-label={`Schéma des neuf exigences : ${satisfied} satisfaites, ${activeCount} en cours`}
             className="progress-network"
+            ref={svgRef}
             role="img"
             viewBox="0 0 600 325"
           >
@@ -91,93 +89,64 @@ export function ProjectProgressVisual() {
             <ellipse cx="300" cy="160" rx="245" ry="117" className="network-orbit network-orbit-outer" />
             <ellipse cx="300" cy="160" rx="180" ry="88" className="network-orbit network-orbit-inner" />
 
-            {requirements.map((requirement, index) => {
-              const state = states[index];
-              const isTarget = index === targetIndex;
-              const isPulsing = isTarget && pulseKey >= 0;
-              const routeClass = [
-                "network-route",
-                state === "active" ? "route-active" : "",
-                state === "done" ? "route-done" : "",
-                isPulsing ? `route-pulse route-pulse-${pulseKey % 2}` : "",
-              ].filter(Boolean).join(" ");
-
+            {layout.map((requirement) => {
+              const state = stateOf(requirement.id);
+              const routeClass = ["network-route", state === "active" ? "route-active" : "", state === "done" ? "route-done" : ""].filter(Boolean).join(" ");
               return (
                 <g key={requirement.id}>
-                  <path d={`M300 160 L${requirement.x} ${requirement.y}`} className={routeClass} />
-                  {isPulsing && finishingStep && (
-                    <circle
-                      className={`signal-pulse signal-pulse-${pulseKey % 2}`}
-                      cx={requirement.x}
-                      cy={requirement.y}
-                      r="18"
-                    />
-                  )}
-                  <circle
-                    className={`requirement-node node-${state}${isPulsing ? ` node-target node-target-${pulseKey % 2}` : ""}`}
-                    cx={requirement.x}
-                    cy={requirement.y}
-                    r="15"
-                  />
+                  <title>{`${requirement.id} · ${requirement.short} : ${state === "done" ? "satisfaite" : state === "active" ? "en cours" : "à démarrer"}`}</title>
+                  <path className={routeClass} d={`M300 160 L${requirement.x} ${requirement.y}`} data-route={requirement.id} />
+                  <circle className="signal-pulse" cx={requirement.x} cy={requirement.y} data-ring={requirement.id} opacity="0" r="18" />
+                  <circle className={`requirement-node node-${state}`} cx={requirement.x} cy={requirement.y} data-node={requirement.id} r="15" />
                   {state === "done" ? (
-                    <path
-                      d={`m${requirement.x - 5} ${requirement.y} 3.5 3.5 7-8`}
-                      className="node-check"
-                    />
+                    <path className="node-check" d={`m${requirement.x - 5} ${requirement.y} 3.5 3.5 7-8`} />
                   ) : (
-                    <circle
-                      cx={requirement.x}
-                      cy={requirement.y}
-                      r={state === "active" ? 4 : 3}
-                      className={`node-core node-core-${state}`}
-                    />
+                    <circle className={`node-core node-core-${state}`} cx={requirement.x} cy={requirement.y} r={state === "active" ? 4 : 3} />
                   )}
-                  <text x={requirement.x} y={requirement.y + 31} className="network-node-id">{requirement.id}</text>
+                  <text className="network-node-id" x={requirement.x} y={requirement.y + 31}>{requirement.id}</text>
                 </g>
               );
             })}
 
-            <circle cx="300" cy="160" r="48" fill="url(#network-halo)" />
-            <circle cx="300" cy="160" r="30" className="network-hub" />
-            <path d="m293 165 7-24 7 24m-10-7h6m-10 11h14" className="hub-antenna" />
-            <path d="M287 143c-5-5-5-13 0-18m26 18c5-5 5-13 0-18m-32-4c-8-8-8-20 0-28m38 28c8-8 8-20 0-28" className="hub-wave" />
-            <text x="300" y="207" className="hub-label" textAnchor="middle">PROJET TNT</text>
+            <circle cx="300" cy="160" fill="url(#network-halo)" r="48" />
+            <circle className="network-hub" cx="300" cy="160" r="30" />
+            <path className="hub-antenna" d="m293 165 7-24 7 24m-10-7h6m-10 11h14" />
+            <path className="hub-wave" d="M287 143c-5-5-5-13 0-18m26 18c5-5 5-13 0-18m-32-4c-8-8-8-20 0-28m38 28c8-8 8-20 0-28" />
+            <text className="hub-label" textAnchor="middle" x="300" y="207">PROJET TNT</text>
           </svg>
         </div>
 
         <aside className="progress-visual-side">
-          <div className="network-legend" aria-label="Légende des états">
+          <div aria-label="Légende des états" className="network-legend">
             <span><i className="legend-pending" />À démarrer</span>
             <span><i className="legend-active" />En cours</span>
             <span><i className="legend-done" />Satisfaite</span>
           </div>
           <div className="progress-rate">
             <div className="progress-rate-label">
-              <strong>{completionPercentage}%</strong>
-              <small>{completedCount}/9 exigences simulées</small>
+              <strong>{percent}%</strong>
+              <small>{satisfied}/{total} exigences satisfaites</small>
             </div>
             <div
-              aria-label={`Avancement simulé : ${completedCount} exigences satisfaites sur 9`}
+              aria-label={`Avancement : ${satisfied} exigences satisfaites sur ${total}`}
               aria-valuemax={100}
               aria-valuemin={0}
-              aria-valuenow={completionPercentage}
+              aria-valuenow={percent}
               className="progress-rate-track"
               role="progressbar"
             >
-              <span style={{ width: `${completionPercentage}%` }} />
+              <span style={{ width: `${percent}%` }} />
             </div>
           </div>
-          <div aria-live="polite" className="progress-current-state" id="progress-visual-status">
-            {complete ? (
-              <><span className="current-state-icon state-icon-done">✓</span><div><strong>Réseau complet</strong><small>Les neuf exigences sont marquées satisfaites dans cette démonstration.</small></div></>
-            ) : target ? (
-              <><span className={`current-state-icon ${finishingStep ? "state-icon-active" : "state-icon-idle"}`}>{target.id.slice(1)}</span><div><strong>{finishingStep ? "Étape en cours" : "Prochaine impulsion"}</strong><small>{target.id} · {target.short}</small></div></>
-            ) : null}
+          <div className="progress-current-state" id="progress-visual-status">
+            {satisfied === total && total > 0 ? (
+              <><span className="current-state-icon state-icon-done">✓</span><div><strong>Réseau complet</strong><small>Les neuf exigences sont satisfaites.</small></div></>
+            ) : (
+              <><span className={`current-state-icon ${activeCount ? "state-icon-active" : "state-icon-idle"}`}>{activeCount}</span><div><strong>{activeCount > 1 ? "Exigences en cours" : "Exigence en cours"}</strong><small>Au moins un livrable lié a reçu une version.</small></div></>
+            )}
           </div>
-          <button className="progress-demo-button" onClick={advanceDemo} type="button">
-            <span>{complete ? "↺" : "→"}</span>{actionLabel}
-          </button>
-          <p className="progress-demo-note">Démonstration locale : aucun avancement réel n’est enregistré.</p>
+          <Link className="progress-demo-button" href="/exigences"><span>→</span>Voir le détail des exigences</Link>
+          <p className="progress-demo-note">Calculé à partir des livrables approuvés, jamais à partir des tâches.</p>
         </aside>
       </div>
     </section>

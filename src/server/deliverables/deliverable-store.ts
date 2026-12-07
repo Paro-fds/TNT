@@ -5,7 +5,7 @@
  * sur le livrable) et inscrit son événement au journal (`activity_event`).
  * Soumissions et revues ne sont jamais modifiées ni supprimées.
  */
-import { and, asc, desc, eq, inArray, isNull, max } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, isNull, max } from "drizzle-orm";
 import type { Database } from "@/server/db/client";
 import {
   activityEvent,
@@ -27,7 +27,8 @@ import {
   canOwnDeliverable,
   type DeliverableStatus,
   deliverableStatusLabels,
-  isRequirementSatisfied,
+  type RequirementNodeState,
+  requirementNodeState,
   type ReviewDecision,
   reviewDecisions,
   statusAfterDecision,
@@ -227,12 +228,13 @@ export async function listReviewHistory(db: Executor, projectId: string, limit =
 export type RequirementProgress = {
   ref: string;
   satisfied: boolean;
-  deliverables: { id: string; title: string; status: DeliverableStatus }[];
+  state: RequirementNodeState;
+  deliverables: { id: string; title: string; status: DeliverableStatus; versionCount: number }[];
 };
 
 /** Satisfaction de chaque exigence, calculée à partir des livrables liés (jamais stockée). */
 export async function listRequirementProgress(db: Executor, projectId: string): Promise<RequirementProgress[]> {
-  const [requirements, links] = await Promise.all([
+  const [requirements, links, versions] = await Promise.all([
     db.select({ id: requirement.id, ref: requirement.ref }).from(requirement).where(eq(requirement.projectId, projectId)).orderBy(asc(requirement.sortOrder)),
     db
       .select({ requirementId: deliverableRequirement.requirementId, id: deliverable.id, title: deliverable.title, status: deliverable.status })
@@ -240,10 +242,19 @@ export async function listRequirementProgress(db: Executor, projectId: string): 
       .innerJoin(deliverable, eq(deliverable.id, deliverableRequirement.deliverableId))
       .where(eq(deliverable.projectId, projectId))
       .orderBy(asc(deliverable.dueWeek)),
+    db
+      .select({ deliverableId: submission.deliverableId, versionCount: count(submission.id) })
+      .from(submission)
+      .innerJoin(deliverable, eq(deliverable.id, submission.deliverableId))
+      .where(eq(deliverable.projectId, projectId))
+      .groupBy(submission.deliverableId),
   ]);
   return requirements.map((item) => {
-    const linked = links.filter((link) => link.requirementId === item.id).map(({ id, title, status }) => ({ id, title, status }));
-    return { ref: item.ref, satisfied: isRequirementSatisfied(linked.map((d) => d.status)), deliverables: linked };
+    const linked = links
+      .filter((link) => link.requirementId === item.id)
+      .map(({ id, title, status }) => ({ id, title, status, versionCount: versions.find((v) => v.deliverableId === id)?.versionCount ?? 0 }));
+    const state = requirementNodeState(linked);
+    return { ref: item.ref, satisfied: state === "done", state, deliverables: linked };
   });
 }
 

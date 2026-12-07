@@ -31,7 +31,10 @@
 | Livrable approuvé | L’approbation est définitive : aucune nouvelle version ne peut être soumise ; l’exigence satisfaite le reste. |
 | Soumission d’un livrable | Les membres responsables du livrable et le responsable du projet soumettent ; seul l’encadreur rend une décision (commentaire obligatoire). |
 | Gestion des livrables | Le responsable crée, modifie, confie et relie les livrables aux exigences ; un livrable déjà soumis n’est plus supprimable. |
-| Affichage de l’avancement réel | D’abord sur la page Exigences ; le tableau de bord sera relié dans sa propre tranche. |
+| Affichage de l’avancement réel | Sur la page Exigences et sur le tableau de bord (signal de progression et carte chiffrée). |
+| États du signal de progression | Satisfaite selon la règle validée ; en cours dès qu’un livrable lié a reçu au moins une version ; sinon à démarrer. Jamais déduits des tâches. |
+| Animation du signal | Une impulsion unique sur les exigences qui ont progressé depuis la dernière visite (mémorisée par le navigateur) ; jamais en boucle. |
+| Semaine courante et retards | Non calculés tant que la date de démarrage n’est pas connue ; les éléments sont triés par semaine. |
 | Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer

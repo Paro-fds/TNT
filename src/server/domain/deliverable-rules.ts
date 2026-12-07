@@ -101,3 +101,14 @@ export function isRequirementSatisfied(linkedStatuses: readonly DeliverableStatu
 export function progressPercent(satisfied: number, total: number): number {
   return total ? Math.round((satisfied / total) * 100) : 0;
 }
+
+export type RequirementNodeState = "pending" | "active" | "done";
+
+/**
+ * État affiché d'une exigence, déduit des seuls livrables liés (jamais des tâches) :
+ * satisfaite selon la règle validée ; en cours dès qu'un livrable lié a reçu au moins une version ; sinon à démarrer.
+ */
+export function requirementNodeState(linked: readonly { status: DeliverableStatus; versionCount: number }[]): RequirementNodeState {
+  if (isRequirementSatisfied(linked.map((d) => d.status))) return "done";
+  return linked.some((d) => d.versionCount > 0) ? "active" : "pending";
+}
