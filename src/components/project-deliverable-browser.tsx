@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { finalizationWeeks, projectWeeks } from "@/entities/planning/model/plan";
 
 const deliverables = [
   ...projectWeeks.map((week) => ({
     id: `S${week.number}`,
+    weekNumber: week.number as number | null,
     week: `S${week.number}`,
     title: week.deliverable,
     phase: "work" as const,
@@ -13,6 +15,7 @@ const deliverables = [
   })),
   ...finalizationWeeks.map((week) => ({
     id: week.weeks,
+    weekNumber: null as number | null,
     week: week.weeks,
     title: week.detail,
     phase: "finalization" as const,
@@ -22,7 +25,8 @@ const deliverables = [
 
 type DeliverablePhase = "all" | "work" | "finalization";
 
-export function ProjectDeliverableBrowser() {
+/** `canPromote` : le responsable peut faire d'un livrable hebdomadaire un livrable suivi. */
+export function ProjectDeliverableBrowser({ canPromote = false }: { canPromote?: boolean }) {
   const [phase, setPhase] = useState<DeliverablePhase>("all");
   const [search, setSearch] = useState("");
 
@@ -60,7 +64,11 @@ export function ProjectDeliverableBrowser() {
             <article className="deliverable-row" key={deliverable.id}>
               <span className={`deliverable-week ${deliverable.phase === "finalization" ? "deliverable-week-final" : ""}`}>{deliverable.week}</span>
               <div className="deliverable-row-main"><small>{deliverable.step}</small><strong>{deliverable.title}</strong></div>
-              <span className="deliverable-plan-status"><i/>Attendu au plan</span>
+              {canPromote && deliverable.weekNumber ? (
+                <Link className="task-plan-create" href={`/livrables/nouveau?semaine=${deliverable.weekNumber}`}>Suivre ce livrable</Link>
+              ) : (
+                <span className="deliverable-plan-status"><i/>Attendu au plan</span>
+              )}
             </article>
           ))}
         </div>

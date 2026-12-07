@@ -40,6 +40,7 @@
 - Permettre à l’encadreur de commenter, demander des corrections, approuver ou rejeter.
 - Permettre une nouvelle soumission après correction.
 - Conserver toutes les soumissions, revues, auteurs et dates.
+- **Fait** : registre des livrables suivis, création (dont depuis un livrable hebdomadaire du plan), modification, affectation, liens aux exigences, soumission de versions, revue de l’encadreur (approbation définitive, corrections, rejet), réouverture d’un rejet par le responsable, file « À examiner » et historique sur `/revues`, satisfaction calculée et avancement réel sur `/exigences`. Les commentaires restent en P4.
 
 ## P4 — Collaboration et vues de suivi
 

@@ -11,8 +11,8 @@ export function TaskPriorityMark({ priority }: { priority: TaskPriority }) {
   return <span className={`task-priority task-priority-${priority}`}>Priorité {taskPriorityLabels[priority].toLowerCase()}</span>;
 }
 
-export function TaskAvatars({ people }: { people: { id: string; name: string; initials: string }[] }) {
-  if (!people.length) return <span className="task-muted">Non affectée</span>;
+export function TaskAvatars({ people, emptyLabel = "Non affectée" }: { people: { id: string; name: string; initials: string }[]; emptyLabel?: string }) {
+  if (!people.length) return <span className="task-muted">{emptyLabel}</span>;
   return (
     <span className="task-avatars">
       {people.map((person) => <span className="task-avatar" key={person.id} title={person.name}>{person.initials}</span>)}

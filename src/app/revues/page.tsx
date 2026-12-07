@@ -1,5 +1,11 @@
+import Link from "next/link";
+import { ReviewDecisionChip } from "@/components/deliverables/deliverable-ui";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
+import { formatDateTime } from "@/components/tasks/task-ui";
 import { projectWeeks } from "@/entities/planning/model/plan";
+import { requireMember } from "@/server/auth/session";
+import { getDb } from "@/server/db";
+import { listReviewHistory, listReviewQueue } from "@/server/deliverables/deliverable-store";
 
 const plannedReviews = projectWeeks.flatMap((week) =>
   week.milestone
@@ -7,7 +13,12 @@ const plannedReviews = projectWeeks.flatMap((week) =>
     : [],
 ).map((review, index) => ({ ...review, number: index + 1 }));
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const member = await requireMember();
+  const db = getDb();
+  const [queue, history] = await Promise.all([listReviewQueue(db, member.projectId), listReviewHistory(db, member.projectId)]);
+  const reviewer = member.role === "encadreur";
+
   return (
     <ProjectShell currentPage="Revues">
       <section className="reviews-page">
@@ -20,6 +31,44 @@ export default function ReviewsPage() {
           <div aria-hidden="true" className="reviews-heading-art"><span className="review-signal review-signal-one"/><span className="review-signal review-signal-two"/><span className="review-signal review-signal-three"/><span className="review-center"><i/></span><b className="review-node review-node-one"/><b className="review-node review-node-two"/></div>
         </div>
 
+        <section aria-labelledby="a-examiner" className="task-panel review-queue">
+          <h2 className="task-section-title" id="a-examiner">À examiner <span className="review-queue-count">{queue.length}</span></h2>
+          {queue.length ? (
+            <ul className="review-queue-list">
+              {queue.map((item) => (
+                <li key={item.id}>
+                  <span className="deliverable-version-number">V{item.latest?.version ?? "?"}</span>
+                  <span>
+                    <Link className="task-register-title" href={`/livrables/${item.id}`}>{item.title}</Link>
+                    {item.latest ? <span className="task-register-sub">« {item.latest.title} » — soumise par {item.latest.authorName}, le {formatDateTime(item.latest.createdAt)}</span> : null}
+                  </span>
+                  <Link className={reviewer ? "task-primary-button" : "task-secondary-button"} href={`/livrables/${item.id}`}>{reviewer ? "Examiner" : "Voir"}</Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="task-muted">Aucune version n’attend de revue.</p>
+          )}
+        </section>
+
+        <section aria-labelledby="revues-rendues" className="task-panel">
+          <h2 className="task-section-title" id="revues-rendues">Revues rendues</h2>
+          {history.length ? (
+            <ol className="task-history">
+              {history.map((item) => (
+                <li key={`${item.deliverableId}-${item.version}`}>
+                  <time dateTime={item.createdAt.toISOString()}>{formatDateTime(item.createdAt)}</time>
+                  <p><strong>{item.reviewerName}</strong> — <Link href={`/livrables/${item.deliverableId}`}>{item.deliverableTitle}</Link>, version {item.version} : <ReviewDecisionChip decision={item.decision} /></p>
+                  <blockquote>{item.comment}</blockquote>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="task-muted">Aucune revue rendue pour l’instant.</p>
+          )}
+        </section>
+
+        <h2 className="task-section-title reviews-calendar-title">Rencontres prévues au plan</h2>
         <div className="reviews-summary">
           <span className="reviews-summary-mark">{plannedReviews.length}</span>
           <div><strong>Rencontres de validation inscrites au plan</strong><p>Le calendrier indique la semaine et l’objet de chaque rencontre ; aucune date réelle n’est encore définie.</p></div>
@@ -40,7 +89,7 @@ export default function ReviewsPage() {
           ))}
         </div>
 
-        <div className="reviews-note"><strong>La revue des soumissions viendra ensuite.</strong><p>Cette page présente les rendez-vous du calendrier. Les observations, demandes de correction, décisions d’approbation et historiques de soumission seront ajoutés avec le workflow des livrables.</p></div>
+        <div className="reviews-note"><strong>Rencontres et revues de livrables sont distinctes.</strong><p>Les quatre rencontres ci-dessus sont celles du calendrier, sans date réelle. Les décisions de l’encadreur portent sur les versions soumises des livrables, en haut de page.</p></div>
         <PageFooter />
       </section>
     </ProjectShell>

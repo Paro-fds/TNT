@@ -27,6 +27,11 @@
 | Orientation technique | Next.js, TypeScript, PostgreSQL/Neon et Vercel approuvés comme orientation. |
 | Origine des tâches réelles | Le responsable crée une tâche à la main ou à partir d’une responsabilité du plan (semaine, description et membre R1–R4 préremplis, lien conservé vers le plan). Les responsabilités du plan restent distinctes des tâches. |
 | Droits d’un membre affecté | Il ne modifie que l’état de sa tâche : la faire avancer, la reprendre tant qu’elle n’est pas jugée, la bloquer ou la débloquer. Titre, description, semaine, priorité, durée et affectations restent au responsable. |
+| Rejet d’un livrable | Le livrable rejeté reste rejeté ; seul le responsable du projet peut le rouvrir (retour « En cours »), avec un motif, pour une nouvelle soumission. L’historique est conservé. |
+| Livrable approuvé | L’approbation est définitive : aucune nouvelle version ne peut être soumise ; l’exigence satisfaite le reste. |
+| Soumission d’un livrable | Les membres responsables du livrable et le responsable du projet soumettent ; seul l’encadreur rend une décision (commentaire obligatoire). |
+| Gestion des livrables | Le responsable crée, modifie, confie et relie les livrables aux exigences ; un livrable déjà soumis n’est plus supprimable. |
+| Affichage de l’avancement réel | D’abord sur la page Exigences ; le tableau de bord sera relié dans sa propre tranche. |
 | Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer
@@ -35,10 +40,8 @@
 2. **Phases :** le regroupement des semaines en phases n’est pas encore défini. Aucune phase officielle ne sera préremplie avant validation.
 3. **Référence juridique :** confirmer la référence officielle et le statut du décret avant de l’utiliser comme donnée validée. Le plan le date du 26 mars 2026, l’énoncé officiel (`docs/10`) du 31 mars 2026 ; l’extinction de l’analogique est annoncée par la presse pour le 30 septembre 2027.
 4. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
-5. **Rejet d’un livrable :** que se passe-t-il après un rejet (et non une demande de correction) : le livrable peut-il être soumis à nouveau ?
-6. **Exigence déjà satisfaite :** si un livrable approuvé reçoit plus tard une nouvelle soumission, l’exigence liée reste-t-elle satisfaite jusqu’à la nouvelle décision ?
-7. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
-8. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
+5. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
+6. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
 
 ## Hypothèses à éviter
 
