@@ -179,7 +179,7 @@ Un livrable n’est soumis que s’il passe la liste de contrôle suivante, issu
 - [ ] Les choix majeurs qu’il contient ont été validés par le groupe.
 - [ ] Il suit le plan du rapport arrêté en S2.
 
-Cycle d’un livrable dans l’application : soumission (titre, commentaire, lien externe facultatif), puis décision de l’encadreur : approuvé, corrections demandées ou rejeté. Une exigence devient satisfaite quand tous ses livrables liés sont approuvés. Deux questions restent ouvertes : un livrable rejeté peut-il être soumis à nouveau, et une exigence déjà satisfaite le reste-t-elle pendant une nouvelle soumission ?
+Cycle d’un livrable dans l’application : soumission (titre, commentaire, lien externe facultatif), puis décision de l’encadreur : approuvé, corrections demandées ou rejeté. Une exigence devient satisfaite quand tous ses livrables liés sont approuvés. Un livrable rejeté ne peut être rouvert que par le responsable du projet, avec un motif ; une approbation est définitive, un livrable approuvé ne reçoit donc plus de nouvelle version.
 
 ## Communication
 
@@ -213,7 +213,6 @@ La phase d’exécution se termine quand les neuf exigences sont satisfaites et 
 - [ ] Seuils d’alerte du tableau de bord — groupe
 - [ ] Binômes de relecture croisée — groupe
 - [ ] Délai de soumission avant une rencontre (trois jours proposés) — groupe, avec l’encadreur
-- [ ] Sort d’un livrable rejeté et d’une exigence déjà satisfaite pendant une nouvelle soumission — encadreur
 
 ### Sources
 

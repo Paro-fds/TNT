@@ -36,6 +36,7 @@
 | Animation du signal | Une impulsion unique sur les exigences qui ont progressé depuis la dernière visite (mémorisée par le navigateur) ; jamais en boucle. |
 | Semaine courante et retards | Non calculés tant que la date de démarrage n’est pas connue ; les éléments sont triés par semaine. |
 | Récupération d’accès | En cas d’oubli, le responsable réinitialise le mot de passe d’un membre ou de l’encadreur depuis `/equipe` : un nouveau mot de passe temporaire s’affiche une seule fois, à remettre en main propre et à changer à la prochaine connexion. Toutes les sessions ouvertes du compte sont fermées. Le responsable ne se réinitialise pas dans l’application : une personne ayant accès à la base lance `npm run auth:reset -- --email …` (secours valable pour tout compte). Aucun courriel n’est envoyé. |
+| Phases 5 et 6 | La phase 5 couvre la recette du PFE (S19–S24) et propose un protocole de recette du réseau TNT, sans seuil chiffré ni engagement des institutions. La phase 6 est un cadre d’évaluation à remplir après la soutenance ; aucun résultat n’est prérempli. |
 | Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer

@@ -275,3 +275,17 @@
   .pm-phase-card > a { transition: none; }
   .pm-phase-card > a:hover { transform: none; }
 }
+
+/* Phases 5 et 6 */
+.pm-status-cadre { background: #fbf1df; color: #94672a; }
+.pm-origin-statement { background: #ece8fb; color: #554193; }
+.pm-origin-toObtain { background: #eef1f3; color: #5c6f7a; }
+.pm-part { display: grid; gap: 3px; margin: 26px 0 4px; border-left: 3px solid #4ab3a7; padding: 4px 0 4px 14px; }
+.pm-part span { color: #4f8f88; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.pm-part strong { color: #1d3d44; font-size: 19px; }
+.pm-part p { margin: 0; color: #5c7275; font-size: 13px; }
+.pm-blank { color: #b4c1c0; }
+.pm-live-state { display: inline-block; border-radius: 20px; padding: 3px 8px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.pm-live-done { background: #e5f4ef; color: #1f7a63; }
+.pm-live-active { background: #e8f0fb; color: #3a5f93; }
+.pm-live-pending { background: #eef1f0; color: #7d8e8e; }

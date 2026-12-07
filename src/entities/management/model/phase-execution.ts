@@ -170,7 +170,7 @@ export const executionPhase = {
       { step: "Exigence satisfaite", detail: "Quand tous ses livrables liés sont approuvés" },
     ],
     openQuestions:
-      "Deux questions restent ouvertes : un livrable rejeté peut-il être soumis à nouveau, et une exigence déjà satisfaite le reste-t-elle pendant une nouvelle soumission ?",
+      "Un livrable rejeté ne peut être rouvert que par le responsable du projet, avec un motif ; une approbation est définitive, un livrable approuvé ne reçoit donc plus de nouvelle version.",
   },
   communication: {
     lead: "Qui informe qui, de quoi et quand ; les semaines viennent du plan de travail.",
@@ -200,6 +200,5 @@ export const executionPhase = {
     { item: "Seuils d’alerte du tableau de bord", owner: "Groupe" },
     { item: "Binômes de relecture croisée", owner: "Groupe" },
     { item: "Délai de soumission avant une rencontre (trois jours proposés)", owner: "Groupe, avec l’encadreur" },
-    { item: "Sort d’un livrable rejeté et d’une exigence déjà satisfaite pendant une nouvelle soumission", owner: "Encadreur" },
   ],
 };
