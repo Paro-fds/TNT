@@ -43,14 +43,14 @@ Le responsable du projet créera les comptes. Je recommande Better Auth pour l�
 - Mot de passe temporaire remis en main propre ; un indicateur `must_change_password` impose son changement à la première connexion.
 - Aucun service d’envoi de courriel n’est nécessaire dans le MVP.
 
-La procédure de récupération en cas d’oubli reste à confirmer. Aucun mot de passe en clair ne sera conservé ni affiché après la création du compte.
+Récupération en cas d’oubli (décidée) : le responsable attribue un nouveau mot de passe temporaire depuis `/equipe` et toutes les sessions du compte sont fermées ; le compte du responsable se réinitialise par la commande `npm run auth:reset`. Aucun mot de passe en clair ne sera conservé ni affiché après la création du compte.
 
 ## Questions techniques restantes
 
 1. ORM Drizzle et migrations SQL versionnées retenus comme recommandation d’architecture.
 2. Pilote initial recommandé : Neon WebSocket pour prendre en charge les transactions interactives nécessaires aux opérations multi-tables.
 3. Better Auth retenu (courriels uniques confirmés) ; remise des accès par mot de passe temporaire.
-4. Fixer la procédure de récupération en cas d’oubli de mot de passe.
+4. Procédure de récupération en cas d’oubli de mot de passe : fixée (voir ci-dessus).
 5. Valider le schéma proposé dans [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant de créer les migrations.
 
 ## Références officielles consultées

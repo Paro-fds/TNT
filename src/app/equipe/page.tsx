@@ -6,22 +6,22 @@ import { advisor, groupPractices, projectMembers } from "@/entities/project/mode
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { projectMember, user } from "@/server/db/schema";
-import { canManageAccounts, roleLabels } from "@/server/domain/permissions";
+import { canManageAccounts, canResetPassword, type MemberRole, roleLabels } from "@/server/domain/permissions";
 
 /** Comptes du projet, lus seulement pour le responsable. */
-async function loadAccounts(projectId: string): Promise<AccountRow[]> {
+async function loadAccounts(projectId: string, actor: { memberId: string; role: MemberRole }): Promise<AccountRow[]> {
   const rows = await getDb()
     .select({ memberId: projectMember.id, name: user.name, email: user.email, role: projectMember.role, planRef: projectMember.planRef, pending: user.mustChangePassword })
     .from(projectMember)
     .innerJoin(user, eq(user.id, projectMember.userId))
     .where(eq(projectMember.projectId, projectId))
     .orderBy(projectMember.role, projectMember.planRef, user.name);
-  return rows.map(({ role, ...row }) => ({ ...row, roleLabel: roleLabels[role] }));
+  return rows.map(({ role, ...row }) => ({ ...row, roleLabel: roleLabels[role], resettable: row.memberId !== actor.memberId && canResetPassword(actor.role, role) }));
 }
 
 export default async function TeamPage() {
   const member = await requireMember();
-  const accounts = canManageAccounts(member.role) ? await loadAccounts(member.projectId) : null;
+  const accounts = canManageAccounts(member.role) ? await loadAccounts(member.projectId, member) : null;
   return (
     <ProjectShell currentPage="Équipe">
       <section className="team-page">

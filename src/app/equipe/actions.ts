@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { AccountInputError, createAccount } from "@/server/accounts/account-store";
+import { AccountInputError, createAccount, resetPassword } from "@/server/accounts/account-store";
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { AccessDeniedError, assignableRoles, canManageAccounts, type AssignableRole } from "@/server/domain/permissions";
@@ -39,6 +39,22 @@ export async function createMemberAccount(_previous: CreateAccountState, formDat
     return { created: { name: values.name.trim(), email: created.email, temporaryPassword: created.temporaryPassword } };
   } catch (error) {
     if (error instanceof AccountInputError) return { error: error.message, values };
+    throw error;
+  }
+}
+
+export type ResetPasswordState = { error?: string; temporaryPassword?: string };
+
+/** Réservé au responsable, pour un membre ou l'encadreur ; la règle est revérifiée dans le cas d'usage. */
+export async function resetMemberPassword(targetMemberId: string): Promise<ResetPasswordState> {
+  const actor = await requireMember();
+  if (!canManageAccounts(actor.role)) return { error: new AccessDeniedError().message };
+  try {
+    const reset = await resetPassword(getDb(), { projectId: actor.projectId, targetMemberId, actor: { memberId: actor.memberId, role: actor.role } });
+    revalidatePath("/equipe");
+    return { temporaryPassword: reset.temporaryPassword };
+  } catch (error) {
+    if (error instanceof AccountInputError || error instanceof AccessDeniedError) return { error: error.message };
     throw error;
   }
 }

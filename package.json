@@ -11,6 +11,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/server/db/seed.ts",
     "auth:bootstrap": "tsx src/server/accounts/bootstrap-responsable.ts",
+    "auth:reset": "tsx src/server/accounts/reset-password.ts",
     "docs:docx": "tsx scripts/export-docx.ts"
   },
   "dependencies": {

@@ -17,7 +17,7 @@ export function SignInForm() {
       </label>
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       <button className="auth-submit" disabled={pending} type="submit">{pending ? "Connexion…" : "Se connecter"}</button>
-      <p className="auth-hint">Les comptes sont créés par le responsable du projet ; il n’y a pas d’inscription libre.</p>
+      <p className="auth-hint">Les comptes sont créés par le responsable du projet ; il n’y a pas d’inscription libre. Mot de passe oublié ? Demandez au responsable de le réinitialiser.</p>
     </form>
   );
 }

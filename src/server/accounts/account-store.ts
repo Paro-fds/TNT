@@ -7,8 +7,9 @@
 import { randomInt, randomUUID } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 import type { Database } from "@/server/db/client";
-import { account, activityEvent, projectMember, user } from "@/server/db/schema";
-import type { MemberRole } from "@/server/domain/permissions";
+import { and, eq } from "drizzle-orm";
+import { account, activityEvent, projectMember, session, user } from "@/server/db/schema";
+import { AccessDeniedError, canResetPassword, type MemberRole } from "@/server/domain/permissions";
 
 export type NewAccountInput = {
   projectId: string;
@@ -97,4 +98,63 @@ export async function createAccount(db: Database, rawInput: NewAccountInput) {
     if (conflict) throw new AccountInputError(conflict);
     throw error;
   }
+}
+
+export type PasswordResetInput = {
+  projectId: string;
+  /** Participation dont le mot de passe est réinitialisé. */
+  targetMemberId: string;
+  /**
+   * Responsable qui agit depuis l'application ; absent pour la commande en terminal,
+   * qui sert de secours (y compris pour le responsable lui-même).
+   */
+  actor?: { memberId: string; role: MemberRole } | null;
+};
+
+/**
+ * Remplace le mot de passe par un nouveau mot de passe temporaire, impose son changement
+ * à la prochaine connexion et ferme toutes les sessions ouvertes du compte, en une transaction.
+ * Le mot de passe temporaire est renvoyé une seule fois et n'est conservé nulle part en clair.
+ */
+export async function resetPassword(db: Database, input: PasswordResetInput) {
+  const temporaryPassword = generateTemporaryPassword();
+  const passwordHash = await hashPassword(temporaryPassword);
+
+  const target = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select({ memberId: projectMember.id, userId: projectMember.userId, role: projectMember.role, name: user.name, email: user.email })
+      .from(projectMember)
+      .innerJoin(user, eq(user.id, projectMember.userId))
+      .where(and(eq(projectMember.id, input.targetMemberId), eq(projectMember.projectId, input.projectId)))
+      .for("update")
+      .limit(1);
+    if (!row) throw new AccountInputError("Ce compte n’existe pas dans le projet.");
+    if (input.actor) {
+      if (input.actor.memberId === row.memberId) throw new AccountInputError("Changez votre propre mot de passe depuis « Mot de passe » dans la barre supérieure.");
+      if (!canResetPassword(input.actor.role, row.role)) throw new AccessDeniedError();
+    }
+
+    const updated = await tx
+      .update(account)
+      .set({ password: passwordHash, updatedAt: new Date() })
+      .where(and(eq(account.userId, row.userId), eq(account.providerId, "credential")))
+      .returning({ id: account.id });
+    if (!updated.length) {
+      await tx.insert(account).values({ id: randomUUID(), userId: row.userId, accountId: row.userId, providerId: "credential", password: passwordHash });
+    }
+    await tx.update(user).set({ mustChangePassword: true, updatedAt: new Date() }).where(eq(user.id, row.userId));
+    const closed = await tx.delete(session).where(eq(session.userId, row.userId)).returning({ id: session.id });
+
+    await tx.insert(activityEvent).values({
+      projectId: input.projectId,
+      actorId: input.actor?.memberId ?? row.memberId,
+      type: "account.password_reset",
+      subjectType: "project_member",
+      subjectId: row.memberId,
+      details: { source: input.actor ? "application" : "terminal", closedSessions: closed.length },
+    });
+    return row;
+  });
+
+  return { memberId: target.memberId, name: target.name, email: target.email, temporaryPassword };
 }

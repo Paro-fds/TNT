@@ -754,7 +754,7 @@ h1 span { color: #238b81; }
 /* Comptes du projet (responsable) */
 .account-manager { margin-top: 22px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); padding: 20px 22px 22px; }
 .account-list { display: grid; gap: 8px; margin: 14px 0 18px; }
-.account-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 14px; border: 1px solid #edf2f0; border-radius: 8px; padding: 10px 12px; }
+.account-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 14px; border: 1px solid #edf2f0; border-radius: 8px; padding: 10px 12px; }
 .account-row div { display: grid; min-width: 0; }
 .account-row strong { color: var(--ink-strong); font-size: 13px; }
 .account-row small { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; }
@@ -763,6 +763,14 @@ h1 span { color: #238b81; }
 .account-status-pending { background: #fbf2e3; color: #946524; }
 .account-created { margin-bottom: 16px; border: 1px solid #cfe7e2; border-radius: 8px; background: #f1faf8; padding: 12px 14px; color: var(--ink); font-size: 13px; line-height: 1.55; }
 .account-created p { margin: 4px 0 0; }
+.account-reset-button { border: 1px solid var(--line); border-radius: 7px; background: white; padding: 6px 10px; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.account-reset-button:hover { border-color: var(--teal); color: var(--teal-dark); }
+.account-reset-button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.account-reset-confirm, .account-reset-result { grid-column: 1 / -1; }
+.account-reset-confirm { display: grid; gap: 8px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13px; }
+.account-reset-confirm p { margin: 0; }
+.account-reset-confirm div { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-reset-result { margin: 4px 0 0; }
 .account-created code { border-radius: 5px; background: white; padding: 2px 7px; color: var(--ink-strong); font-size: 14px; font-weight: 700; letter-spacing: .04em; }
 .account-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 14px; }
 .account-form .form-error, .account-form .auth-submit, .account-email-field { grid-column: 1 / -1; }

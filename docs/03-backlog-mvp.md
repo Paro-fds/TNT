@@ -49,6 +49,7 @@
 - Fournir des vues adaptées au responsable, aux membres et à l’encadreur.
 - Afficher un indicateur en pourcentage fondé sur les exigences satisfaites (sur 9) après validation de la règle de satisfaction ; afficher aussi le compte pour garder le calcul lisible.
 - **Fait** : tableau de bord relié aux données (avancement réel, compteurs, éléments à traiter par rôle, triés par semaine). Retards et échéances relatives à la semaine courante attendent la date de démarrage.
+- **Fait** : récupération d’accès en cas d’oubli (réinitialisation par le responsable sur `/equipe`, commande `npm run auth:reset` pour le responsable).
 - **Fait** : commentaires sur tâches, livrables et rencontres (une page par rencontre), sans modification ni suppression, journalisés, avec compteurs.
 - Relier l’illustration de progression aux exigences et aux événements réels après définition de la règle qui détermine qu’une exigence est satisfaite.
 

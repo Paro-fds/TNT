@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { createMemberAccount, type CreateAccountState } from "@/app/equipe/actions";
+import { createMemberAccount, type CreateAccountState, resetMemberPassword, type ResetPasswordState } from "@/app/equipe/actions";
 
-export type AccountRow = { memberId: string; name: string; email: string; roleLabel: string; planRef: string | null; pending: boolean };
+export type AccountRow = { memberId: string; name: string; email: string; roleLabel: string; planRef: string | null; pending: boolean; resettable: boolean };
 type PlanMember = { role: string; name: string; initials: string };
 
 export function AccountManager({ accounts, planMembers }: { accounts: AccountRow[]; planMembers: PlanMember[] }) {
@@ -23,6 +23,7 @@ export function AccountManager({ accounts, planMembers }: { accounts: AccountRow
             <div><strong>{row.name}</strong><small>{row.email}</small></div>
             <span className="account-role">{row.roleLabel}{row.planRef ? ` · ${row.planRef}` : ""}</span>
             <span className={`account-status ${row.pending ? "account-status-pending" : ""}`}>{row.pending ? "Mot de passe temporaire" : "Actif"}</span>
+            {row.resettable ? <PasswordReset row={row} /> : null}
           </article>
         ))}
       </div>
@@ -37,6 +38,37 @@ export function AccountManager({ accounts, planMembers }: { accounts: AccountRow
 
       <AccountForm action={action} key={state.created?.email ?? "nouveau"} pending={pending} planMembers={planMembers} state={state} takenRefs={takenRefs} />
     </section>
+  );
+}
+
+/** Réinitialisation en deux temps (demande puis confirmation) ; le mot de passe n'est affiché qu'une fois. */
+function PasswordReset({ row }: { row: AccountRow }) {
+  const [state, action, pending] = useActionState<ResetPasswordState, FormData>(resetMemberPassword.bind(null, row.memberId), {});
+  const [confirming, setConfirming] = useState(false);
+
+  if (state.temporaryPassword) {
+    return (
+      <div className="account-created account-reset-result" role="status">
+        <strong>Mot de passe réinitialisé pour {row.name}.</strong>
+        <p>Nouveau mot de passe temporaire, affiché une seule fois : <code>{state.temporaryPassword}</code></p>
+        <p>Remettez-le en main propre. Toutes ses sessions ont été fermées ; il devra être changé à la prochaine connexion.</p>
+      </div>
+    );
+  }
+
+  if (!confirming) {
+    return <button className="account-reset-button" onClick={() => setConfirming(true)} type="button">Réinitialiser le mot de passe</button>;
+  }
+
+  return (
+    <form action={action} className="account-reset-confirm">
+      <p>Un nouveau mot de passe temporaire remplacera l’actuel et {row.name} sera déconnecté·e de tous ses appareils.</p>
+      <div>
+        <button className="task-primary-button" disabled={pending} type="submit">{pending ? "Réinitialisation…" : "Confirmer"}</button>
+        <button className="account-reset-button" disabled={pending} onClick={() => setConfirming(false)} type="button">Annuler</button>
+      </div>
+      {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
+    </form>
   );
 }
 

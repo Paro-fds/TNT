@@ -15,6 +15,15 @@ export function canManageAccounts(role: MemberRole): boolean {
   return role === "responsable";
 }
 
+/**
+ * Le responsable réinitialise le mot de passe d'un membre ou de l'encadreur.
+ * Le sien ne se réinitialise pas dans l'application : il le change lui-même,
+ * ou passe par la commande `npm run auth:reset` en cas d'oubli.
+ */
+export function canResetPassword(actorRole: MemberRole, targetRole: MemberRole): boolean {
+  return actorRole === "responsable" && targetRole !== "responsable";
+}
+
 /** Rôles attribuables par le responsable : il n'existe qu'un responsable par projet. */
 export const assignableRoles = ["membre", "encadreur"] as const satisfies readonly MemberRole[];
 export type AssignableRole = (typeof assignableRoles)[number];

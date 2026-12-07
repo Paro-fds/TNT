@@ -35,16 +35,16 @@
 | États du signal de progression | Satisfaite selon la règle validée ; en cours dès qu’un livrable lié a reçu au moins une version ; sinon à démarrer. Jamais déduits des tâches. |
 | Animation du signal | Une impulsion unique sur les exigences qui ont progressé depuis la dernière visite (mémorisée par le navigateur) ; jamais en boucle. |
 | Semaine courante et retards | Non calculés tant que la date de démarrage n’est pas connue ; les éléments sont triés par semaine. |
+| Récupération d’accès | En cas d’oubli, le responsable réinitialise le mot de passe d’un membre ou de l’encadreur depuis `/equipe` : un nouveau mot de passe temporaire s’affiche une seule fois, à remettre en main propre et à changer à la prochaine connexion. Toutes les sessions ouvertes du compte sont fermées. Le responsable ne se réinitialise pas dans l’application : une personne ayant accès à la base lance `npm run auth:reset -- --email …` (secours valable pour tout compte). Aucun courriel n’est envoyé. |
 | Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer
 
-1. **Récupération d’accès :** en cas d’oubli de mot de passe, le responsable attribue-t-il un nouveau mot de passe temporaire ? Qui réinitialise le compte du responsable lui-même ?
-2. **Phases :** le regroupement des semaines en phases n’est pas encore défini. Aucune phase officielle ne sera préremplie avant validation.
-3. **Référence juridique :** confirmer la référence officielle et le statut du décret avant de l’utiliser comme donnée validée. Le plan le date du 26 mars 2026, l’énoncé officiel (`docs/10`) du 31 mars 2026 ; l’extinction de l’analogique est annoncée par la presse pour le 30 septembre 2027.
-4. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
-5. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
-6. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
+1. **Phases :** le regroupement des semaines en phases n’est pas encore défini. Aucune phase officielle ne sera préremplie avant validation.
+2. **Référence juridique :** confirmer la référence officielle et le statut du décret avant de l’utiliser comme donnée validée. Le plan le date du 26 mars 2026, l’énoncé officiel (`docs/10`) du 31 mars 2026 ; l’extinction de l’analogique est annoncée par la presse pour le 30 septembre 2027.
+3. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
+4. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
+5. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
 
 ## Hypothèses à éviter
 

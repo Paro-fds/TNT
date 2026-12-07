@@ -29,6 +29,7 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 - Rôles : responsable du projet, membres et encadreur. Un seul rôle de responsable, sans rôle admin distinct.
 - Les livrables peuvent être confiés à plusieurs membres ; le responsable du projet crée les comptes.
 - Chaque membre et l’encadreur ont un courriel unique. Le responsable crée chaque compte avec un mot de passe temporaire remis en main propre, à changer à la première connexion ; pas d’envoi de courriel. Better Auth (courriel/mot de passe) est retenu.
+- Mot de passe oublié : le responsable réinitialise le compte d’un membre ou de l’encadreur (nouveau mot de passe temporaire remis en main propre, changement imposé, toutes les sessions fermées) ; le responsable passe par la commande `npm run auth:reset`.
 - Une exigence est satisfaite lorsque les livrables qui lui sont liés (au moins un) sont tous approuvés par l’encadreur. Cet état est calculé, jamais stocké ni saisi. L’avancement = exigences satisfaites / 9, en pourcentage avec le compte visible.
 - Tous les membres voient toutes les tâches ; ils ne modifient que les tâches qui leur sont affectées.
 - Une tâche peut être attribuée à plusieurs membres.
@@ -66,7 +67,7 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 - Règles d’autorisation pures dans `src/server/domain/permissions.ts` (comptes) et `src/server/domain/task-rules.ts` (tâches).
 - Mise en ligne : https://suivi-pfe-tnt.vercel.app. Le projet Vercel est relié au dépôt GitHub `Paro-fds/TNT` : chaque push sur `main` redéploie la production, les autres branches donnent des aperçus. `vercel.json` fixe le préréglage Next.js (sans lui, la compilation Vercel échoue).
 - Variables Vercel : `BETTER_AUTH_SECRET` (secret distinct en production/preview et en développement), `BETTER_AUTH_URL=http://localhost:3000` en développement ; en ligne, l’URL est déduite des variables Vercel. Développement local et production partagent la même base Neon.
-- Le compte responsable a été créé par le groupe (`npm run auth:bootstrap`) ; les autres comptes se créent depuis `/equipe`. La récupération d’un mot de passe oublié n’est pas implémentée (question ouverte).
+- Le compte responsable a été créé par le groupe (`npm run auth:bootstrap`) ; les autres comptes se créent depuis `/equipe`. Mot de passe oublié : le responsable réinitialise un membre ou l’encadreur depuis `/equipe` (`resetPassword` dans `account-store.ts`, règle `canResetPassword` : nouveau mot de passe temporaire affiché une fois, `must_change_password` remis à vrai, toutes les sessions fermées, événement `account.password_reset`) ; pour le responsable ou en secours, `npm run auth:reset -- --email …` (`src/server/accounts/reset-password.ts`), à lancer par l’utilisateur lui-même.
 - Espace « Gestion de projet » (entrée de menu après Fiche projet) : `/gestion-projet` présente les six phases (1, 2 et 4 rédigées, 3 = plan S1–S24, 5–6 à venir) ; `/gestion-projet/demarrage` (phase 1 : opportunité, viabilité, business plan) et `/gestion-projet/definition` (phase 2 : contexte, parties prenantes, objectifs, standards, WBS et dictionnaire, budget, dépendances, contraintes, risques) et `/gestion-projet/execution` (phase 4 : cadre, lancement, rôles, rythme de suivi, indicateurs, marge, risques de l’étude RE1–RE9, changements, qualité, communication, outils à construire), avec sommaire d’ancres collé en haut. Données en lecture seule dans `src/entities/management/model/` (`phases.ts`, `statement.ts`, `phase-opportunity.ts`, `phase-definition.ts`, `phase-execution.ts`, `sources.ts`), copiées de `docs/10`–`docs/13` : toute modification doit être faite aux deux endroits. Composants dans `src/components/management/management-ui.tsx`, styles dans `src/app/management.css`. L’énoncé officiel est affiché sur la Fiche projet (`/projet#enonce`).
 - Export Word : convertisseur Markdown → `.docx` dans `src/server/documents/markdown-to-docx.ts` (bibliothèque npm `docx`), catalogue des documents téléchargeables dans `src/server/documents/catalog.ts`. La route `/gestion-projet/export/[document]` (`enonce`, `phase-1`, `phase-2`, `phase-4`) exige `requireMember` et lit `docs/` à l’exécution (`outputFileTracingIncludes` dans `next.config.ts`). Boutons `WordDownloadLink` dans `PhaseHero` et sur `/projet#enonce`. `npm run docs:docx` (`scripts/export-docx.ts`) écrit les mêmes fichiers dans `exports/` (ignoré par Git). Les `.docx` ne se modifient pas à la main : corriger le Markdown, le téléchargement suit automatiquement.
 - Les illustrations par espace sont dans `src/components/illustrations.tsx`.
@@ -79,12 +80,11 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 
 ## Questions ouvertes à garder visibles
 
-1. Récupération d’accès en cas d’oubli de mot de passe, y compris pour le responsable.
-2. Quels regroupements de semaines en phases le groupe souhaite-t-il ? Ne pas les inventer.
-3. Vérifier la référence officielle du décret cité par le plan de travail.
-4. Le plan mentionne des contributions connexes aux exigences en S3/S7 en plus des semaines principales ; garder cette distinction visible.
-5. Confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
-6. Valider le schéma `docs/09`, dont : initialiser un livrable par exigence, statut des livrables hebdomadaires, unité de la durée estimée.
+1. Quels regroupements de semaines en phases le groupe souhaite-t-il ? Ne pas les inventer.
+2. Vérifier la référence officielle du décret cité par le plan de travail.
+3. Le plan mentionne des contributions connexes aux exigences en S3/S7 en plus des semaines principales ; garder cette distinction visible.
+4. Confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
+5. Valider le schéma `docs/09`, dont : initialiser un livrable par exigence, statut des livrables hebdomadaires, unité de la durée estimée.
 
 ## Principes de réalisation
 
