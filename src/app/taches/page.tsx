@@ -5,7 +5,7 @@ import { TaskAvatars, TaskPriorityMark, TaskStatusChip } from "@/components/task
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { canBeAssigned, canManageTasks, taskStatuses, type TaskStatus, taskStatusLabels } from "@/server/domain/task-rules";
-import { listPlannedResponsibilities, listProjectMembers, listTasks, listWeeks } from "@/server/tasks/task-store";
+import { listPlannedResponsibilities, listProjectMembers, listRequirements, listTasks, listWeeks } from "@/server/tasks/task-store";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -32,6 +32,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
         <nav aria-label="Vues des tâches" className="task-tabs">
           <Link aria-current={view === "registre" ? "page" : undefined} href="/taches">Tâches suivies</Link>
           <Link aria-current={view === "plan" ? "page" : undefined} href="/taches?vue=plan">Plan de travail</Link>
+          <Link href="/taches/activites">Activités</Link>
           {manager ? <Link className="task-primary-button task-tabs-action" href="/taches/nouvelle">Nouvelle tâche</Link> : null}
         </nav>
 
@@ -58,23 +59,25 @@ async function PlanView({ projectId, manager }: { projectId: string; manager: bo
 
 async function Register({ projectId, memberId, params }: { projectId: string; memberId: string; params: Awaited<SearchParams> }) {
   const db = getDb();
-  const [tasks, members, weeks] = await Promise.all([listTasks(db, projectId), listProjectMembers(db, projectId), listWeeks(db, projectId)]);
+  const [tasks, members, weeks, requirements] = await Promise.all([listTasks(db, projectId), listProjectMembers(db, projectId), listWeeks(db, projectId), listRequirements(db, projectId)]);
   const assignable = members.filter((m) => canBeAssigned(m.role));
 
   const memberFilter = one(params.membre);
   const weekFilter = Number(one(params.semaine)) || null;
   const statusFilter = (taskStatuses as readonly string[]).includes(one(params.etat)) ? (one(params.etat) as TaskStatus) : null;
   const personId = memberFilter === "moi" ? memberId : memberFilter;
+  const requirementFilter = requirements.some((r) => r.ref === one(params.exigence)) ? one(params.exigence) : "";
 
   const filtered = tasks.filter(
     (t) =>
       (!personId || t.assignees.some((a) => a.id === personId)) &&
       (!weekFilter || t.weekNumber === weekFilter) &&
-      (!statusFilter || t.status === statusFilter),
+      (!statusFilter || t.status === statusFilter) &&
+      (!requirementFilter || t.requirementRefs.includes(requirementFilter)),
   );
   const counts = Object.fromEntries(taskStatuses.map((s) => [s, tasks.filter((t) => t.status === s).length])) as Record<TaskStatus, number>;
   const groups = [...new Set(filtered.map((t) => t.weekNumber))].map((n) => ({ number: n, title: weeks.find((w) => w.number === n)?.title ?? "", tasks: filtered.filter((t) => t.weekNumber === n) }));
-  const filtersActive = Boolean(memberFilter || weekFilter || statusFilter);
+  const filtersActive = Boolean(memberFilter || weekFilter || statusFilter || requirementFilter);
 
   return (
     <>
@@ -109,6 +112,13 @@ async function Register({ projectId, memberId, params }: { projectId: string; me
             {taskStatuses.map((s) => <option key={s} value={s}>{taskStatusLabels[s]}</option>)}
           </select>
         </label>
+        <label className="task-filter-field">
+          <span>Exigence</span>
+          <select defaultValue={requirementFilter} name="exigence">
+            <option value="">Toutes</option>
+            {requirements.map((r) => <option key={r.id} value={r.ref}>{r.ref} · {r.title}</option>)}
+          </select>
+        </label>
         <div className="task-filter-buttons">
           <button className="task-primary-button" type="submit">Filtrer</button>
           {filtersActive ? <Link className="task-clear-button" href="/taches">Effacer</Link> : null}
@@ -129,8 +139,13 @@ async function Register({ projectId, memberId, params }: { projectId: string; me
                 {group.tasks.map((t) => (
                   <li key={t.id}>
                     <TaskStatusChip status={t.status} />
-                    <Link className="task-register-title" href={`/taches/${t.id}`}>{t.title}</Link>
+                    <span>
+                      <Link className="task-register-title" href={`/taches/${t.id}`}>{t.title}</Link>
+                      {t.activityTitle ? <span className="task-register-sub">Activité : {t.activityTitle}</span> : null}
+                    </span>
                     <span className="task-register-meta">
+                      {t.requirementRefs.map((ref) => <span className="task-req-tag" key={ref}>{ref}</span>)}
+                      {t.status === "a_faire" && t.openDependencyCount ? <span className="task-waiting-badge">En attente de {t.openDependencyCount} {t.openDependencyCount > 1 ? "tâches" : "tâche"}</span> : null}
                       <TaskPriorityMark priority={t.priority} />
                       {t.dueWeek ? <span className="task-muted">Échéance S{t.dueWeek}</span> : null}
                       {t.plannedResponsibilityId ? <span className="task-from-plan">Plan</span> : null}

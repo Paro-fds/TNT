@@ -26,7 +26,7 @@
 
 - Créer et modifier tâches avec semaine obligatoire, activité facultative, priorité, échéance, durée estimée et dépendances.
 - Autoriser plusieurs affectations, limitées aux membres du projet.
-- Appliquer les statuts validés et l’approbation du responsable pour terminer une tâche ; fait en tranche 3a avec création depuis le plan, affectations multiples, blocage avec motif et historique. Restent pour 3b : dépendances, activités, liens vers les exigences.
+- Appliquer les statuts validés et l’approbation du responsable pour terminer une tâche ; fait en tranche 3a avec création depuis le plan, affectations multiples, blocage avec motif et historique. Tranche 3b faite : dépendances (démarrage bloqué tant qu’une tâche requise n’est pas terminée, cycles refusés), activités hebdomadaires gérées par le responsable, liens de traçabilité vers les exigences (sans effet sur la satisfaction).
 - Empêcher côté serveur le démarrage d’une tâche dont les dépendances ne sont pas satisfaites.
 - Tracer la création, l’affectation, les changements de statut et les décisions de validation.
 

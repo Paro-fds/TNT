@@ -22,7 +22,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
   const manager = canManageTasks(member.role);
   const available = availableTaskActions(
     { memberId: member.memberId, role: member.role },
-    { status: detail.status, blockedFromStatus: detail.blockedFromStatus, assigneeIds: detail.assignees.map((a) => a.id) },
+    { status: detail.status, blockedFromStatus: detail.blockedFromStatus, assigneeIds: detail.assignees.map((a) => a.id), openDependencyCount: detail.openDependencyCount },
   );
   const lastBlock = detail.status === "bloquee" ? [...detail.events].reverse().find((e) => e.type === "task.status_changed" && e.details?.action === "block") : undefined;
   const lastRefusal = detail.status === "en_cours" ? [...detail.events].reverse().find((e) => e.type === "task.status_changed") : undefined;
@@ -54,6 +54,12 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
             <p className="task-alert"><strong>Clôture refusée</strong> — {String(lastRefusal.details.comment)}</p>
           ) : null}
 
+          {detail.status === "a_faire" && detail.openDependencyCount ? (
+            <p className="task-alert task-alert-waiting">
+              <strong>En attente</strong> — la tâche pourra commencer quand {detail.openDependencyCount > 1 ? `les ${detail.openDependencyCount} tâches dont elle dépend seront terminées` : "la tâche dont elle dépend sera terminée"}.
+            </p>
+          ) : null}
+
           <TaskStatusControls action={changeTaskStatusAction.bind(null, detail.id)} available={available} key={`${detail.status}-${detail.events.length}`} />
           {!available.length && member.role !== "encadreur" && detail.status !== "terminee" ? (
             <p className="task-muted task-hint">{manager ? "Aucune action d’état pour vous à ce stade : les membres affectés font avancer la tâche." : "Seuls les membres affectés et le responsable changent l’état de cette tâche."}</p>
@@ -65,10 +71,29 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
             <div><dt>Échéance</dt><dd>{detail.dueWeek ? `Fin de S${detail.dueWeek}` : "—"}</dd></div>
             <div><dt>Priorité</dt><dd>{taskPriorityLabels[detail.priority]}</dd></div>
             <div><dt>Durée estimée</dt><dd>{detail.estimatedHours ? `${detail.estimatedHours.replace(".", ",")} h` : "—"}</dd></div>
+            <div><dt>Activité</dt><dd>{detail.activity ? detail.activity.title : "—"}</dd></div>
+            <div><dt>Exigences liées</dt><dd>{detail.requirements.length ? detail.requirements.map((r) => <Link className="task-req-tag" href="/exigences" key={r.id} title={r.title}>{r.ref}</Link>) : "—"}</dd></div>
             <div><dt>Créée par</dt><dd>{detail.createdByName}, le {formatDateTime(detail.createdAt)}</dd></div>
           </dl>
 
           {detail.description ? <div className="task-description"><p className="pm-subtitle">Description</p><p>{detail.description}</p></div> : null}
+
+          {detail.dependencies.length || detail.dependents.length ? (
+            <div className="task-links">
+              {detail.dependencies.length ? (
+                <div>
+                  <p className="pm-subtitle">Dépend de</p>
+                  <ul>{detail.dependencies.map((t) => <li key={t.id}><TaskStatusChip status={t.status} /><Link href={`/taches/${t.id}`}>{t.title}</Link><span className="task-muted">S{t.weekNumber}</span></li>)}</ul>
+                </div>
+              ) : null}
+              {detail.dependents.length ? (
+                <div>
+                  <p className="pm-subtitle">Attendue par</p>
+                  <ul>{detail.dependents.map((t) => <li key={t.id}><TaskStatusChip status={t.status} /><Link href={`/taches/${t.id}`}>{t.title}</Link><span className="task-muted">S{t.weekNumber}</span></li>)}</ul>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
 
           {detail.plannedResponsibility ? (
             <p className="task-plan-origin">Issue du plan de travail : <strong>S{detail.plannedResponsibility.weekNumber} · {detail.plannedResponsibility.planRef}</strong> — {detail.plannedResponsibility.description}</p>

@@ -5,7 +5,7 @@ import { TaskForm, type TaskFormValues } from "@/components/tasks/task-form";
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { canBeAssigned, canManageTasks } from "@/server/domain/task-rules";
-import { getPlannedResponsibility, listProjectMembers, listWeeks } from "@/server/tasks/task-store";
+import { getPlannedResponsibility, listActivities, listProjectMembers, listRequirements, listTaskOptions, listWeeks, requirementIdsForWeek } from "@/server/tasks/task-store";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -24,11 +24,16 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
   }
 
   const db = getDb();
-  const [members, weeks, planned] = await Promise.all([
+  const [members, weeks, planned, activities, requirements, taskOptions] = await Promise.all([
     listProjectMembers(db, member.projectId),
     listWeeks(db, member.projectId),
     depuis && UUID.test(depuis) ? getPlannedResponsibility(db, member.projectId, depuis) : Promise.resolve(null),
+    listActivities(db, member.projectId),
+    listRequirements(db, member.projectId),
+    listTaskOptions(db, member.projectId),
   ]);
+  // Depuis le plan : exigences rattachées à la semaine, modifiables.
+  const plannedRequirementIds = planned ? await requirementIdsForWeek(db, member.projectId, planned.weekNumber) : [];
   const assignable = members.filter((m) => canBeAssigned(m.role));
   const plannedOwner = planned ? assignable.find((m) => m.planRef === planned.planRef) : undefined;
 
@@ -41,6 +46,9 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
     estimatedHours: "",
     assigneeIds: plannedOwner ? [plannedOwner.id] : [],
     plannedResponsibilityId: planned?.id ?? null,
+    activityId: null,
+    requirementIds: plannedRequirementIds,
+    dependencyIds: [],
   };
 
   return (
@@ -56,7 +64,7 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
               {plannedOwner ? null : <em> Aucun compte n’est relié à {planned.planRef} : affectez la tâche à la main ou créez d’abord le compte.</em>}
             </p>
           ) : null}
-          <TaskForm action={createTaskAction} cancelHref={planned ? "/taches?vue=plan" : "/taches"} members={assignable} submitLabel="Créer la tâche" values={values} weeks={weeks} />
+          <TaskForm action={createTaskAction} activities={activities} requirements={requirements} taskOptions={taskOptions} cancelHref={planned ? "/taches?vue=plan" : "/taches"} members={assignable} submitLabel="Créer la tâche" values={values} weeks={weeks} />
         </div>
         <PageFooter />
       </section>

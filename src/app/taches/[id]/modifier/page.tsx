@@ -6,7 +6,7 @@ import { TaskForm } from "@/components/tasks/task-form";
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { canBeAssigned, canManageTasks } from "@/server/domain/task-rules";
-import { getTaskDetail, listProjectMembers, listWeeks } from "@/server/tasks/task-store";
+import { getTaskDetail, listActivities, listProjectMembers, listRequirements, listTaskOptions, listWeeks } from "@/server/tasks/task-store";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,7 +15,14 @@ export default async function EditTaskPage({ params }: { params: Promise<{ id: s
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const db = getDb();
-  const [detail, members, weeks] = await Promise.all([getTaskDetail(db, member.projectId, id), listProjectMembers(db, member.projectId), listWeeks(db, member.projectId)]);
+  const [detail, members, weeks, activities, requirements, taskOptions] = await Promise.all([
+    getTaskDetail(db, member.projectId, id),
+    listProjectMembers(db, member.projectId),
+    listWeeks(db, member.projectId),
+    listActivities(db, member.projectId),
+    listRequirements(db, member.projectId),
+    listTaskOptions(db, member.projectId, id),
+  ]);
   if (!detail) notFound();
 
   return (
@@ -28,6 +35,9 @@ export default async function EditTaskPage({ params }: { params: Promise<{ id: s
           {canManageTasks(member.role) ? (
             <TaskForm
               action={updateTaskAction.bind(null, id)}
+              activities={activities}
+              requirements={requirements}
+              taskOptions={taskOptions}
               cancelHref={`/taches/${id}`}
               members={members.filter((m) => canBeAssigned(m.role))}
               submitLabel="Enregistrer"
@@ -40,6 +50,9 @@ export default async function EditTaskPage({ params }: { params: Promise<{ id: s
                 estimatedHours: detail.estimatedHours?.replace(".", ",") ?? "",
                 assigneeIds: detail.assignees.map((a) => a.id),
                 plannedResponsibilityId: null,
+                activityId: detail.activity?.id ?? null,
+                requirementIds: detail.requirements.map((r) => r.id),
+                dependencyIds: detail.dependencies.map((d) => d.id),
               }}
               weeks={weeks}
             />

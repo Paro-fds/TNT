@@ -9,8 +9,11 @@ import { type TaskAction, TaskRuleError } from "@/server/domain/task-rules";
 import {
   type Actor,
   changeTaskStatus,
+  createActivity,
   createTask,
+  deleteActivity,
   deleteTask,
+  renameActivity,
   type RawTaskInput,
   TaskInputError,
   updateTask,
@@ -34,6 +37,9 @@ function readTaskForm(formData: FormData): RawTaskInput {
     estimatedHours: formData.get("estimatedHours"),
     assigneeIds: formData.getAll("assigneeIds"),
     plannedResponsibilityId: formData.get("plannedResponsibilityId"),
+    activityId: formData.get("activityId"),
+    requirementIds: formData.getAll("requirementIds"),
+    dependencyIds: formData.getAll("dependencyIds"),
   };
 }
 
@@ -100,4 +106,33 @@ export async function changeTaskStatusAction(taskId: string, previous: TaskStatu
   revalidatePath("/taches");
   revalidatePath(`/taches/${taskId}`);
   return { done: (previous.done ?? 0) + 1 };
+}
+
+// ------------------------------------------------------------------ activités
+
+export type ActivityState = { error?: string; done?: number };
+
+async function runActivity(previous: ActivityState, operation: (actor: Actor) => Promise<void>): Promise<ActivityState> {
+  const actor = await currentActor();
+  try {
+    await operation(actor);
+  } catch (error) {
+    const message = knownError(error);
+    if (message) return { error: message };
+    throw error;
+  }
+  revalidatePath("/taches", "layout");
+  return { done: (previous.done ?? 0) + 1 };
+}
+
+export async function createActivityAction(previous: ActivityState, formData: FormData): Promise<ActivityState> {
+  return runActivity(previous, (actor) => createActivity(getDb(), actor, formData.get("weekNumber"), formData.get("title")));
+}
+
+export async function renameActivityAction(activityId: string, previous: ActivityState, formData: FormData): Promise<ActivityState> {
+  return runActivity(previous, (actor) => renameActivity(getDb(), actor, activityId, formData.get("title")));
+}
+
+export async function deleteActivityAction(activityId: string, previous: ActivityState): Promise<ActivityState> {
+  return runActivity(previous, (actor) => deleteActivity(getDb(), actor, activityId));
 }

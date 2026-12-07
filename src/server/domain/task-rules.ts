@@ -41,7 +41,13 @@ export const taskActionLabels: Record<TaskAction, string> = {
 export const actionsRequiringComment: ReadonlySet<TaskAction> = new Set<TaskAction>(["refuse", "block", "unblock"]);
 
 export type TaskActor = { memberId: string; role: MemberRole };
-export type TaskState = { status: TaskStatus; blockedFromStatus: TaskStatus | null; assigneeIds: readonly string[] };
+export type TaskState = {
+  status: TaskStatus;
+  blockedFromStatus: TaskStatus | null;
+  assigneeIds: readonly string[];
+  /** Nombre de tâches dont celle-ci dépend et qui ne sont pas encore terminées. */
+  openDependencyCount?: number;
+};
 
 export class TaskRuleError extends Error {
   constructor(message: string) {
@@ -79,7 +85,8 @@ export function availableTaskActions(actor: TaskActor, task: TaskState): TaskAct
   const manager = canManageTasks(actor.role);
   const actions: TaskAction[] = [];
 
-  if (assignee && task.status === "a_faire") actions.push("start");
+  // Une tâche ne démarre que lorsque toutes celles dont elle dépend sont terminées.
+  if (assignee && task.status === "a_faire" && !task.openDependencyCount) actions.push("start");
   if (assignee && task.status === "en_cours") actions.push("submit");
   if (manager && task.status === "en_revision") actions.push("approve", "refuse");
   if (assignee && task.status === "en_revision") actions.push("withdraw");
@@ -95,6 +102,11 @@ export function applyTaskAction(
   action: TaskAction,
   comment: string,
 ): { status: TaskStatus; blockedFromStatus: TaskStatus | null } {
+  if (action === "start" && task.status === "a_faire" && task.openDependencyCount) {
+    throw new TaskRuleError(
+      `Cette tâche ne peut pas commencer : ${task.openDependencyCount > 1 ? `${task.openDependencyCount} tâches dont elle dépend ne sont pas terminées` : "une tâche dont elle dépend n’est pas terminée"}.`,
+    );
+  }
   if (!availableTaskActions(actor, task).includes(action)) {
     throw new TaskRuleError(
       task.status === "terminee"
@@ -120,4 +132,27 @@ export function applyTaskAction(
     case "unblock":
       return { status: task.blockedFromStatus ?? "a_faire", blockedFromStatus: null };
   }
+}
+
+/**
+ * Vrai si ajouter « taskId dépend de dependsOn » créerait un cycle, c'est-à-dire si `taskId`
+ * est déjà atteignable depuis l'une des tâches de `dependsOn` en suivant les dépendances existantes.
+ */
+export function createsDependencyCycle(taskId: string, dependsOn: readonly string[], edges: readonly { taskId: string; dependsOnTaskId: string }[]): boolean {
+  if (dependsOn.includes(taskId)) return true;
+  const next = new Map<string, string[]>();
+  for (const edge of edges) {
+    if (edge.taskId === taskId) continue; // les dépendances actuelles de la tâche sont remplacées
+    next.set(edge.taskId, [...(next.get(edge.taskId) ?? []), edge.dependsOnTaskId]);
+  }
+  const seen = new Set<string>();
+  const stack = [...dependsOn];
+  while (stack.length) {
+    const current = stack.pop()!;
+    if (current === taskId) return true;
+    if (seen.has(current)) continue;
+    seen.add(current);
+    stack.push(...(next.get(current) ?? []));
+  }
+  return false;
 }
