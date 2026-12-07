@@ -62,6 +62,8 @@ export function describeTaskEvent(event: TaskEvent): { text: ReactNode; comment?
         comment: typeof d.comment === "string" ? d.comment : undefined,
       };
     }
+    case "comment.added":
+      return { text: "a commenté", comment: typeof d.excerpt === "string" ? d.excerpt : undefined };
     default:
       return { text: event.type };
   }

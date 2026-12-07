@@ -6,6 +6,8 @@ import { projectWeeks } from "@/entities/planning/model/plan";
 import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { listReviewHistory, listReviewQueue } from "@/server/deliverables/deliverable-store";
+import { CommentCount } from "@/components/comments/comment-thread";
+import { countCommentsBy, listMilestones } from "@/server/comments/comment-store";
 
 const plannedReviews = projectWeeks.flatMap((week) =>
   week.milestone
@@ -16,7 +18,13 @@ const plannedReviews = projectWeeks.flatMap((week) =>
 export default async function ReviewsPage() {
   const member = await requireMember();
   const db = getDb();
-  const [queue, history] = await Promise.all([listReviewQueue(db, member.projectId), listReviewHistory(db, member.projectId)]);
+  const [queue, history, milestones, commentCounts] = await Promise.all([
+    listReviewQueue(db, member.projectId),
+    listReviewHistory(db, member.projectId),
+    listMilestones(db, member.projectId),
+    countCommentsBy(db, member.projectId, "milestone"),
+  ]);
+  const milestoneIdOf = (week: number) => milestones.find((m) => m.weekNumber === week)?.id;
   const reviewer = member.role === "encadreur";
 
   return (
@@ -81,10 +89,10 @@ export default async function ReviewsPage() {
               <div className="review-timeline-marker"><span>{review.number}</span></div>
               <div className="review-card-content">
                 <div className="review-card-top"><span className="review-number-label">RENCONTRE N°{review.number}</span><span className="review-week-label">S{review.week}</span></div>
-                <h2>{review.subject}</h2>
+                <h2><Link className="review-card-link" href={`/revues/rencontres/${review.number}`}>{review.subject}</Link></h2>
                 <div className="review-deliverable"><span className="deliverable-mark"/><div><small>RÉSULTAT À PRÉSENTER</small><strong>{review.deliverable}</strong></div></div>
               </div>
-              <div className="review-card-state"><span/><small>Prévue au plan</small></div>
+              <div className="review-card-state"><span/><small>Prévue au plan</small><CommentCount count={commentCounts.get(milestoneIdOf(review.week) ?? "")} /></div>
             </article>
           ))}
         </div>

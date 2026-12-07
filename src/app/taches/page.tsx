@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { CommentCount } from "@/components/comments/comment-thread";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
+import { countCommentsBy } from "@/server/comments/comment-store";
 import { type PlanLink, ProjectTaskBrowser } from "@/components/project-task-browser";
 import { TaskAvatars, TaskPriorityMark, TaskStatusChip } from "@/components/tasks/task-ui";
 import { requireMember } from "@/server/auth/session";
@@ -59,7 +61,7 @@ async function PlanView({ projectId, manager }: { projectId: string; manager: bo
 
 async function Register({ projectId, memberId, params }: { projectId: string; memberId: string; params: Awaited<SearchParams> }) {
   const db = getDb();
-  const [tasks, members, weeks, requirements] = await Promise.all([listTasks(db, projectId), listProjectMembers(db, projectId), listWeeks(db, projectId), listRequirements(db, projectId)]);
+  const [tasks, members, weeks, requirements, commentCounts] = await Promise.all([listTasks(db, projectId), listProjectMembers(db, projectId), listWeeks(db, projectId), listRequirements(db, projectId), countCommentsBy(db, projectId, "task")]);
   const assignable = members.filter((m) => canBeAssigned(m.role));
 
   const memberFilter = one(params.membre);
@@ -146,6 +148,7 @@ async function Register({ projectId, memberId, params }: { projectId: string; me
                     <span className="task-register-meta">
                       {t.requirementRefs.map((ref) => <span className="task-req-tag" key={ref}>{ref}</span>)}
                       {t.status === "a_faire" && t.openDependencyCount ? <span className="task-waiting-badge">En attente de {t.openDependencyCount} {t.openDependencyCount > 1 ? "tâches" : "tâche"}</span> : null}
+                      <CommentCount count={commentCounts.get(t.id)} />
                       <TaskPriorityMark priority={t.priority} />
                       {t.dueWeek ? <span className="task-muted">Échéance S{t.dueWeek}</span> : null}
                       {t.plannedResponsibilityId ? <span className="task-from-plan">Plan</span> : null}

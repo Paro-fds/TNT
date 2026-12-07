@@ -83,3 +83,19 @@ a.metric-card:focus-visible { outline: 3px solid #8bd2c9; outline-offset: 2px; }
 .dashboard-action-main a { overflow: hidden; color: var(--ink-strong); font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .dashboard-action-main a:hover { color: var(--teal-dark); text-decoration: underline; }
 .dashboard-action-main small { color: #8a9a9b; font-size: 10px; }
+
+/* Commentaires (tâches, livrables, rencontres) — jamais modifiés ni supprimés */
+.comment-total { display: inline-grid; min-width: 22px; height: 22px; margin-left: 6px; place-items: center; border-radius: 11px; background: #eef5f3; color: #2d7d73; font-size: 11px; vertical-align: middle; }
+.comment-list { display: grid; gap: 12px; margin: 0 0 14px; padding: 0; list-style: none; }
+.comment-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.comment-list .task-avatar { width: 28px; height: 28px; margin-left: 0; }
+.comment-meta { margin: 0; color: #8a9a9b; font-size: 10.5px; }
+.comment-meta strong { color: #29474d; font-size: 11.5px; }
+.comment-body { margin: 3px 0 0; color: #3f5a5e; font-size: 12.5px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.comment-empty { margin: 0 0 12px; }
+.comment-form { display: grid; gap: 8px; max-width: 720px; border-top: 1px solid #f0f3f2; padding-top: 12px; }
+.comment-count { display: inline-flex; align-items: center; gap: 3px; color: #6f8486; font-size: 10px; font-weight: 600; }
+.comment-count svg { width: 13px; height: 13px; }
+.review-card-link { color: inherit; }
+.review-card-link:hover { color: var(--teal-dark); text-decoration: underline; }
+.review-card-link:focus-visible { outline: 3px solid #8bd2c9; outline-offset: 2px; }

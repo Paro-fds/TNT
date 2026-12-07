@@ -13,7 +13,7 @@
 | Planification | Le responsable modifie semaines et activités. |
 | Soumission de livrable sans fichier | Titre, commentaire et lien externe facultatif. |
 | Corrections de livrable | Après demande de correction, retour en cours jusqu’à une nouvelle soumission. |
-| Commentaires | Autorisés sur tâches, livrables et jalons. |
+| Commentaires | Autorisés sur tâches, livrables et jalons (rencontres). Tout participant (responsable, membres, encadreur) commente toute cible ; un commentaire publié n’est jamais modifié ni supprimé. Chaque rencontre a sa page (`/revues/rencontres/N`). |
 | Responsables des livrables | Un livrable peut être confié à plusieurs membres. |
 | Comptes et accès | Chaque membre et l’encadreur disposent d’un courriel unique. Le responsable crée chaque compte avec un mot de passe temporaire, remis en main propre, que la personne doit changer à sa première connexion. Aucun envoi de courriel n’est requis. |
 | Authentification | Better Auth (courriel et mot de passe), la condition des courriels uniques étant remplie. |

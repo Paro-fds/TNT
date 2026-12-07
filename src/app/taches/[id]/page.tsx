@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { changeTaskStatusAction, deleteTaskAction } from "@/app/taches/actions";
+import { CommentThread } from "@/components/comments/comment-thread";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
 import { TaskDeleteButton } from "@/components/tasks/task-delete-button";
 import { TaskStatusControls } from "@/components/tasks/task-status-controls";
@@ -99,6 +100,8 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
             <p className="task-plan-origin">Issue du plan de travail : <strong>S{detail.plannedResponsibility.weekNumber} · {detail.plannedResponsibility.planRef}</strong> — {detail.plannedResponsibility.description}</p>
           ) : null}
         </article>
+
+        <CommentThread projectId={member.projectId} target={{ kind: "task", id: detail.id }} />
 
         <section aria-labelledby="historique" className="task-panel">
           <h2 className="task-section-title" id="historique">Historique</h2>

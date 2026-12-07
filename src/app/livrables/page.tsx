@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { CommentCount } from "@/components/comments/comment-thread";
 import { DeliverableStatusChip } from "@/components/deliverables/deliverable-ui";
+import { countCommentsBy } from "@/server/comments/comment-store";
 import { ProjectDeliverableBrowser } from "@/components/project-deliverable-browser";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
 import { TaskAvatars } from "@/components/tasks/task-ui";
@@ -54,7 +56,7 @@ export default async function DeliverablesPage({ searchParams }: { searchParams:
 
 async function Register({ projectId, memberId, params }: { projectId: string; memberId: string; params: Awaited<SearchParams> }) {
   const db = getDb();
-  const [deliverables, members, requirements] = await Promise.all([listDeliverables(db, projectId), listProjectMembers(db, projectId), listRequirements(db, projectId)]);
+  const [deliverables, members, requirements, commentCounts] = await Promise.all([listDeliverables(db, projectId), listProjectMembers(db, projectId), listRequirements(db, projectId), countCommentsBy(db, projectId, "deliverable")]);
   const owners = members.filter((m) => canOwnDeliverable(m.role));
 
   const memberFilter = one(params.membre);
@@ -124,7 +126,7 @@ async function Register({ projectId, memberId, params }: { projectId: string; me
                 <Link className="task-register-title" href={`/livrables/${d.id}`}>{d.title}</Link>
                 <span className="task-register-sub">{d.versionCount ? `${d.versionCount} ${d.versionCount > 1 ? "versions soumises" : "version soumise"}` : "Aucune version soumise"}</span>
               </span>
-              <span className="task-register-meta">{d.requirementRefs.map((ref) => <span className="task-req-tag" key={ref}>{ref}</span>)}</span>
+              <span className="task-register-meta"><CommentCount count={commentCounts.get(d.id)} />{d.requirementRefs.map((ref) => <span className="task-req-tag" key={ref}>{ref}</span>)}</span>
               <DeliverableStatusChip status={d.status} />
               <TaskAvatars emptyLabel="Non confié" people={d.assignees} />
             </li>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { deleteDeliverableAction, reopenDeliverableAction, reviewDeliverableAction, submitDeliverableAction } from "@/app/livrables/actions";
 import { DeliverableDeleteButton, ReopenForm, ReviewForm, SubmissionForm } from "@/components/deliverables/deliverable-steps";
 import { DeliverableStatusChip, describeDeliverableEvent, ReviewDecisionChip } from "@/components/deliverables/deliverable-ui";
+import { CommentThread } from "@/components/comments/comment-thread";
 import { PageFooter, ProjectShell } from "@/components/project-shell";
 import { formatDateTime, TaskAvatars } from "@/components/tasks/task-ui";
 import { requireMember } from "@/server/auth/session";
@@ -98,6 +99,8 @@ export default async function DeliverablePage({ params }: { params: Promise<{ id
             <p className="task-muted">Aucune version soumise pour l’instant.</p>
           )}
         </section>
+
+        <CommentThread projectId={member.projectId} target={{ kind: "deliverable", id: detail.id }} />
 
         <section aria-labelledby="historique" className="task-panel">
           <h2 className="task-section-title" id="historique">Historique</h2>
