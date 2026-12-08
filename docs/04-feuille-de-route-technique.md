@@ -6,7 +6,7 @@ La première tranche fournit le socle visuel : App Router Next.js/TypeScript, ta
 
 ## Étape 1 — Fermer les décisions métier
 
-Fait pour les comptes et l’accès initial, le statut Bloquée et le refus de clôture, le critère de satisfaction des exigences et le modèle métier. Récupération d’accès et suites d’un rejet de livrable tranchées depuis. Restent ouverts : phases, référence juridique (voir [02-decisions-et-questions.md](02-decisions-et-questions.md)).
+Fait pour les comptes et l’accès initial, le statut Bloquée et le refus de clôture, le critère de satisfaction des exigences et le modèle métier. Récupération d’accès et suites d’un rejet de livrable tranchées depuis. Référence juridique vérifiée sur le texte du décret. Restent ouverts : phases (voir [02-decisions-et-questions.md](02-decisions-et-questions.md)).
 
 ## Étape 2 — Valider l’architecture détaillée
 

@@ -1,8 +1,9 @@
 /**
- * Pages consultées pour les phases 1 et 2 (au 4 décembre 2026), citées par clé.
- * Source unique : docs/11 et docs/12.
+ * Pages consultées pour les phases 1 et 2 (au 4 décembre 2026), citées par clé, et texte officiel du décret
+ * (lien interne vers sa fiche sur la Fiche projet). Source unique : docs/11, docs/12 et docs/16.
  */
 export type SourceKey =
+  | "decree"
   | "conatelTransition"
   | "conatelStrategy"
   | "nouvellisteDecree"
@@ -19,6 +20,7 @@ export type SourceKey =
 export type Source = { label: string; title: string; url: string; note?: string };
 
 export const sources: Record<SourceKey, Source> = {
+  decree: { label: "Décret", title: "Décret du 27 mars 2026 portant migration vers la TNT, Le Moniteur, Spécial n° 17, 31 mars 2026", url: "/projet#decret", note: "texte officiel" },
   conatelTransition: { label: "CONATEL", title: "La transition de la télévision analogique vers la télévision numérique en Haïti", url: "https://conatel.gouv.ht/node/103" },
   conatelStrategy: { label: "CONATEL", title: "Plan stratégique pour la transition (réunion du 10 août 2016)", url: "https://conatel.gouv.ht/node/231" },
   nouvellisteDecree: { label: "Le Nouvelliste", title: "Publication du décret sur la migration vers la TNT", url: "https://lenouvelliste.com/article/266087/le-decret-portant-sur-la-migration-de-la-television-analogique-vers-la-television-numerique-terrestre-en-haiti-enfin-publie", note: "lecture partielle, accès restreint" },

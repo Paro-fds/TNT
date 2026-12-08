@@ -36,16 +36,16 @@
 | Animation du signal | Une impulsion unique sur les exigences qui ont progressé depuis la dernière visite (mémorisée par le navigateur) ; jamais en boucle. |
 | Semaine courante et retards | Non calculés tant que la date de démarrage n’est pas connue ; les éléments sont triés par semaine. |
 | Récupération d’accès | En cas d’oubli, le responsable réinitialise le mot de passe d’un membre ou de l’encadreur depuis `/equipe` : un nouveau mot de passe temporaire s’affiche une seule fois, à remettre en main propre et à changer à la prochaine connexion. Toutes les sessions ouvertes du compte sont fermées. Le responsable ne se réinitialise pas dans l’application : une personne ayant accès à la base lance `npm run auth:reset -- --email …` (secours valable pour tout compte). Aucun courriel n’est envoyé. |
+| Référence juridique | Décret du 27 mars 2026 portant migration de la télévision analogique vers la TNT, publié au *Moniteur*, 181ᵉ année, Spécial n° 17, du 31 mars 2026, vérifié sur le texte officiel fourni par le groupe. Ses dispositions (canaux 2 à 19 pour la TNT en clair, extinction progressive au plus tard le 30 septembre 2027, stations converties en éditeurs de service, simulcast de trois mois à l’article 11) remplacent ce que les documents tiraient de la presse ; fiche dans [16-decret-migration-tnt.md](16-decret-migration-tnt.md). |
 | Phases 5 et 6 | La phase 5 couvre la recette du PFE (S19–S24) et propose un protocole de recette du réseau TNT, sans seuil chiffré ni engagement des institutions. La phase 6 est un cadre d’évaluation à remplir après la soutenance ; aucun résultat n’est prérempli. |
 | Découpage de la tranche « Tâches suivies » | Tâches, affectations, états, approbation et refus de clôture, blocage, historique d’abord ; dépendances, activités et liens vers les exigences dans la tranche suivante. |
 
 ## Questions à confirmer
 
 1. **Phases :** le regroupement des semaines en phases n’est pas encore défini. Aucune phase officielle ne sera préremplie avant validation.
-2. **Référence juridique :** confirmer la référence officielle et le statut du décret avant de l’utiliser comme donnée validée. Le plan le date du 26 mars 2026, l’énoncé officiel (`docs/10`) du 31 mars 2026 ; l’extinction de l’analogique est annoncée par la presse pour le 30 septembre 2027.
-3. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
-4. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
-5. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
+2. **Semaines associées aux exigences :** le tableau de couverture donne les semaines principales, tandis que le calendrier hebdomadaire rattache aussi E3–E7 à l’étude TNH en S7 et E8 à la collecte en S3. Les deux sont conservées séparément.
+3. **Déploiement :** confirmer que le pilote Neon WebSocket convient au déploiement Vercel choisi.
+4. **Schéma de données :** valider la proposition de [09-proposition-schema-donnees.md](09-proposition-schema-donnees.md) avant la création des migrations.
 
 ## Hypothèses à éviter
 

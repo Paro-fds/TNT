@@ -15,16 +15,16 @@ C’est une **version préliminaire, rédigée avant S1**. Les chiffres qui dép
 
 ## Contexte et cadre réglementaire
 
-La migration n’est plus une option en Haïti : un décret de 2026 impose l’extinction de l’analogique au **30 septembre 2027**, selon la presse qui en rend compte. La question pour la zone métropolitaine n’est donc plus « faut-il migrer ? » mais « comment migrer à temps et à quelles conditions ? ».
+La migration n’est plus une option en Haïti : le [décret du 27 mars 2026](16-decret-migration-tnt.md) impose l’arrêt de la diffusion analogique **au plus tard le 30 septembre 2027** (art. 54). La question pour la zone métropolitaine n’est donc plus « faut-il migrer ? » mais « comment migrer à temps et à quelles conditions ? ».
 
 | Élément | Ce que disent les sources | À vérifier |
 | --- | --- | --- |
-| Norme | L’État a adopté la norme américaine ATSC pour la TNT, déjà mentionnée lors d’une réunion CONATEL du 10 août 2016 ([CONATEL](https://conatel.gouv.ht/node/231), [CONATEL](https://conatel.gouv.ht/node/103)). | Version ATSC 1.0 ou 3.0 non précisée (E2, S2/S6). |
-| Décret | Décret publié au *Moniteur*, annoncé par un communiqué CONATEL du 7 avril 2026 ; daté du 26 mars 2026 par [Le Nouvelliste](https://lenouvelliste.com/article/267612/une-feuille-de-route-et-un-plan-operationnel-pour-la-migration-vers-la-television-numerique-terrestre-en-haiti) (qui signale aussi une feuille de route et un plan opérationnel du CONATEL), du 31 mars 2026 par Rezo Nòdwès ([Le Nouvelliste](https://lenouvelliste.com/article/266087/le-decret-portant-sur-la-migration-de-la-television-analogique-vers-la-television-numerique-terrestre-en-haiti-enfin-publie), [Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Deux dates circulent (26 ou 31 mars) : date et numéro du *Moniteur* à confirmer sur le texte officiel ; feuille de route du CONATEL à obtenir. |
-| Extinction | Plus aucune émission analogique à compter du 30 septembre 2027 ; les concessions historiques VHF/UHF deviennent caduques à cette date ([Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Durée exacte du simulcast. |
-| Modèle de diffusion | Canaux 2 à 50 attribués par appel d’offres à des opérateurs de multiplex ; 2 à 3 plateformes annoncées via CONATEL et la CNMP ([Rezo Nòdwès](https://rezonodwes.com/2026/05/comment-promouvoir-la-bonne-gouvernance-et-le-partenariat-public-prive-a-travers-la-transition-vers-la-tnt-et-lexploitation-des-frequences-700-mhz/)). | Calendrier des appels d’offres, non publié à ce jour selon la même source. |
-| Spectre libéré | Bande 700 MHz (canaux 52 à 69) réservée aux réseaux mobiles 4G/5G : c’est le dividende numérique ([CONATEL](https://conatel.gouv.ht/node/103), [Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Mode d’attribution des licences 700 MHz. |
-| Accompagnement | Des mesures pour les opérateurs et les ménages sont annoncées, mais non détaillées ; le décret ne dit pas qui les finance ([Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Contenu et financement des mesures. |
+| Norme | L’État a adopté la norme américaine ATSC pour la TNT en ondes claires, déjà mentionnée lors d’une réunion CONATEL du 10 août 2016 ([CONATEL](https://conatel.gouv.ht/node/231), [CONATEL](https://conatel.gouv.ht/node/103)) ; le décret la confirme (art. 7). | Version ATSC 1.0 ou 3.0 : fixée par circulaire du CONATEL (art. 7), à obtenir (E2, S2/S6). |
+| Décret | [décret du 27 mars 2026](16-decret-migration-tnt.md) portant migration de la télévision analogique vers la TNT, signé en Conseil des ministres et publié au *Moniteur*, 181ᵉ année, Spécial n° 17, du 31 mars 2026 (texte officiel lu). [Le Nouvelliste](https://lenouvelliste.com/article/267612/une-feuille-de-route-et-un-plan-operationnel-pour-la-migration-vers-la-television-numerique-terrestre-en-haiti) signale aussi une feuille de route et un plan opérationnel du CONATEL. | Feuille de route du CONATEL à obtenir. |
+| Extinction | Diffusion analogique arrêtée au plus tard le 30 septembre 2027, de façon progressive, selon un calendrier fixé par le MTPTC sur proposition du CONATEL (art. 54). Les stations autorisées gardent leur droit d’exploitation pour la durée restante, converties en éditeurs de service sur une plateforme numérique (art. 52) ; la presse parlait à tort de concessions « caduques ». | Calendrier et plan d’arrêt ; portée de la « période de simulcast de trois mois » (art. 11). |
+| Modèle de diffusion | TNT en clair dans les canaux 2 à 19 (VHF 2–13, UHF 14–19) ; canaux 20 à 50 attribués à la télévision cryptée et au mobile (art. 8). Licences d’opérateurs de diffusion attribuées par appel d’offres (art. 9, 24) ; 2 à 3 plateformes annoncées via CONATEL et la CNMP ([Rezo Nòdwès](https://rezonodwes.com/2026/05/comment-promouvoir-la-bonne-gouvernance-et-le-partenariat-public-prive-a-travers-la-transition-vers-la-tnt-et-lexploitation-des-frequences-700-mhz/)). | Calendrier des appels d’offres, non publié à ce jour selon la même source. |
+| Spectre libéré | Bande 700 MHz (698–806 MHz, canaux 52 à 69) attribuée aux réseaux mobiles 4G/5G (art. 8) : c’est le dividende numérique ([CONATEL](https://conatel.gouv.ht/node/103), [Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Mode d’attribution des licences 700 MHz. |
+| Accompagnement | Pour la population, l’État prend « toutes les mesures d’accompagnement nécessaires », sans les détailler ni dire qui les finance (art. 10). Pour les chaînes : diffusion numérique gratuite pendant trois mois de simulcast, puis frais d’hébergement réduits de 40 % pendant trois mois (art. 11–12). | Contenu et financement des mesures pour les ménages. |
 
 Le parc à migrer reste à mesurer : le plan de travail estime une trentaine de stations dans la zone métropolitaine, et une analyse de presse compte environ 134 stations autorisées dans les dix départements. L’inventaire (E1, S3–S6) fixera le chiffre de la zone d’étude.
 
@@ -36,7 +36,7 @@ Il faut migrer pour trois raisons principales : la loi l’impose désormais, un
 
 | Raison | Ce qu’elle apporte à Port-au-Prince | Source |
 | --- | --- | --- |
-| Obligation réglementaire | Après le 30 septembre 2027, une station qui n’a pas migré ne peut plus émettre ; ses concessions analogiques deviennent caduques. | [Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/) |
+| Obligation réglementaire | Au plus tard le 30 septembre 2027, l’analogique s’arrête ; une station qui émet encore en analogique encourt 2 000 000 gourdes d’amende, et ses droits ne s’exercent plus que comme éditeur de service sur une plateforme numérique. | [décret du 27 mars 2026](16-decret-migration-tnt.md), art. 47, 52, 54 |
 | Efficacité du spectre | Un canal ATSC de 6 MHz transporte 19,39 Mbit/s : un programme HD avec plusieurs programmes SD, ou jusqu’à six programmes SD, au lieu d’un seul programme analogique. | [ATSC standards](https://en.wikipedia.org/wiki/ATSC_standards) |
 | Dividende numérique | La bande 700 MHz libérée est réservée à la 4G/5G. À titre d’ordre de grandeur, les licences 700 MHz ont rapporté 19,12 milliards de dollars aux États-Unis (enchère n° 73) ; ce chiffre n’est pas transposable à Haïti. | [CONATEL](https://conatel.gouv.ht/node/103), [Digital dividend](https://en.wikipedia.org/wiki/Digital_dividend_after_digital_television_transition) |
 | Objectifs de politique publique | Accès « juste et équitable » à la télévision sur tout le territoire, développement de l’industrie audiovisuelle et des contenus nationaux, réorganisation du paysage audiovisuel. | [CONATEL](https://conatel.gouv.ht/node/103) |
@@ -61,7 +61,7 @@ Les chiffres de l’EMMUS-VI datent de 2016-2017 et portent sur le milieu urbain
 
 ## Risques et conclusion
 
-Le risque principal est le calendrier : l’extinction est fixée au 30 septembre 2027, à moins de dix mois, alors que les appels d’offres pour les multiplex ne sont pas publiés.
+Le risque principal est le calendrier : l’extinction doit intervenir au plus tard le 30 septembre 2027, à moins de dix mois, alors que les appels d’offres pour les multiplex ne sont pas publiés.
 
 | Risque | Signe observé | Réponse à étudier |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ Le risque principal est le calendrier : l’extinction est fixée au 30 septembr
 | Foyers privés de signal | Sans aide, 37,45 % des foyers mexicains équipés d’un téléviseur auraient perdu le signal ([IFT](https://www.ift.org.mx/sites/default/files/conocenos/pleno/otrosdocumentos/adolfo-cuevas-teja/analisisdelprocesodetdtmexico0.pdf)). | Décodeurs ciblés sur les foyers modestes déjà équipés d’un téléviseur. |
 | Financement non défini | Le décret ne dit pas qui finance l’accompagnement ([Rezo Nòdwès](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/)). | Plan de financement (partie B) et chiffrage E6. |
 | Exclusion des petites chaînes | Près d’une centaine de petites et moyennes entreprises sont concessionnaires historiques ([Rezo Nòdwès](https://rezonodwes.com/2026/04/migration-tv-numerique-pourquoi-haiti-na-pas-choisi-de-preserver-les-droits-acquis-des-concessionnaires-historiques-comme-la-republique-dominicaine/)). | Tarifs d’accès aux multiplex et mécanismes d’accompagnement (E8, S16). |
-| Contestation du décret | Décret adopté en l’absence de Parlement. | Suivre la jurisprudence et la position des diffuseurs. |
+| Contestation du décret | Décret adopté par le Conseil des ministres en l’absence de Parlement, comme le reconnaît son préambule. | Suivre la jurisprudence et la position des diffuseurs. |
 | Données techniques difficiles à obtenir | Risque déjà identifié dans le plan de travail. | Lettres dès S1, relances, sources publiques, hypothèses documentées. |
 
 **Conclusion.** La migration est **opportune** : elle est obligatoire, elle multiplie la capacité de chaque canal et elle libère la bande 700 MHz. Elle est **viable sous conditions** : mutualiser la diffusion par multiplex, cibler l’aide aux ménages, sécuriser l’énergie et l’accès des sites, et obtenir un calendrier officiel des appels d’offres. L’étude peut donc se poursuivre ; ces quatre conditions orientent les exigences E3 à E9.
@@ -103,10 +103,10 @@ La stratégie proposée est une migration mutualisée et progressive : quelques 
 
 ```mermaid
 flowchart LR
-    P1["<b>Phase 1 — Cadre et sélection</b><br/>Décret de mars 2026<br/>Appels d’offres<br/>2 à 3 multiplex"]
+    P1["<b>Phase 1 — Cadre et sélection</b><br/>Décret du 27 mars 2026<br/>Appels d’offres<br/>2 à 3 multiplex"]
     P2["<b>Phase 2 — Déploiement</b><br/>Sites et émetteurs<br/>Port-au-Prince d’abord<br/>Liaisons STL"]
     P3["<b>Phase 3 — Simulcast</b><br/>Analogique + ATSC<br/>Décodeurs ciblés<br/>Information du public"]
-    P4["<b>Phase 4 — Extinction</b><br/>Par zone de couverture<br/>Concessions caduques<br/>700 MHz libérée<br/><b>30 sept. 2027</b>"]
+    P4["<b>Phase 4 — Extinction</b><br/>Par zone de couverture<br/>Stations en éditeurs de service<br/>700 MHz libérée<br/><b>30 sept. 2027</b>"]
     P1 -- "porte : opérateurs choisis" --> P2
     P2 -- "porte : couverture vérifiée" --> P3
     P3 -- "porte : seuil de foyers équipés" --> P4
@@ -179,9 +179,9 @@ Le principe à vérifier est que les recettes de la bande 700 MHz couvrent l’a
 
 Huit données manquent pour passer de cette version préliminaire à une version chiffrée ; le membre proposé suit le domaine que lui attribue le plan de travail.
 
-- [ ] Texte officiel du décret : date exacte (26 ou 31 mars 2026) et numéro du *Moniteur* — R4
+- [ ] Calendrier et plan d’arrêt de l’analogique, fixés par le MTPTC sur proposition du CONATEL (décret, art. 54) — R4
 - [ ] Feuille de route et plan opérationnel du CONATEL, calendrier des appels d’offres — R2
-- [ ] Version de la norme retenue (ATSC 1.0 ou 3.0) — R3
+- [ ] Version de la norme retenue (ATSC 1.0 ou 3.0), fixée par circulaire du CONATEL (décret, art. 7) — R3
 - [ ] Nombre et caractéristiques des stations de la zone métropolitaine (inventaire E1) — R2 et R3
 - [ ] Nombre de foyers équipés d’un téléviseur dans la zone, chiffre plus récent que l’EMMUS-VI 2016-2017 — R2
 - [ ] Prix local d’un décodeur ATSC et coût de distribution — R4
@@ -190,10 +190,11 @@ Huit données manquent pour passer de cette version préliminaire à une version
 
 ## Sources
 
-Pages consultées au 4 décembre 2026.
+Pages consultées au 4 décembre 2026 ; texte du décret lu le 8 décembre 2026.
 
 - [CONATEL — La transition de la télévision analogique vers la télévision numérique en Haïti](https://conatel.gouv.ht/node/103)
 - [CONATEL — Plan stratégique pour la transition (réunion du 10 août 2016)](https://conatel.gouv.ht/node/231)
+- Décret du 27 mars 2026 portant migration de la télévision analogique vers la télévision numérique terrestre, *Le Moniteur*, 181ᵉ année, Spécial n° 17, 31 mars 2026 (texte officiel, voir la [fiche de référence](16-decret-migration-tnt.md))
 - [Le Nouvelliste — Publication du décret sur la migration vers la TNT](https://lenouvelliste.com/article/266087/le-decret-portant-sur-la-migration-de-la-television-analogique-vers-la-television-numerique-terrestre-en-haiti-enfin-publie) (lecture partielle, accès restreint)
 - [Le Nouvelliste — Feuille de route et plan opérationnel pour la migration](https://lenouvelliste.com/article/267612/une-feuille-de-route-et-un-plan-operationnel-pour-la-migration-vers-la-television-numerique-terrestre-en-haiti) (lecture partielle, accès restreint)
 - [Rezo Nòdwès — Le 30 septembre 2027, l’analogique s’éteint](https://rezonodwes.com/2026/11/le-30-septembre-2027-lanalogique-seteint-que-deviendront-les-televisions-haitiennes/) (analyse signée)

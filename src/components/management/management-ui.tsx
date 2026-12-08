@@ -46,7 +46,7 @@ export function SourceLinks({ keys }: { keys?: SourceKey[] }) {
   return (
     <span className="pm-sources">
       {keys.map((key) => (
-        <a href={sources[key].url} key={key} rel="noreferrer" target="_blank" title={sources[key].title}>
+        <a href={sources[key].url} key={key} title={sources[key].title} {...(sources[key].url.startsWith("http") ? { rel: "noreferrer", target: "_blank" } : {})}>
           {sources[key].label}
         </a>
       ))}

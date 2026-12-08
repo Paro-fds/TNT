@@ -79,7 +79,7 @@ export default function OpportunityPhasePage() {
           <PmNote>{phase.viability.note}</PmNote>
         </PmSection>
 
-        <PmSection id="risques" kicker="A4 · RISQUES" lead="Le risque principal est le calendrier : l’extinction est fixée au 30 septembre 2027 alors que les appels d’offres des multiplex ne sont pas publiés." title="Risques et conclusion">
+        <PmSection id="risques" kicker="A4 · RISQUES" lead="Le risque principal est le calendrier : l’extinction doit intervenir au plus tard le 30 septembre 2027 alors que les appels d’offres des multiplex ne sont pas publiés." title="Risques et conclusion">
           <div className="pm-table-wrap">
             <table className="pm-table">
               <thead><tr><th>Risque</th><th>Signe observé</th><th>Réponse à étudier</th></tr></thead>
@@ -197,7 +197,7 @@ export default function OpportunityPhasePage() {
             <p className="pm-subtitle">Pages consultées au {sourcesConsultedOn}</p>
             <ul>
               {Object.values(sources).map((source) => (
-                <li key={source.url}><a href={source.url} rel="noreferrer" target="_blank">{source.label} — {source.title}</a>{source.note ? <span> ({source.note})</span> : null}</li>
+                <li key={source.url}><a href={source.url} {...(source.url.startsWith("http") ? { rel: "noreferrer", target: "_blank" } : {})}>{source.label} — {source.title}</a>{source.note ? <span> ({source.note})</span> : null}</li>
               ))}
             </ul>
           </div>

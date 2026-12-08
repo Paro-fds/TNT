@@ -104,7 +104,7 @@ export const acceptancePhase = {
   },
   network: {
     status:
-      "Le réseau sera construit et exploité par d’autres que le groupe. Cette partie propose comment le réceptionner ; elle n’engage ni le CONATEL, ni les opérateurs. Les critères chiffrés sont laissés vides : ils dépendent de la version ATSC retenue (E2), des simulations (E5) et des textes d’application. L’extinction de l’analogique est annoncée pour le 30 septembre 2027 (presse) ; la date reste à confirmer dans le texte officiel du décret.",
+      "Le réseau sera construit et exploité par d’autres que le groupe. Cette partie propose comment le réceptionner ; elle n’engage ni le CONATEL, ni les opérateurs. Les critères chiffrés sont laissés vides : ils dépendent de la version ATSC retenue (E2), des simulations (E5) et des textes d’application. Le décret du 27 mars 2026 fixe la fin de l’analogique au plus tard au 30 septembre 2027, de façon progressive (art. 54), et confie au CONATEL le contrôle de la conformité des équipements et installations radioélectriques (art. 6).",
     references: [
       { ref: "ATSC A/64B (2008, réaffirmée en 2014)", object: "Pratique recommandée pour mesurer et contrôler la transmission ATSC (8-VSB)", use: "Mise en service des émetteurs", url: "https://www.atsc.org/atsc-documents/a64b-transmission-measurement-and-compliance-for-digital-television" },
       { ref: "IEEE 1631-2008", object: "Mesure de la conformité au masque d’émission 8-VSB", use: "Contrôle du spectre émis", url: "https://tvtechnology.com/news/atsc-compliance" },
@@ -116,7 +116,7 @@ export const acceptancePhase = {
     steps: [
       { step: "Réception des équipements", check: "Émetteurs, encodeurs, multiplexeurs et liaisons STL conformes aux commandes", method: "Contrôle à la livraison, essais du fournisseur", criterion: "Cahier des charges d’achat", wbs: "3.3, 3.4, 4.2" },
       { step: "Mise en service des émetteurs", check: "Puissance, spectre, qualité de modulation, fréquence", method: "A/64B, IEEE 1631-2008", criterion: "Limites du CONATEL et du constructeur", wbs: "3.5" },
-      { step: "Multiplex et services", check: "Programmes, débits, informations de service et guide affichés correctement", method: "Essais sur des décodeurs du marché", criterion: "Plan de multiplex (E5)", wbs: "3.4" },
+      { step: "Multiplex et services", check: "Programmes, débits, informations de service et guide affichés correctement", method: "Essais sur des décodeurs du marché", criterion: "Plan de multiplex (E5), dans les canaux 2 à 19 (décret, art. 8)", wbs: "3.4" },
       { step: "Réseau SFN, si retenu", check: "Synchronisation des émetteurs, zones de recouvrement", method: "Mesures sur le terrain aux limites des zones", criterion: "À fixer en E3 et E5", wbs: "3.5" },
       { step: "Couverture", check: "Niveau de champ et qualité de réception, en extérieur et à l’intérieur", method: "Campagne de mesure selon UIT-R BT.2035-2, comparée aux cartes d’E5", criterion: "Seuil de réception et taux de couverture fixés en E5", wbs: "3.5" },
       { step: "Énergie et continuité", check: "Bascule sur l’alimentation de secours, autonomie", method: "Essai de coupure programmé", criterion: "Autonomie fixée en S14 (E4)", wbs: "3.2" },
@@ -125,7 +125,7 @@ export const acceptancePhase = {
       { step: "Passage d’une zone à l’extinction", check: "Couverture mesurée, foyers équipés, public informé", method: "Bilan par zone", criterion: "Critères de bascule fixés en E9", wbs: "6.2, 6.3" },
     ],
     organization: [
-      { role: "Prononcer la recette", who: "CONATEL, en tant que régulateur, selon le cadre réglementaire à venir" },
+      { role: "Prononcer la recette", who: "CONATEL, chargé par le décret de superviser la migration technique et de contrôler la conformité des équipements et installations (art. 6)" },
       { role: "Présenter les ouvrages", who: "Opérateur du multiplex et chaînes concernées" },
       { role: "Mesurer", who: "Équipe technique indépendante de l’opérateur, ou CONATEL" },
     ],

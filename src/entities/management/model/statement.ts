@@ -12,7 +12,7 @@ export const projectStatement = {
   context: [
     "Une trentaine de stations dans le département de l’Ouest, majoritairement analogiques (NTSC), concentrées dans la zone métropolitaine.",
     "CIMTN créé par arrêté en juillet 2013 ; norme américaine ATSC adoptée pour la TNT en ondes claires.",
-    "Décret portant migration publié au Moniteur le 31 mars 2026 selon l’énoncé (le plan de travail cite le 26 mars) : coexistence des deux systèmes avant l’extinction.",
+    "Décret portant migration publié au Moniteur le 31 mars 2026 : coexistence des deux systèmes avant l’extinction. Vérifié sur le texte : signé le 27 mars 2026, Moniteur Spécial n° 17.",
   ],
   specification: [
     { ref: "E1", text: "Inventorier l’état des lieux technique des stations de télévision analogiques concernées." },

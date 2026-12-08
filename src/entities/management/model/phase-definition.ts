@@ -10,17 +10,17 @@ export const definitionPhase = {
   lead: "Ce document définit le projet de migration dont le PFE conçoit le plan : contexte, acteurs, objectifs, standards et découpage du travail (WBS), puis besoins, budget, dépendances, contraintes, critères de succès et risques.",
 
   context: {
-    lead: "Le cadre légal est posé mais peu appliqué : norme ATSC adoptée en 2013, décret publié en 2026, mise en œuvre qui « traîne ». L’extinction annoncée au 30 septembre 2027 pèse sur tout le reste.",
+    lead: "Le cadre légal est posé mais peu appliqué : norme ATSC adoptée en 2013, décret publié en 2026, mise en œuvre qui « traîne ». La fin de l’analogique, au plus tard le 30 septembre 2027, pèse sur tout le reste.",
     rows: [
       { dimension: "Institutions", situation: "CIMTN créé par arrêté en juillet 2013 ; norme américaine ATSC adoptée pour la TNT en ondes claires.", source: "Énoncé" },
-      { dimension: "Décret", situation: "Publié au Moniteur le 31 mars 2026 selon l’énoncé et Rezo Nòdwès ; le plan de travail et Le Nouvelliste citent le 26 mars 2026. Coexistence des deux systèmes avant l’extinction.", source: "Énoncé, phase 1" },
-      { dimension: "Échéance", situation: "Plus aucune émission analogique à compter du 30 septembre 2027.", source: "Phase 1 (Rezo Nòdwès)" },
+      { dimension: "Décret", situation: "Décret du 27 mars 2026 portant migration vers la TNT, publié au Moniteur, Spécial n° 17, du 31 mars 2026. Simulcast pendant une période de transition, puis extinction progressive selon un calendrier du MTPTC, sur proposition du CONATEL.", source: "Décret, art. 52 à 54" },
+      { dimension: "Échéance", situation: "Fin de la diffusion analogique au plus tard le 30 septembre 2027.", source: "Décret, art. 54" },
       { dimension: "Parc concerné", situation: "Une trentaine de stations dans le département de l’Ouest, pour la plupart analogiques (NTSC), concentrées dans la zone métropolitaine.", source: "Énoncé" },
-      { dimension: "Modèle de diffusion", situation: "Multiplex attribués par appel d’offres à 2 ou 3 plateformes ; appels d’offres non publiés.", source: "Phase 1 (Rezo Nòdwès)" },
+      { dimension: "Modèle de diffusion", situation: "Licences d’opérateurs de diffusion attribuées par appel d’offres (art. 9 et 24) ; 2 ou 3 plateformes annoncées par la presse ; appels d’offres non publiés.", source: "Décret ; phase 1 (Rezo Nòdwès)" },
       { dimension: "Environnement physique", situation: "Topographie qui oriente le choix SFN ou MFN ; énergie peu fiable : 41 % des ménages avaient l’électricité en 2016-2017.", source: "Énoncé, phase 1 (EMMUS-VI)" },
       { dimension: "Sécurité", situation: "L’accès aux sites d’émission dépend de la situation sécuritaire.", source: "Phase 1" },
     ],
-    note: "Deux des trois sources consultées datent le décret du 31 mars 2026 ; seul le texte du Moniteur tranchera. La version ATSC (1.0 ou 3.0) n’est précisée par aucune.",
+    note: "Le texte du décret a été lu : signé le 27 mars 2026, il est publié au Moniteur le 31 mars 2026. La version ATSC (1.0 ou 3.0) n’y figure pas : elle sera précisée par circulaire du CONATEL (art. 7).",
   },
 
   stakeholders: {
@@ -66,10 +66,10 @@ export const definitionPhase = {
   standards: {
     lead: "Le plan doit satisfaire les neuf exigences de l’énoncé en respectant trois familles de standards : la norme ATSC, le cadre réglementaire haïtien et des critères de qualité de service à fixer pendant l’étude.",
     rows: [
-      { family: "Technique", standard: "Norme ATSC adoptée par Haïti", imposes: "Canal de 6 MHz ; 19,39 Mbit/s en ATSC 1.0, soit un programme HD et plusieurs SD par canal.", state: "Version 1.0 ou 3.0 non précisée ; les deux ne sont pas compatibles (E2)." },
+      { family: "Technique", standard: "Norme ATSC adoptée par Haïti", imposes: "Canal de 6 MHz ; 19,39 Mbit/s en ATSC 1.0, soit un programme HD et plusieurs SD par canal.", state: "Version 1.0 ou 3.0 à préciser par circulaire du CONATEL (décret, art. 7) ; les deux ne sont pas compatibles (E2)." },
       { family: "Technique", standard: "Réception", imposes: "Les téléviseurs NTSC actuels exigent un décodeur ATSC.", state: "Part du parc déjà compatible à mesurer." },
-      { family: "Réglementaire", standard: "Décret de migration (2026)", imposes: "Simulcast puis extinction au 30 septembre 2027 ; concessions analogiques caduques à cette date.", state: "Texte officiel à lire." },
-      { family: "Réglementaire", standard: "Plan de fréquences CONATEL", imposes: "Canaux 2 à 50 pour la TNT ; bande 700 MHz (canaux 52 à 69) réservée au mobile.", state: "Plan détaillé à obtenir." },
+      { family: "Réglementaire", standard: "Décret du 27 mars 2026", imposes: "Simulcast, puis extinction progressive au plus tard le 30 septembre 2027 ; stations existantes converties en éditeurs de service ; licences d’opérateurs par appel d’offres.", state: "Texte lu ; textes d’application attendus." },
+      { family: "Réglementaire", standard: "Plan de fréquences (décret, art. 8)", imposes: "Canaux 2 à 19 (VHF 2–13, UHF 14–19) pour la TNT en clair ; canaux 20 à 50 pour la télévision cryptée et le mobile ; bande 700 MHz (698–806 MHz) réservée au mobile.", state: "Assignations du CONATEL à obtenir." },
       { family: "Réglementaire", standard: "Cahier des charges des appels d’offres multiplex", imposes: "Obligations de couverture, tarifs d’accès, durée des concessions.", state: "Non publié." },
       { family: "Qualité de service", standard: "Seuil de réception et taux de couverture", imposes: "Niveau de champ minimal et part de la population desservie.", state: "À fixer en E5 selon la version ATSC retenue." },
       { family: "Qualité de service", standard: "Continuité de service", imposes: "Alimentation de secours des émetteurs.", state: "Durée d’autonomie à fixer (S14)." },
@@ -183,7 +183,7 @@ export const definitionPhase = {
       { from: "5.4 Information du public", into: "6.2", kind: "bloque", detail: "La campagne précède chaque bascule de zone." },
     ] satisfies { from: string; into: string; kind: "bloque" | "eclaire"; detail: string }[],
     external: [
-      { dependency: "Texte officiel du décret et version ATSC", packages: "1.2, 2.1, 5.2", impact: "Mauvais choix d’émetteurs et de décodeurs", mitigation: "Comparer ATSC 1.0 et 3.0 jusqu’à confirmation" },
+      { dependency: "Circulaire du CONATEL fixant la version ATSC", packages: "1.2, 2.1, 5.2", impact: "Mauvais choix d’émetteurs et de décodeurs", mitigation: "Comparer ATSC 1.0 et 3.0 jusqu’à confirmation" },
       { dependency: "Calendrier des appels d’offres (CONATEL, CNMP)", packages: "2.2, puis tout le chemin critique", impact: "Extinction intenable à la date prévue", mitigation: "Bascule par zone, report négocié de la seule zone en retard" },
       { dependency: "Données des stations", packages: "1.1, puis tout le lot 1", impact: "Dimensionnement et coûts fondés sur des hypothèses", mitigation: "Lettres dès S1, sources publiques, hypothèses documentées" },
       { dependency: "Financement de l’aide aux ménages", packages: "2.4, lot 5", impact: "Foyers privés de signal à l’extinction", mitigation: "Ciblage strict, appel aux bailleurs" },
@@ -195,7 +195,7 @@ export const definitionPhase = {
 
   constraints: [
     { type: "Délai", constraint: "Extinction au plus tard le 30 septembre 2027 ; étude remise six mois après réception de l’énoncé.", consequence: "Fenêtre fixe ; la marge porte sur le simulcast." },
-    { type: "Réglementaire", constraint: "Norme ATSC ; canaux 2 à 50 pour la TNT, 52 à 69 réservés au mobile.", consequence: "Le plan de multiplex se fait dans les canaux 2 à 50." },
+    { type: "Réglementaire", constraint: "Norme ATSC ; canaux 2 à 19 pour la TNT en clair, 20 à 50 pour la télévision cryptée et le mobile, 700 MHz réservée au mobile (décret, art. 8).", consequence: "Le plan de multiplex se fait dans les canaux 2 à 19." },
     { type: "Technique", constraint: "Versions ATSC 1.0 et 3.0 incompatibles ; topographie de la zone.", consequence: "Dimensionnement en deux variantes tant que la version n’est pas confirmée." },
     { type: "Énergie", constraint: "41 % des ménages avaient l’électricité en 2016-2017 (EMMUS-VI).", consequence: "Chaque site prévoit une alimentation de secours." },
     { type: "Sécurité", constraint: "Accès aux sites et aux stations dépendant de la situation sécuritaire.", consequence: "Sites candidats doublés, visites planifiées avec marge." },
@@ -230,9 +230,9 @@ export const definitionPhase = {
   },
 
   dataToCollect: [
-    { item: "Plan de fréquences détaillé du CONATEL pour les canaux 2 à 50", owner: "R3" },
+    { item: "Assignations de fréquences du CONATEL dans les canaux 2 à 19", owner: "R3" },
     { item: "Cahier des charges des appels d’offres multiplex : couverture exigée, tarifs, durée", owner: "R2" },
-    { item: "Durée officielle du simulcast, si le décret ou la feuille de route la fixe", owner: "R4" },
+    { item: "Portée de la « période de simulcast de trois mois » du décret (art. 11) et calendrier d’arrêt (art. 54)", owner: "R4" },
     { item: "Seuil de réception et taux de couverture visés pour la version ATSC retenue", owner: "R1" },
     { item: "Prix et délais de livraison des émetteurs, encodeurs et liaisons STL", owner: "R3 et R4" },
     { item: "Critères d’éligibilité des foyers à l’aide, s’ils sont définis", owner: "R4" },

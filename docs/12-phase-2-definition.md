@@ -19,19 +19,19 @@ C’est une version préliminaire, cohérente avec la [phase préalable et déma
 
 ## Contexte d’exécution
 
-Le projet s’exécute dans un cadre légal déjà posé mais peu appliqué : la norme ATSC est adoptée depuis 2013, le décret de migration est publié en 2026, et la mise en œuvre « traîne », selon l’énoncé. L’échéance pèse sur tout le reste : l’extinction de l’analogique est annoncée pour le 30 septembre 2027.
+Le projet s’exécute dans un cadre légal déjà posé mais peu appliqué : la norme ATSC est adoptée depuis 2013, le décret de migration est publié en 2026, et la mise en œuvre « traîne », selon l’énoncé. L’échéance pèse sur tout le reste : la diffusion analogique doit s’arrêter au plus tard le 30 septembre 2027 (décret, art. 54).
 
 | Dimension | Situation | Source |
 | --- | --- | --- |
 | Institutions | Comité interministériel de migration vers la télévision numérique (CIMTN) créé par arrêté en juillet 2013 ; norme américaine ATSC adoptée pour la TNT en ondes claires | Énoncé |
-| Décret | Décret portant migration publié au *Moniteur* le 31 mars 2026 selon l’énoncé et Rezo Nòdwès ; le plan de travail et Le Nouvelliste citent le 26 mars 2026. Le texte prévoit une coexistence des deux systèmes avant l’extinction | Énoncé, phase 1 |
-| Échéance | Plus aucune émission analogique à compter du 30 septembre 2027 | Phase 1 (Rezo Nòdwès) |
+| Décret | Décret du 27 mars 2026 portant migration de la télévision analogique vers la TNT, publié au *Moniteur*, Spécial n° 17, du 31 mars 2026 ([fiche de référence](16-decret-migration-tnt.md)). Simulcast pendant une période de transition, puis extinction progressive selon un calendrier du MTPTC, sur proposition du CONATEL | Décret, art. 52 à 54 |
+| Échéance | Fin de la diffusion analogique au plus tard le 30 septembre 2027 | Décret, art. 54 |
 | Parc concerné | Une trentaine de stations dans le département de l’Ouest, pour la plupart analogiques en norme NTSC, concentrées dans la zone métropolitaine | Énoncé |
-| Modèle de diffusion | Multiplex attribués par appel d’offres à 2 ou 3 plateformes ; appels d’offres non publiés | Phase 1 (Rezo Nòdwès) |
+| Modèle de diffusion | Licences d’opérateurs de diffusion attribuées par appel d’offres (décret, art. 9 et 24) ; 2 ou 3 plateformes annoncées par la presse ; appels d’offres non publiés | Décret ; phase 1 (Rezo Nòdwès) |
 | Environnement physique | Topographie de Port-au-Prince (plaine, mornes) qui oriente le choix SFN ou MFN ; énergie peu fiable : 41 % des ménages avaient l’électricité en 2016-2017 | Énoncé, phase 1 (EMMUS-VI) |
 | Sécurité | L’accès aux sites d’émission dépend de la situation sécuritaire | Phase 1 |
 
-Deux des trois sources consultées datent désormais le décret du 31 mars 2026 ; seul le texte du *Moniteur* tranchera. La version de la norme (ATSC 1.0 ou 3.0) n’est précisée par aucune d’elles.
+Le texte du décret a été lu : signé le 27 mars 2026, il est publié au *Moniteur* le 31 mars 2026. La version de la norme (ATSC 1.0 ou 3.0) n’y figure pas : elle sera précisée par circulaire du CONATEL (art. 7).
 
 ## Acteurs et parties prenantes
 
@@ -108,10 +108,10 @@ Le plan de migration doit satisfaire les neuf exigences de l’énoncé en respe
 
 | Famille | Standard ou référence | Ce qu’il impose | État |
 | --- | --- | --- | --- |
-| Technique | Norme ATSC adoptée par Haïti | Canal de 6 MHz ; 19,39 Mbit/s en ATSC 1.0, soit un programme HD et plusieurs SD par canal | Version 1.0 ou 3.0 non précisée ; les deux ne sont pas compatibles (E2) |
+| Technique | Norme ATSC adoptée par Haïti | Canal de 6 MHz ; 19,39 Mbit/s en ATSC 1.0, soit un programme HD et plusieurs SD par canal | Version 1.0 ou 3.0 à préciser par circulaire du CONATEL (décret, art. 7) ; les deux ne sont pas compatibles (E2) |
 | Technique | Réception | Les téléviseurs NTSC actuels exigent un décodeur ATSC | Part du parc déjà compatible à mesurer |
-| Réglementaire | Décret de migration (2026) | Simulcast puis extinction au 30 septembre 2027 ; concessions analogiques caduques à cette date | Texte officiel à lire |
-| Réglementaire | Plan de fréquences CONATEL | Canaux 2 à 50 pour la TNT ; bande 700 MHz (canaux 52 à 69) réservée au mobile | Plan détaillé à obtenir |
+| Réglementaire | Décret du 27 mars 2026 | Simulcast, puis extinction progressive au plus tard le 30 septembre 2027 ; stations existantes converties en éditeurs de service ; licences d’opérateurs par appel d’offres | Texte lu ; textes d’application attendus (voir la [fiche de référence](16-decret-migration-tnt.md)) |
+| Réglementaire | Plan de fréquences (décret, art. 8) | Canaux 2 à 19 (VHF 2–13, UHF 14–19) pour la TNT en clair ; canaux 20 à 50 pour la télévision cryptée et le mobile ; bande 700 MHz (698–806 MHz) réservée au mobile | Assignations du CONATEL à obtenir |
 | Réglementaire | Cahier des charges des appels d’offres multiplex | Obligations de couverture, tarifs d’accès, durée des concessions | Non publié |
 | Qualité de service | Seuil de réception et taux de couverture | Niveau de champ minimal et part de la population desservie | À fixer en E5 à partir de la version ATSC retenue |
 | Qualité de service | Continuité de service | Alimentation de secours des émetteurs | Durée d’autonomie à fixer (S14) |
@@ -230,7 +230,7 @@ flowchart TB
 
 | Dépendance | Lots touchés | Impact si elle manque | Parade à étudier |
 | --- | --- | --- | --- |
-| Texte officiel du décret et version ATSC | 1.2, 2.1, 5.2 | Mauvais choix d’émetteurs et de décodeurs | Comparer ATSC 1.0 et 3.0 jusqu’à confirmation |
+| Circulaire du CONATEL fixant la version ATSC | 1.2, 2.1, 5.2 | Mauvais choix d’émetteurs et de décodeurs | Comparer ATSC 1.0 et 3.0 jusqu’à confirmation |
 | Calendrier des appels d’offres (CONATEL, CNMP) | 2.2, puis tout le chemin critique | Extinction intenable à la date prévue | Bascule par zone, report négocié de la seule zone en retard |
 | Données des stations | 1.1, puis tout le lot 1 | Dimensionnement et coûts fondés sur des hypothèses | Lettres dès S1, sources publiques, hypothèses documentées |
 | Financement de l’aide aux ménages | 2.4, lot 5 | Foyers privés de signal à l’extinction | Ciblage strict, appel aux bailleurs |
@@ -248,7 +248,7 @@ La contrainte qui domine est le temps : moins de dix mois séparent ce document 
 | Type | Contrainte | Conséquence pour le plan |
 | --- | --- | --- |
 | Délai | Extinction au plus tard le 30 septembre 2027 ; étude remise six mois après réception de l’énoncé | Le plan doit tenir dans une fenêtre fixe ; la marge porte sur le simulcast |
-| Réglementaire | Norme ATSC ; canaux 2 à 50 pour la TNT, 52 à 69 réservés au mobile | Le plan de multiplex se fait dans les canaux 2 à 50 |
+| Réglementaire | Norme ATSC ; canaux 2 à 19 pour la TNT en clair, 20 à 50 pour la télévision cryptée et le mobile, 700 MHz réservée au mobile (décret, art. 8) | Le plan de multiplex se fait dans les canaux 2 à 19 |
 | Technique | Versions ATSC 1.0 et 3.0 incompatibles ; topographie de la zone | Dimensionnement en deux variantes tant que la version n’est pas confirmée |
 | Énergie | 41 % des ménages avaient l’électricité en 2016-2017 (EMMUS-VI) | Chaque site prévoit une alimentation de secours |
 | Sécurité | Accès aux sites et aux stations dépendant de la situation sécuritaire | Sites candidats doublés, visites planifiées avec marge |
@@ -295,9 +295,9 @@ La matrice ci-dessous place ces risques par probabilité et par impact. C’est 
 
 Six données nouvelles s’ajoutent aux huit de la phase 1 pour fixer les cibles et les montants laissés ouverts ; le membre proposé suit le domaine que lui attribue le plan de travail.
 
-- [ ] Plan de fréquences détaillé du CONATEL pour les canaux 2 à 50 — R3
+- [ ] Assignations de fréquences du CONATEL dans les canaux 2 à 19 — R3
 - [ ] Cahier des charges des appels d’offres multiplex : couverture exigée, tarifs, durée — R2
-- [ ] Durée officielle du simulcast, si le décret ou la feuille de route la fixe — R4
+- [ ] Portée de la « période de simulcast de trois mois » du décret (art. 11) et calendrier d’arrêt (art. 54) — R4
 - [ ] Seuil de réception et taux de couverture visés pour la version ATSC retenue — R1
 - [ ] Prix et délais de livraison des émetteurs, encodeurs et liaisons STL — R3 et R4
 - [ ] Critères d’éligibilité des foyers à l’aide, s’ils sont définis — R4
@@ -306,6 +306,7 @@ Six données nouvelles s’ajoutent aux huit de la phase 1 pour fixer les cibles
 
 Documents du projet : [énoncé du projet de sortie](10-enonce-du-projet.md) (coordination de la filière, UEH), plan de travail du PFE, [phase préalable et démarrage](11-phase-1-prealable-et-demarrage.md). Les faits extérieurs repris ici viennent des pages consultées pour la phase 1, au 4 décembre 2026 :
 
+- Décret du 27 mars 2026 portant migration de la télévision analogique vers la télévision numérique terrestre, *Le Moniteur*, 181ᵉ année, Spécial n° 17, 31 mars 2026 (texte officiel lu le 8 décembre 2026, voir la [fiche de référence](16-decret-migration-tnt.md))
 - [CONATEL — La transition de la télévision analogique vers la télévision numérique en Haïti](https://conatel.gouv.ht/node/103)
 - [CONATEL — Plan stratégique pour la transition (réunion du 10 août 2016)](https://conatel.gouv.ht/node/231)
 - [Le Nouvelliste — Publication du décret sur la migration vers la TNT](https://lenouvelliste.com/article/266087/le-decret-portant-sur-la-migration-de-la-television-analogique-vers-la-television-numerique-terrestre-en-haiti-enfin-publie)

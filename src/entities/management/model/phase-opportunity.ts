@@ -19,14 +19,14 @@ export const opportunityPhase = {
   status: "Version préliminaire, rédigée avant S1. Les chiffres qui dépendent de l’inventaire (E1, S3–S6) et du chiffrage CAPEX/OPEX (E6, S15) sont marqués « à établir ».",
 
   context: {
-    lead: "La migration n’est plus une option : un décret de 2026 impose l’extinction de l’analogique au 30 septembre 2027, selon la presse. La question devient « comment migrer à temps et à quelles conditions ? ».",
+    lead: "La migration n’est plus une option : le décret du 27 mars 2026 impose l’arrêt de la diffusion analogique au plus tard le 30 septembre 2027 (art. 54). La question devient « comment migrer à temps et à quelles conditions ? ».",
     rows: [
-      { topic: "Norme", fact: "L’État a adopté la norme américaine ATSC pour la TNT, déjà mentionnée lors d’une réunion CONATEL du 10 août 2016.", check: "Version ATSC 1.0 ou 3.0 non précisée (E2, S2/S6).", sources: ["conatelStrategy", "conatelTransition"] },
-      { topic: "Décret", fact: "Décret publié au Moniteur, annoncé par un communiqué CONATEL du 7 avril 2026 ; daté du 26 mars 2026 par Le Nouvelliste, du 31 mars 2026 par Rezo Nòdwès.", check: "Deux dates circulent : date et numéro du Moniteur à confirmer ; feuille de route du CONATEL à obtenir.", sources: ["nouvellisteRoadmap", "nouvellisteDecree", "rezoSwitchOff"] },
-      { topic: "Extinction", fact: "Plus aucune émission analogique à compter du 30 septembre 2027 ; les concessions historiques VHF/UHF deviennent caduques à cette date.", check: "Durée exacte du simulcast.", sources: ["rezoSwitchOff"] },
-      { topic: "Modèle de diffusion", fact: "Canaux 2 à 50 attribués par appel d’offres à des opérateurs de multiplex ; 2 à 3 plateformes annoncées via CONATEL et la CNMP.", check: "Calendrier des appels d’offres, non publié.", sources: ["rezoGovernance"] },
-      { topic: "Spectre libéré", fact: "Bande 700 MHz (canaux 52 à 69) réservée aux réseaux mobiles 4G/5G : c’est le dividende numérique.", check: "Mode d’attribution des licences 700 MHz.", sources: ["conatelTransition", "rezoSwitchOff"] },
-      { topic: "Accompagnement", fact: "Des mesures pour les opérateurs et les ménages sont annoncées, mais non détaillées ; le décret ne dit pas qui les finance.", check: "Contenu et financement des mesures.", sources: ["rezoSwitchOff"] },
+      { topic: "Norme", fact: "L’État a adopté la norme américaine ATSC pour la TNT en ondes claires, déjà mentionnée lors d’une réunion CONATEL du 10 août 2016 ; le décret la confirme (art. 7).", check: "Version ATSC 1.0 ou 3.0 : fixée par circulaire du CONATEL (art. 7), à obtenir (E2, S2/S6).", sources: ["conatelStrategy", "conatelTransition", "decree"] },
+      { topic: "Décret", fact: "Décret du 27 mars 2026 portant migration de la télévision analogique vers la TNT, signé en Conseil des ministres et publié au Moniteur, 181ᵉ année, Spécial n° 17, du 31 mars 2026 (texte officiel lu). Le Nouvelliste signale aussi une feuille de route et un plan opérationnel du CONATEL.", check: "Feuille de route du CONATEL à obtenir.", sources: ["decree", "nouvellisteRoadmap"] },
+      { topic: "Extinction", fact: "Diffusion analogique arrêtée au plus tard le 30 septembre 2027, de façon progressive, selon un calendrier fixé par le MTPTC sur proposition du CONATEL (art. 54). Les stations autorisées gardent leur droit d’exploitation pour la durée restante, converties en éditeurs de service sur une plateforme numérique (art. 52) ; la presse parlait à tort de concessions « caduques ».", check: "Calendrier et plan d’arrêt ; portée de la « période de simulcast de trois mois » (art. 11).", sources: ["decree"] },
+      { topic: "Modèle de diffusion", fact: "TNT en clair dans les canaux 2 à 19 (VHF 2–13, UHF 14–19) ; canaux 20 à 50 attribués à la télévision cryptée et au mobile (art. 8). Licences d’opérateurs de diffusion attribuées par appel d’offres (art. 9, 24) ; 2 à 3 plateformes annoncées via CONATEL et la CNMP.", check: "Calendrier des appels d’offres, non publié.", sources: ["decree", "rezoGovernance"] },
+      { topic: "Spectre libéré", fact: "Bande 700 MHz (698–806 MHz, canaux 52 à 69) attribuée aux réseaux mobiles 4G/5G (art. 8) : c’est le dividende numérique.", check: "Mode d’attribution des licences 700 MHz.", sources: ["decree", "conatelTransition"] },
+      { topic: "Accompagnement", fact: "Pour la population, l’État prend « toutes les mesures d’accompagnement nécessaires », sans les détailler ni dire qui les finance (art. 10). Pour les chaînes : diffusion numérique gratuite pendant trois mois de simulcast, puis frais d’hébergement réduits de 40 % pendant trois mois (art. 11–12).", check: "Contenu et financement des mesures pour les ménages.", sources: ["decree"] },
     ] satisfies ({ topic: string; fact: string; check: string } & Sourced)[],
     note: "Le parc à migrer reste à mesurer : le plan de travail estime une trentaine de stations dans la zone métropolitaine ; une analyse de presse compte environ 134 stations autorisées dans les dix départements. L’inventaire (E1, S3–S6) fixera le chiffre.",
   },
@@ -34,7 +34,7 @@ export const opportunityPhase = {
   reasons: {
     lead: "Il faut migrer pour trois raisons principales : la loi l’impose, un canal numérique transporte plusieurs programmes, et le spectre libéré sert au haut débit mobile. Ne rien faire coûterait la perte du signal gratuit pour une part importante des foyers.",
     rows: [
-      { reason: "Obligation réglementaire", benefit: "Après le 30 septembre 2027, une station qui n’a pas migré ne peut plus émettre ; ses concessions analogiques deviennent caduques.", sources: ["rezoSwitchOff"] },
+      { reason: "Obligation réglementaire", benefit: "Au plus tard le 30 septembre 2027, l’analogique s’arrête ; une station qui émet encore en analogique encourt 2 000 000 gourdes d’amende, et ses droits ne s’exercent plus que comme éditeur de service sur une plateforme numérique (art. 47, 52, 54).", sources: ["decree"] },
       { reason: "Efficacité du spectre", benefit: "Un canal ATSC de 6 MHz transporte 19,39 Mbit/s : un programme HD avec plusieurs programmes SD, ou jusqu’à six programmes SD, au lieu d’un seul programme analogique.", sources: ["wikiAtsc"] },
       { reason: "Dividende numérique", benefit: "La bande 700 MHz libérée est réservée à la 4G/5G. Ordre de grandeur : 19,12 milliards de dollars aux États-Unis (enchère n° 73), chiffre non transposable à Haïti.", sources: ["conatelTransition", "wikiDividend"] },
       { reason: "Objectifs de politique publique", benefit: "Accès « juste et équitable » à la télévision sur tout le territoire, industrie audiovisuelle et contenus nationaux, réorganisation du paysage audiovisuel.", sources: ["conatelTransition"] },
@@ -58,9 +58,9 @@ export const opportunityPhase = {
   risks: [
     { risk: "Report de l’extinction", signal: "La République dominicaine a repoussé plusieurs fois la sienne : fixée au 31 juillet 2024, puis programmée par région en 2025.", response: "Extinction progressive par zone, avec simulcast, définie en E9 (S17).", sources: ["diarioLibre"] },
     { risk: "Foyers privés de signal", signal: "Sans aide, 37,45 % des foyers mexicains équipés auraient perdu le signal.", response: "Décodeurs ciblés sur les foyers modestes déjà équipés d’un téléviseur.", sources: ["ift"] },
-    { risk: "Financement non défini", signal: "Le décret ne dit pas qui finance l’accompagnement.", response: "Plan de financement et chiffrage E6.", sources: ["rezoSwitchOff"] },
+    { risk: "Financement non défini", signal: "Le décret ne dit pas qui finance l’accompagnement des ménages (art. 10).", response: "Plan de financement et chiffrage E6.", sources: ["decree"] },
     { risk: "Exclusion des petites chaînes", signal: "Près d’une centaine de petites et moyennes entreprises sont concessionnaires historiques.", response: "Tarifs d’accès aux multiplex et mécanismes d’accompagnement (E8, S16).", sources: ["rezoRights"] },
-    { risk: "Contestation du décret", signal: "Décret adopté en l’absence de Parlement.", response: "Suivre la jurisprudence et la position des diffuseurs." },
+    { risk: "Contestation du décret", signal: "Décret adopté par le Conseil des ministres en l’absence de Parlement, comme le reconnaît son préambule.", response: "Suivre la jurisprudence et la position des diffuseurs." },
     { risk: "Données techniques difficiles à obtenir", signal: "Risque déjà identifié dans le plan de travail.", response: "Lettres dès S1, relances, sources publiques, hypothèses documentées." },
   ] satisfies ({ risk: string; signal: string; response: string } & Sourced)[],
 
@@ -93,10 +93,10 @@ export const opportunityPhase = {
       { title: "Informer", text: "Les foyers, bien avant l’extinction de chaque zone." },
     ] satisfies ({ title: string; text: string } & Sourced)[],
     roadmap: [
-      { name: "Cadre et sélection", items: ["Décret de mars 2026", "Appels d’offres", "2 à 3 multiplex"], gate: "Opérateurs choisis" },
+      { name: "Cadre et sélection", items: ["Décret du 27 mars 2026", "Appels d’offres", "2 à 3 multiplex"], gate: "Opérateurs choisis" },
       { name: "Déploiement", items: ["Sites et émetteurs", "Port-au-Prince d’abord", "Liaisons STL"], gate: "Couverture vérifiée" },
       { name: "Simulcast", items: ["Analogique + ATSC", "Décodeurs ciblés", "Information du public"], gate: "Seuil de foyers équipés" },
-      { name: "Extinction", items: ["Par zone de couverture", "Concessions caduques", "700 MHz libérée"], gate: null },
+      { name: "Extinction", items: ["Par zone de couverture", "Stations en éditeurs de service", "700 MHz libérée"], gate: null },
     ],
     roadmapNote: "Seule l’échéance finale (30 septembre 2027) est fixée ; les autres dates dépendent des appels d’offres. Le découpage par zone sera établi en E9 (S17).",
   },
@@ -132,9 +132,9 @@ export const opportunityPhase = {
   },
 
   dataToCollect: [
-    { item: "Texte officiel du décret : date exacte (26 ou 31 mars 2026) et numéro du Moniteur", owner: "R4" },
+    { item: "Calendrier et plan d’arrêt de l’analogique, fixés par le MTPTC sur proposition du CONATEL (décret, art. 54)", owner: "R4" },
     { item: "Feuille de route et plan opérationnel du CONATEL, calendrier des appels d’offres", owner: "R2" },
-    { item: "Version de la norme retenue (ATSC 1.0 ou 3.0)", owner: "R3" },
+    { item: "Version de la norme retenue (ATSC 1.0 ou 3.0), fixée par circulaire du CONATEL (décret, art. 7)", owner: "R3" },
     { item: "Nombre et caractéristiques des stations de la zone (inventaire E1)", owner: "R2 et R3" },
     { item: "Foyers équipés d’un téléviseur dans la zone, chiffre plus récent que l’EMMUS-VI", owner: "R2" },
     { item: "Prix local d’un décodeur ATSC et coût de distribution", owner: "R4" },

@@ -19,6 +19,8 @@ La télévision analogique terrestre en ondes claires demeure, en Haïti, le pri
 
 Le cadre institutionnel haïtien a connu des évolutions significatives. Dès juillet 2013, un Comité Interministériel de Migration vers la Télévision Numérique (CIMTN) a été créé par arrêté, et la norme américaine ATSC a été adoptée pour la TNT en ondes claires. Plus récemment, un décret portant migration de la télévision analogique vers la TNT a été publié au journal officiel Le Moniteur le 31 mars 2026, marquant une étape décisive dans le processus. Ce décret prévoit une transition progressive avec coexistence des systèmes analogique et numérique avant l’extinction du signal analogique.
 
+> Référence vérifiée sur le texte officiel le 8 décembre 2026 : décret signé le 27 mars 2026 et publié au *Moniteur*, 181ᵉ année, Spécial n° 17, du 31 mars 2026 (voir la [fiche de référence](16-decret-migration-tnt.md)).
+
 ## Problématique
 
 Malgré l’adoption d’un cadre normatif et réglementaire, la mise en œuvre effective de la migration traîne.

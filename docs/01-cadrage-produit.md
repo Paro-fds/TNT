@@ -45,7 +45,7 @@ Le brief indique Skin-Paolatchi Dorfilus, Joas Guerrier, Valcin Vaillant et Widm
 
 ## Données sources et limites
 
-Le calendrier détaillé et la répartition des responsabilités sont transcrits dans [05-calendrier-projet.md](05-calendrier-projet.md). Les phases ne sont pas définies officiellement et ne doivent pas être inventées. Les données manquantes concernant les stations doivent être documentées avec une hypothèse justifiée. Le brief cite le CIMTN et un décret du 26 mars 2026 ; la référence officielle devra être vérifiée avant de la présenter comme validée par l’application.
+Le calendrier détaillé et la répartition des responsabilités sont transcrits dans [05-calendrier-projet.md](05-calendrier-projet.md). Les phases ne sont pas définies officiellement et ne doivent pas être inventées. Les données manquantes concernant les stations doivent être documentées avec une hypothèse justifiée. Le brief cite le CIMTN et un décret du 26 mars 2026 ; vérification faite sur le texte officiel, le décret a été signé le 27 mars 2026 et publié au *Moniteur*, Spécial n° 17, du 31 mars 2026 (voir [16-decret-migration-tnt.md](16-decret-migration-tnt.md)).
 
 ## Architecture envisagée
 
