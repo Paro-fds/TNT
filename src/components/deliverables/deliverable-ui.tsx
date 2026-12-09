@@ -31,7 +31,14 @@ export function describeDeliverableEvent(event: DeliverableEvent): { text: React
       return { text: parts.join(" et ") };
     }
     case "deliverable.submitted":
-      return { text: <>a soumis la version {String(d.version)} : « {String(d.title ?? "")} »</> };
+      return {
+        text: (
+          <>
+            a soumis la version {String(d.version)} : « {String(d.title ?? "")} »
+            {Array.isArray(d.files) && d.files.length ? <>, avec {d.files.length > 1 ? `${d.files.length} fichiers` : "1 fichier"} ({list(d.files)})</> : null}
+          </>
+        ),
+      };
     case "review.recorded": {
       const decision = d.decision as ReviewDecision;
       return { text: <>a rendu sa décision sur la version {String(d.version)} : <strong>{reviewOutcomeLabels[decision] ?? String(decision)}</strong></>, comment: typeof d.comment === "string" ? d.comment : undefined };

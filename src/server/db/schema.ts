@@ -414,6 +414,35 @@ export const review = pgTable("review", {
   createdAt: createdAt(),
 });
 
+/**
+ * Fichier joint à une version de livrable. Le contenu est dans Vercel Blob (espace privé) ;
+ * la base ne garde que la fiche. Créé avec la version, jamais modifié ni supprimé.
+ */
+export const fileAttachment = pgTable(
+  "file_attachment",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => project.id, { onDelete: "cascade" }),
+    submissionId: uuid("submission_id")
+      .notNull()
+      .references(() => submission.id, { onDelete: "restrict" }),
+    /** Chemin dans l'espace Blob, unique : livrables/<id du livrable>/<nom>-<suffixe>.<ext>. */
+    pathname: text("pathname").notNull().unique(),
+    /** Nom d'origine affiché. */
+    name: text("name").notNull(),
+    contentType: text("content_type").notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    check("file_attachment_size_positive", sql`${t.sizeBytes} > 0`),
+    index("file_attachment_submission_idx").on(t.submissionId),
+    index("file_attachment_project_idx").on(t.projectId),
+  ],
+);
+
 /* -------------------------------------------------------------------------- */
 /* Commentaires et journal d'activité                                         */
 /* -------------------------------------------------------------------------- */

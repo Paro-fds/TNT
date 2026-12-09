@@ -10,6 +10,8 @@ import { requireMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { getDeliverableDetail } from "@/server/deliverables/deliverable-store";
 import { canManageDeliverables, canReopen, canReview, canSubmit } from "@/server/domain/deliverable-rules";
+import { fileTypeLabel, formatBytes, opensInBrowser } from "@/server/domain/file-rules";
+import { isStorageConfigured } from "@/server/files/blob-storage";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -56,7 +58,7 @@ export default async function DeliverablePage({ params }: { params: Promise<{ id
           <p className={`task-alert deliverable-alert-${detail.status}`}>{statusExplanation[detail.status]}</p>
 
           <div className="deliverable-steps">
-            {canSubmit(actor, state) ? <SubmissionForm action={submitDeliverableAction.bind(null, detail.id)} key={`submit-${detail.submissions.length}`} nextVersion={nextVersion} /> : null}
+            {canSubmit(actor, state) ? <SubmissionForm action={submitDeliverableAction.bind(null, detail.id)} deliverableId={detail.id} filesEnabled={isStorageConfigured()} key={`submit-${detail.submissions.length}`} nextVersion={nextVersion} /> : null}
             {canReview(actor, state) && pending ? <ReviewForm action={reviewDeliverableAction.bind(null, detail.id)} key={`review-${pending.id}`} version={pending.version} /> : null}
             {canReopen(actor, state) ? <ReopenForm action={reopenDeliverableAction.bind(null, detail.id)} key={`reopen-${detail.events.length}`} /> : null}
             {detail.status === "en_cours" && member.role === "membre" && !canSubmit(actor, state) ? <p className="task-muted task-hint">Seuls les membres responsables de ce livrable et le responsable du projet le soumettent.</p> : null}
@@ -85,6 +87,23 @@ export default async function DeliverablePage({ params }: { params: Promise<{ id
                   </header>
                   <p className="deliverable-version-meta">Soumise par {s.authorName}, le {formatDateTime(s.createdAt)}</p>
                   <p className="deliverable-version-comment">{s.comment}</p>
+                  {s.files.length ? (
+                    <ul aria-label={`Fichiers de la version ${s.version}`} className="deliverable-files">
+                      {s.files.map((file) => (
+                        <li key={file.id}>
+                          <a
+                            href={`/fichiers/${file.id}`}
+                            rel="noopener noreferrer"
+                            target={opensInBrowser(file.contentType) ? "_blank" : undefined}
+                          >
+                            <span className="deliverable-file-type">{fileTypeLabel(file.contentType)}</span>
+                            <span className="deliverable-file-name">{file.name}</span>
+                            <span className="deliverable-file-size">{formatBytes(file.sizeBytes)}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {s.externalUrl ? <a className="deliverable-version-link" href={s.externalUrl} rel="noopener noreferrer" target="_blank">Ouvrir le document ↗</a> : null}
                   {s.review ? (
                     <div className="deliverable-review-box">

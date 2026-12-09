@@ -34,6 +34,7 @@ import {
   statusAfterDecision,
 } from "@/server/domain/deliverable-rules";
 import { AccessDeniedError } from "@/server/domain/permissions";
+import { type AttachmentSummary, attachFilesToSubmission, listAttachments, parseFileList, verifyUploadedFiles } from "@/server/files/file-store";
 import { listProjectMembers } from "@/server/tasks/task-store";
 import type { Actor } from "@/server/tasks/task-store";
 
@@ -113,6 +114,7 @@ export type SubmissionWithReview = {
   externalUrl: string | null;
   authorName: string;
   createdAt: Date;
+  files: AttachmentSummary[];
   review: { decision: ReviewDecision; comment: string; reviewerName: string; createdAt: Date } | null;
 };
 
@@ -144,17 +146,21 @@ async function listSubmissions(db: Executor, deliverableIds: string[]): Promise<
     .innerJoin(user, eq(user.id, projectMember.userId))
     .where(inArray(submission.deliverableId, deliverableIds))
     .orderBy(desc(submission.version));
-  const reviews = rows.length
-    ? await db
+  const submissionIds = rows.map((row) => row.id);
+  const [reviews, files] = await Promise.all([
+    rows.length
+    ? db
         .select({ submissionId: review.submissionId, decision: review.decision, comment: review.comment, reviewerName: user.name, createdAt: review.createdAt })
         .from(review)
         .innerJoin(projectMember, eq(projectMember.id, review.reviewerId))
         .innerJoin(user, eq(user.id, projectMember.userId))
-        .where(inArray(review.submissionId, rows.map((row) => row.id)))
-    : [];
+        .where(inArray(review.submissionId, submissionIds))
+    : [],
+    listAttachments(db, submissionIds),
+  ]);
   return rows.map((row) => {
     const found = reviews.find((r) => r.submissionId === row.id);
-    return { ...row, review: found ? { decision: found.decision, comment: found.comment, reviewerName: found.reviewerName, createdAt: found.createdAt } : null };
+    return { ...row, files: files.filter((f) => f.submissionId === row.id), review: found ? { decision: found.decision, comment: found.comment, reviewerName: found.reviewerName, createdAt: found.createdAt } : null };
   });
 }
 
@@ -437,18 +443,26 @@ export async function reopenDeliverable(db: Database, actor: Actor, deliverableI
 
 // ------------------------------------------------------------------ soumissions et revues
 
-export async function submitDeliverable(db: Database, actor: Actor, deliverableId: string, raw: { title: unknown; comment: unknown; externalUrl: unknown }): Promise<void> {
+export async function submitDeliverable(
+  db: Database,
+  actor: Actor,
+  deliverableId: string,
+  raw: { title: unknown; comment: unknown; externalUrl: unknown; files?: unknown },
+): Promise<void> {
   const title = cleanText(raw.title, "Le titre de la version", 200, true)!.replace(/\s+/g, " ");
   const comment = cleanText(raw.comment, "Le commentaire", 4000, true)!;
   const externalUrl = normalizeUrl(raw.externalUrl);
+  // Fichiers déjà envoyés au stockage par le navigateur : revérifiés ici, hors transaction (appels réseau).
+  const files = await verifyUploadedFiles(deliverableId, parseFileList(raw.files));
   await db.transaction(async (tx) => {
     const { row, assigneeIds } = await lockDeliverable(tx, actor.projectId, deliverableId);
     assertCanSubmit(actor, { status: row.status, assigneeIds });
     const [last] = await tx.select({ version: max(submission.version) }).from(submission).where(eq(submission.deliverableId, deliverableId));
     const version = (last?.version ?? 0) + 1;
-    await tx.insert(submission).values({ deliverableId, version, authorId: actor.memberId, title, comment, externalUrl });
+    const [created] = await tx.insert(submission).values({ deliverableId, version, authorId: actor.memberId, title, comment, externalUrl }).returning({ id: submission.id });
+    await attachFilesToSubmission(tx, actor.projectId, created.id, files);
     await tx.update(deliverable).set({ status: "soumis" }).where(eq(deliverable.id, deliverableId));
-    await logEvent(tx, actor, "deliverable.submitted", deliverableId, { version, title });
+    await logEvent(tx, actor, "deliverable.submitted", deliverableId, { version, title, ...(files.length ? { files: files.map((f) => f.name) } : {}) });
   });
 }
 

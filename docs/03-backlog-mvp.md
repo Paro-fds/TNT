@@ -36,7 +36,7 @@
 - Permettre l’affectation de plusieurs membres responsables à un même livrable.
 - Consulter et filtrer les livrables attendus du plan ; première vue statique en place, sans responsable, fichier ou état de soumission présumé.
 - Consulter les quatre points de validation prévus ; la première vue de calendrier des revues est en place, sans date ni décision de revue inventée.
-- Soumettre une version sans pièce jointe avec titre, commentaire et lien externe facultatif.
+- Soumettre une version avec titre, commentaire, lien externe facultatif et fichiers joints facultatifs.
 - Permettre à l’encadreur de commenter, demander des corrections, approuver ou rejeter.
 - Permettre une nouvelle soumission après correction.
 - Conserver toutes les soumissions, revues, auteurs et dates.
@@ -52,8 +52,9 @@
 - **Fait** : phases 5 (recette du PFE et protocole de recette du réseau proposé) et 6 (cadre d’évaluation à remplir) dans l’espace Gestion de projet, avec export Word.
 - **Fait** : récupération d’accès en cas d’oubli (réinitialisation par le responsable sur `/equipe`, commande `npm run auth:reset` pour le responsable).
 - **Fait** : commentaires sur tâches, livrables et rencontres (une page par rencontre), sans modification ni suppression, journalisés, avec compteurs.
+- **Fait (tranche 1 du dépôt de fichiers)** : fichiers joints aux versions de livrables (5 au plus, 20 Mo chacun, plafond de 800 Mo), stockés en privé dans Vercel Blob, téléchargeables par les participants. Tranche 2 à venir : espace « Documents » partagé.
 - Relier l’illustration de progression aux exigences et aux événements réels après définition de la règle qui détermine qu’une exigence est satisfaite.
 
 ## Hors MVP
 
-Stockage et prévisualisation de fichiers, notifications différées, multi-organisation, facturation, place de marché, tableaux de bord analytiques avancés.
+Prévisualisation intégrée de fichiers, antivirus, espace « Documents » partagé (tranche 2, à cadrer), notifications différées, multi-organisation, facturation, place de marché, tableaux de bord analytiques avancés.

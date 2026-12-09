@@ -2,14 +2,16 @@
 
 import { useActionState, useState } from "react";
 import type { DeliverableFormState, DeliverableStepState } from "@/app/livrables/actions";
+import { FilePicker } from "@/components/deliverables/file-picker";
 import { type ReviewDecision, reviewDecisionLabels, reviewDecisions } from "@/server/domain/deliverable-rules";
 
 type StepAction = (state: DeliverableStepState, formData: FormData) => Promise<DeliverableStepState>;
 
-/** Soumettre une nouvelle version : titre, commentaire et lien externe facultatif (pas de fichier). */
-export function SubmissionForm({ action, nextVersion }: { action: StepAction; nextVersion: number }) {
+/** Soumettre une nouvelle version : titre, commentaire, lien externe et fichiers joints facultatifs. */
+export function SubmissionForm({ action, deliverableId, filesEnabled, nextVersion }: { action: StepAction; deliverableId: string; filesEnabled: boolean; nextVersion: number }) {
   const [state, formAction, pending] = useActionState(action, {});
   const [open, setOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
   if (!open) {
     return <button className="task-primary-button" onClick={() => setOpen(true)} type="button">Soumettre la version {nextVersion}</button>;
   }
@@ -28,9 +30,10 @@ export function SubmissionForm({ action, nextVersion }: { action: StepAction; ne
         <span>Lien vers le document <small>facultatif</small></span>
         <input inputMode="url" maxLength={500} name="externalUrl" placeholder="https://…" type="url" />
       </label>
+      {filesEnabled ? <FilePicker deliverableId={deliverableId} onBusyChange={setUploading} /> : null}
       <div className="task-form-actions">
         <button className="task-secondary-button" onClick={() => setOpen(false)} type="button">Annuler</button>
-        <button className="task-primary-button" disabled={pending} type="submit">{pending ? "Envoi…" : "Soumettre"}</button>
+        <button className="task-primary-button" disabled={pending || uploading} type="submit">{pending ? "Envoi…" : uploading ? "Fichiers en cours d’envoi…" : "Soumettre"}</button>
       </div>
       {state.error ? <p className="form-error" role="alert">{state.error}</p> : null}
     </form>

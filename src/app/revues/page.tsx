@@ -48,7 +48,7 @@ export default async function ReviewsPage() {
                   <span className="deliverable-version-number">V{item.latest?.version ?? "?"}</span>
                   <span>
                     <Link className="task-register-title" href={`/livrables/${item.id}`}>{item.title}</Link>
-                    {item.latest ? <span className="task-register-sub">« {item.latest.title} » — soumise par {item.latest.authorName}, le {formatDateTime(item.latest.createdAt)}</span> : null}
+                    {item.latest ? <span className="task-register-sub">« {item.latest.title} » — soumise par {item.latest.authorName}, le {formatDateTime(item.latest.createdAt)}{item.latest.files.length ? ` · ${item.latest.files.length > 1 ? `${item.latest.files.length} fichiers joints` : "1 fichier joint"}` : ""}</span> : null}
                   </span>
                   <Link className={reviewer ? "task-primary-button" : "task-secondary-button"} href={`/livrables/${item.id}`}>{reviewer ? "Examiner" : "Voir"}</Link>
                 </li>

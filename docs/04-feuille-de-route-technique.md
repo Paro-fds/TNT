@@ -35,4 +35,4 @@ Chaque tranche est présentée et validée avant une implémentation importante.
 
 ## Étape 5 — Préparation au déploiement
 
-Configurer les variables d’environnement sans secrets dans le dépôt, tester les migrations, vérifier les permissions et le pooling Neon, puis documenter le déploiement Vercel. Les fichiers restent hors du MVP ; les futures pièces jointes devront utiliser un stockage objet adapté.
+Configurer les variables d’environnement sans secrets dans le dépôt, tester les migrations, vérifier les permissions et le pooling Neon, puis documenter le déploiement Vercel. Les fichiers joints aux versions de livrables sont stockés dans un espace Vercel Blob privé (variable `BLOB_READ_WRITE_TOKEN`) ; la base n’en garde que la fiche (`file_attachment`).

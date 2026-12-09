@@ -15,7 +15,9 @@ import {
   updateDeliverable,
 } from "@/server/deliverables/deliverable-store";
 import { DeliverableRuleError } from "@/server/domain/deliverable-rules";
+import { FileRuleError } from "@/server/domain/file-rules";
 import { AccessDeniedError } from "@/server/domain/permissions";
+import { StorageUnavailableError } from "@/server/files/blob-storage";
 import type { Actor } from "@/server/tasks/task-store";
 
 export type DeliverableFormState = { error?: string };
@@ -38,6 +40,7 @@ function readForm(formData: FormData): RawDeliverableInput {
 
 function knownError(error: unknown): string | null {
   if (error instanceof DeliverableInputError || error instanceof DeliverableRuleError || error instanceof AccessDeniedError) return error.message;
+  if (error instanceof FileRuleError || error instanceof StorageUnavailableError) return error.message;
   return null;
 }
 
@@ -104,7 +107,7 @@ async function step(deliverableId: string, previous: DeliverableStepState, opera
 
 export async function submitDeliverableAction(deliverableId: string, previous: DeliverableStepState, formData: FormData): Promise<DeliverableStepState> {
   return step(deliverableId, previous, (actor) =>
-    submitDeliverable(getDb(), actor, deliverableId, { title: formData.get("title"), comment: formData.get("comment"), externalUrl: formData.get("externalUrl") }),
+    submitDeliverable(getDb(), actor, deliverableId, { title: formData.get("title"), comment: formData.get("comment"), externalUrl: formData.get("externalUrl"), files: formData.get("files") }),
   );
 }
 

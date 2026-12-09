@@ -17,9 +17,9 @@ Ce document synthétise le brief Codex et le plan de travail fournis, ainsi que 
 
 ## Périmètre MVP
 
-Le MVP couvre un seul projet, le projet TNT du groupe. Il inclut l’accès par rôles, les informations du projet, les exigences, le calendrier S1 à S24, les tâches, les livrables sans dépôt de fichier, les revues de l’encadreur, les commentaires et une vue de suivi par rôle.
+Le MVP couvre un seul projet, le projet TNT du groupe. Il inclut l’accès par rôles, les informations du projet, les exigences, le calendrier S1 à S24, les tâches, les livrables avec fichiers joints facultatifs aux versions, les revues de l’encadreur, les commentaires et une vue de suivi par rôle.
 
-Le stockage des fichiers est reporté. Le MVP ne comprend ni multi-organisation, ni facturation, ni place de marché. Les fichiers binaires ne seront pas conservés dans PostgreSQL.
+Les fichiers joints aux versions de livrables sont stockés hors de la base, dans un espace objet privé (Vercel Blob) ; un espace de documents partagé est reporté. Le MVP ne comprend ni multi-organisation, ni facturation, ni place de marché. Les fichiers binaires ne seront pas conservés dans PostgreSQL.
 
 ## Acteurs
 

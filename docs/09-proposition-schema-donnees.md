@@ -41,6 +41,7 @@ L’inscription publique est désactivée : seul le responsable crée les compte
 | `deliverable_requirement` | `deliverable_id`, `requirement_id` | Clé composée ; base du calcul de satisfaction. |
 | `submission` | `id`, `deliverable_id`, `version`, `author_id`, `title`, `comment`, `external_url` (facultatif), `created_at` | Unique (`deliverable_id`, `version`) ; jamais modifiée ni supprimée. |
 | `review` | `id`, `submission_id`, `reviewer_id`, `decision` (`approuve` / `corrections_demandees` / `rejete`), `comment`, `created_at` | Une revue par soumission ; jamais modifiée ni supprimée. |
+| `file_attachment` | `id`, `project_id`, `submission_id`, `pathname` (unique, chemin dans Vercel Blob), `name` (nom d’origine), `content_type`, `size_bytes`, `created_at` | Fichier joint à une version, créé avec elle ; jamais modifié ni supprimé. Le contenu reste hors de PostgreSQL. Migration `0001_file_attachment`. |
 | `comment` | `id`, `project_id`, `author_id`, `body`, `task_id` / `deliverable_id` / `milestone_id`, `created_at` | Exactement une cible renseignée (contrainte `CHECK`), avec de vraies clés étrangères. |
 | `activity_event` | `id`, `project_id`, `actor_id`, `type`, `subject_type`, `subject_id`, `details` (jsonb), `created_at` | Journal en ajout seul : affectations, transitions, approbations, refus, revues. |
 
@@ -53,7 +54,7 @@ Les colonnes `author_id`, `reviewer_id`, `actor_id`, `created_by` et `member_id`
 
 ## Transactions
 
-Les opérations multi-tables (changement d’état + événement du journal, soumission, revue + changement de statut du livrable) s’exécutent dans une transaction avec le pilote Neon WebSocket.
+Les opérations multi-tables (changement d’état + événement du journal, soumission avec ses fichiers joints, revue + changement de statut du livrable) s’exécutent dans une transaction avec le pilote Neon WebSocket.
 
 ## Données initiales
 

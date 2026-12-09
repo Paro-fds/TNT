@@ -11,7 +11,8 @@
 | Refus de clôture | Le responsable peut refuser une tâche en révision : elle revient « En cours » avec un commentaire obligatoire. |
 | Statut Bloquée | Tout membre affecté à la tâche, ou le responsable, peut la bloquer ou la débloquer, avec un motif. |
 | Planification | Le responsable modifie semaines et activités. |
-| Soumission de livrable sans fichier | Titre, commentaire et lien externe facultatif. |
+| Soumission de livrable | Titre, commentaire, lien externe facultatif et fichiers joints facultatifs. |
+| Dépôt de fichiers | Tranche 1 : à la soumission d’une version, de 0 à 5 fichiers joints facultatifs (PDF, Word, Excel, PowerPoint, PNG, JPG, CSV, texte), 20 Mo chacun au plus, en plus du lien externe facultatif. Les fichiers font partie de la version : jamais modifiés ni supprimés. Joignent ceux qui peuvent soumettre ; tous les participants les téléchargent. Stockage privé Vercel Blob (offre gratuite) avec un plafond applicatif de 800 Mo ; les gros fichiers restent en lien externe. Un espace « Documents » partagé est prévu plus tard (tranche 2). |
 | Corrections de livrable | Après demande de correction, retour en cours jusqu’à une nouvelle soumission. |
 | Commentaires | Autorisés sur tâches, livrables et jalons (rencontres). Tout participant (responsable, membres, encadreur) commente toute cible ; un commentaire publié n’est jamais modifié ni supprimé. Chaque rencontre a sa page (`/revues/rencontres/N`). |
 | Responsables des livrables | Un livrable peut être confié à plusieurs membres. |

@@ -12,10 +12,12 @@
     "db:seed": "tsx src/server/db/seed.ts",
     "auth:bootstrap": "tsx src/server/accounts/bootstrap-responsable.ts",
     "auth:reset": "tsx src/server/accounts/reset-password.ts",
-    "docs:docx": "tsx scripts/export-docx.ts"
+    "docs:docx": "tsx scripts/export-docx.ts",
+    "files:cleanup": "tsx src/server/files/cleanup-files.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "better-auth": "^1.7.29",
     "docx": "^9.16.2",
     "drizzle-orm": "^0.45.4",
