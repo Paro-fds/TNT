@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import type { DeliverableFormState, DeliverableStepState } from "@/app/livrables/actions";
-import { FilePicker } from "@/components/deliverables/file-picker";
+import { FilePicker } from "@/components/file-picker";
 import { type ReviewDecision, reviewDecisionLabels, reviewDecisions } from "@/server/domain/deliverable-rules";
 
 type StepAction = (state: DeliverableStepState, formData: FormData) => Promise<DeliverableStepState>;
@@ -30,7 +30,7 @@ export function SubmissionForm({ action, deliverableId, filesEnabled, nextVersio
         <span>Lien vers le document <small>facultatif</small></span>
         <input inputMode="url" maxLength={500} name="externalUrl" placeholder="https://…" type="url" />
       </label>
-      {filesEnabled ? <FilePicker deliverableId={deliverableId} onBusyChange={setUploading} /> : null}
+      {filesEnabled ? <FilePicker onBusyChange={setUploading} target={{ kind: "deliverable", deliverableId }} /> : null}
       <div className="task-form-actions">
         <button className="task-secondary-button" onClick={() => setOpen(false)} type="button">Annuler</button>
         <button className="task-primary-button" disabled={pending || uploading} type="submit">{pending ? "Envoi…" : uploading ? "Fichiers en cours d’envoi…" : "Soumettre"}</button>

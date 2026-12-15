@@ -113,6 +113,7 @@ export const taskStatus = pgEnum("task_status", ["a_faire", "en_cours", "en_revi
 export const taskPriority = pgEnum("task_priority", ["basse", "normale", "haute"]);
 export const deliverableStatus = pgEnum("deliverable_status", ["en_cours", "soumis", "approuve", "rejete"]);
 export const reviewDecision = pgEnum("review_decision", ["approuve", "corrections_demandees", "rejete"]);
+export const documentCategory = pgEnum("document_category", ["sources", "donnees", "comptes_rendus", "travail", "autre"]);
 
 /* -------------------------------------------------------------------------- */
 /* Projet, participations, exigences et calendrier                            */
@@ -444,6 +445,55 @@ export const fileAttachment = pgTable(
 );
 
 /* -------------------------------------------------------------------------- */
+/* Espace Documents                                                            */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Document partagé de l'espace Documents. Le fichier est dans Vercel Blob (espace privé) ; la base garde la fiche.
+ * L'auteur ou le responsable corrige les informations ou supprime le document (fichier effacé du stockage).
+ */
+export const projectDocument = pgTable(
+  "document",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => project.id, { onDelete: "cascade" }),
+    authorId: uuid("author_id")
+      .notNull()
+      .references(() => projectMember.id, { onDelete: "restrict" }),
+    title: text("title").notNull(),
+    description: text("description"),
+    category: documentCategory("category").notNull(),
+    /** Chemin dans l'espace Blob, unique : documents/<id du projet>/<nom>-<suffixe>.<ext>. */
+    pathname: text("pathname").notNull().unique(),
+    /** Nom d'origine du fichier. */
+    fileName: text("file_name").notNull(),
+    contentType: text("content_type").notNull(),
+    sizeBytes: integer("size_bytes").notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    check("document_size_positive", sql`${t.sizeBytes} > 0`),
+    index("document_project_created_idx").on(t.projectId, t.createdAt),
+  ],
+);
+
+export const documentRequirement = pgTable(
+  "document_requirement",
+  {
+    documentId: uuid("document_id")
+      .notNull()
+      .references(() => projectDocument.id, { onDelete: "cascade" }),
+    requirementId: uuid("requirement_id")
+      .notNull()
+      .references(() => requirement.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.documentId, t.requirementId] }), index("document_requirement_requirement_idx").on(t.requirementId)],
+);
+
+/* -------------------------------------------------------------------------- */
 /* Commentaires et journal d'activité                                         */
 /* -------------------------------------------------------------------------- */
 
@@ -461,13 +511,16 @@ export const comment = pgTable(
     taskId: uuid("task_id").references(() => task.id, { onDelete: "cascade" }),
     deliverableId: uuid("deliverable_id").references(() => deliverable.id, { onDelete: "cascade" }),
     milestoneId: uuid("milestone_id").references(() => milestone.id, { onDelete: "cascade" }),
+    /** Supprimé avec son document (décision de la tranche 2). */
+    documentId: uuid("document_id").references(() => projectDocument.id, { onDelete: "cascade" }),
     createdAt: createdAt(),
   },
   (t) => [
-    check("comment_single_target", sql`num_nonnulls(${t.taskId}, ${t.deliverableId}, ${t.milestoneId}) = 1`),
+    check("comment_single_target", sql`num_nonnulls(${t.taskId}, ${t.deliverableId}, ${t.milestoneId}, ${t.documentId}) = 1`),
     index("comment_task_idx").on(t.taskId),
     index("comment_deliverable_idx").on(t.deliverableId),
     index("comment_milestone_idx").on(t.milestoneId),
+    index("comment_document_idx").on(t.documentId),
   ],
 );
 

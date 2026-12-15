@@ -42,7 +42,9 @@ L’inscription publique est désactivée : seul le responsable crée les compte
 | `submission` | `id`, `deliverable_id`, `version`, `author_id`, `title`, `comment`, `external_url` (facultatif), `created_at` | Unique (`deliverable_id`, `version`) ; jamais modifiée ni supprimée. |
 | `review` | `id`, `submission_id`, `reviewer_id`, `decision` (`approuve` / `corrections_demandees` / `rejete`), `comment`, `created_at` | Une revue par soumission ; jamais modifiée ni supprimée. |
 | `file_attachment` | `id`, `project_id`, `submission_id`, `pathname` (unique, chemin dans Vercel Blob), `name` (nom d’origine), `content_type`, `size_bytes`, `created_at` | Fichier joint à une version, créé avec elle ; jamais modifié ni supprimé. Le contenu reste hors de PostgreSQL. Migration `0001_file_attachment`. |
-| `comment` | `id`, `project_id`, `author_id`, `body`, `task_id` / `deliverable_id` / `milestone_id`, `created_at` | Exactement une cible renseignée (contrainte `CHECK`), avec de vraies clés étrangères. |
+| `document` | `id`, `project_id`, `author_id`, `title`, `description`, `category` (`sources` / `donnees` / `comptes_rendus` / `travail` / `autre`), `pathname` (unique), `file_name`, `content_type`, `size_bytes`, `created_at`, `updated_at` | Document de l’espace Documents ; l’auteur ou le responsable le modifie ou le supprime. Migration `0002_documents`. |
+| `document_requirement` | `document_id`, `requirement_id` | Repérage seulement ; sans effet sur la satisfaction. |
+| `comment` | `id`, `project_id`, `author_id`, `body`, `task_id` / `deliverable_id` / `milestone_id` / `document_id`, `created_at` | Exactement une cible renseignée (contrainte `CHECK`), avec de vraies clés étrangères. |
 | `activity_event` | `id`, `project_id`, `actor_id`, `type`, `subject_type`, `subject_id`, `details` (jsonb), `created_at` | Journal en ajout seul : affectations, transitions, approbations, refus, revues. |
 
 Les colonnes `author_id`, `reviewer_id`, `actor_id`, `created_by` et `member_id` référencent `project_member`.

@@ -1,5 +1,6 @@
 /**
- * Règles des fichiers joints aux versions de livrables (tranche 1 du dépôt de fichiers).
+ * Règles des fichiers du projet : fichiers joints aux versions de livrables (tranche 1) et documents
+ * de l'espace Documents (tranche 2). Types, tailles et plafond sont communs aux deux.
  * Pures et indépendantes de Next.js, de la base et de Vercel Blob : partagées par le serveur et le navigateur.
  *
  * - Un fichier n'est joint qu'à une version au moment de sa soumission ; il n'est ensuite ni modifié ni supprimé.
@@ -87,9 +88,19 @@ export function deliverableFilePrefix(deliverableId: string): string {
   return `livrables/${deliverableId}/`;
 }
 
-/** Le chemin est-il un fichier direct du dossier du livrable, sans détour ? */
-export function isPathInDeliverable(pathname: string, deliverableId: string): boolean {
-  const prefix = deliverableFilePrefix(deliverableId);
+/** Dossier de stockage des documents du projet. */
+export function documentFilePrefix(projectId: string): string {
+  return `documents/${projectId}/`;
+}
+
+/** Dossiers racines du stockage (pour le nettoyage des fichiers abandonnés). */
+export const storageRootPrefixes = ["livrables/", "documents/"] as const;
+
+/** Destination d'un envoi : la prochaine version d'un livrable, ou l'espace Documents. */
+export type UploadTarget = { kind: "deliverable"; deliverableId: string } | { kind: "document" };
+
+/** Le chemin est-il un fichier direct du dossier, sans détour ? */
+export function isPathInFolder(pathname: string, prefix: string): boolean {
   if (!pathname.startsWith(prefix)) return false;
   const rest = pathname.slice(prefix.length);
   return rest.length > 0 && !rest.includes("/") && !rest.includes("..") && rest !== ".";

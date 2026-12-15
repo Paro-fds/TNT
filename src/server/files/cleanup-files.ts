@@ -1,6 +1,6 @@
 /**
- * Supprime du stockage les fichiers envoyés puis abandonnés : sans fiche en base (aucune version soumise
- * ne les contient) et envoyés depuis plus de 24 heures. Les fichiers joints à une version ne sont jamais touchés.
+ * Supprime du stockage les fichiers envoyés puis abandonnés : sans fiche en base (ni version de livrable
+ * ni document ne les contient) et envoyés depuis plus de 24 heures. Les fichiers rattachés ne sont jamais touchés.
  * À lancer par une personne qui a accès aux variables de `.env.local` (DATABASE_URL, BLOB_READ_WRITE_TOKEN).
  *
  * Usage :
@@ -11,8 +11,8 @@ import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { inArray } from "drizzle-orm";
 import { createDb } from "@/server/db/client";
-import { fileAttachment } from "@/server/db/schema";
-import { formatBytes } from "@/server/domain/file-rules";
+import { fileAttachment, projectDocument } from "@/server/db/schema";
+import { formatBytes, storageRootPrefixes } from "@/server/domain/file-rules";
 import { deleteStoredFiles, listStoredFiles } from "./blob-storage";
 
 const MIN_AGE_MS = 24 * 60 * 60 * 1000;
@@ -21,15 +21,18 @@ async function main() {
   if (existsSync(".env.local")) process.loadEnvFile(".env.local");
   const { values } = parseArgs({ options: { apply: { type: "boolean", default: false } } });
 
-  const stored = await listStoredFiles("livrables/");
+  const stored = (await Promise.all(storageRootPrefixes.map((prefix) => listStoredFiles(prefix)))).flat();
   const { db, pool } = createDb();
   try {
     const known = new Set<string>();
     for (let i = 0; i < stored.length; i += 500) {
       const chunk = stored.slice(i, i + 500).map((file) => file.pathname);
       if (!chunk.length) continue;
-      const rows = await db.select({ pathname: fileAttachment.pathname }).from(fileAttachment).where(inArray(fileAttachment.pathname, chunk));
-      rows.forEach((row) => known.add(row.pathname));
+      const [attachments, documents] = await Promise.all([
+        db.select({ pathname: fileAttachment.pathname }).from(fileAttachment).where(inArray(fileAttachment.pathname, chunk)),
+        db.select({ pathname: projectDocument.pathname }).from(projectDocument).where(inArray(projectDocument.pathname, chunk)),
+      ]);
+      [...attachments, ...documents].forEach((row) => known.add(row.pathname));
     }
     const cutoff = Date.now() - MIN_AGE_MS;
     const orphans = stored.filter((file) => !known.has(file.pathname) && file.uploadedAt.getTime() < cutoff);

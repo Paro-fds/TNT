@@ -30,6 +30,7 @@ export function SidebarIcon({ kind }: { kind: string }) {
     requirements: <><path d="M12 3.5 20.5 8v8L12 20.5 3.5 16V8L12 3.5Z"/><circle cx="12" cy="12" r="2.5"/><path d="m5 6.8 7 3.7 7-3.7M12 14.5v6"/></>,
     deliverables: <><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h6"/></>,
     reviews: <><path d="M4 5.5h16v11H11l-4 4v-4H4z"/><path d="m8 11 2.5 2.5L16 8"/></>,
+    documents: <><path d="M3.5 7V18.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V9a1.5 1.5 0 0 0-1.5-1.5h-7L10 5H5a1.5 1.5 0 0 0-1.5 1.5Z"/><path d="M12 16.5v-5m-2.2 2.2L12 11.5l2.2 2.2"/></>,
     team: <><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20zM16 5.5a3 3 0 0 1 0 5.8m1.5 3.1a5 5 0 0 1 3 4.6V20h-3"/></>,
     phases: <><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h3a2 2 0 0 1 2 2v2M14 12h3a2 2 0 0 1 2 2v2"/></>,
     project: <><path d="M4 6.5 12 3l8 3.5v11L12 21l-8-3.5z"/><path d="m4 6.5 8 3.7 8-3.7M12 10.2V21m-4-6.8 2 1m6-1-2 1"/></>,
@@ -52,6 +53,7 @@ const navigation = [
   { label: "Exigences", href: "/exigences", icon: "requirements" },
   { label: "Livrables", href: "/livrables", icon: "deliverables" },
   { label: "Revues", href: "/revues", icon: "reviews" },
+  { label: "Documents", href: "/documents", icon: "documents" },
 ];
 
 /** Cadre des pages du projet : exige une personne connectée, membre du projet, à chaque rendu. */

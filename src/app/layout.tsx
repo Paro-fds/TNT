@@ -3,6 +3,7 @@ import "./globals.css";
 import "./management.css";
 import "./tasks.css";
 import "./deliverables.css";
+import "./documents.css";
 
 export const metadata: Metadata = {
   title: "Suivi PFE TNT",

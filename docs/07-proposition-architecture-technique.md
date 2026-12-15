@@ -47,11 +47,12 @@ Récupération en cas d’oubli (décidée) : le responsable attribue un nouveau
 
 ## Stockage des fichiers : Vercel Blob privé
 
-Les fichiers joints aux versions de livrables sont stockés dans un espace Vercel Blob **privé** relié au projet Vercel (`BLOB_READ_WRITE_TOKEN`). PostgreSQL ne garde que la fiche de chaque fichier (`file_attachment`).
+Les fichiers joints aux versions de livrables et les documents de l’espace Documents sont stockés dans un espace Vercel Blob **privé** relié au projet Vercel (`suivi-pfe-tnt-fichiers`, `BLOB_READ_WRITE_TOKEN`). PostgreSQL ne garde que la fiche de chaque fichier (`file_attachment`, `document`).
 
-- **Envoi** : le navigateur demande une autorisation à `POST /api/fichiers/televersement`. Le serveur vérifie la session, le droit de soumettre le livrable, le type (déduit de l’extension), la taille et le plafond, choisit le chemin `livrables/<id>/…` et délivre un jeton de dix minutes limité à ce chemin, ce type et cette taille. Le navigateur envoie le fichier directement au stockage : la limite de 4,5 Mo des fonctions Vercel ne s’applique pas.
+- **Envoi** : le navigateur demande une autorisation à `POST /api/fichiers/televersement`. Le serveur vérifie la session, le droit de soumettre le livrable, le type (déduit de l’extension), la taille et le plafond, choisit le chemin (`livrables/<id du livrable>/…` ou `documents/<id du projet>/…`) et délivre un jeton de dix minutes limité à ce chemin, ce type et cette taille. Le navigateur envoie le fichier directement au stockage : la limite de 4,5 Mo des fonctions Vercel ne s’applique pas.
 - **Soumission** : l’action serveur revérifie chaque fichier dans le stockage (taille et type réels, dossier du livrable) puis enregistre les fiches dans la transaction de la version.
-- **Téléchargement** : `GET /fichiers/<id>` vérifie que la personne est membre du projet, puis redirige vers une URL signée valable cinq minutes. Aucun lien public n’existe.
+- **Dépôt d’un document** : même vérification, puis la fiche `document` est créée dans une transaction avec ses liens aux exigences. La suppression retire la fiche, puis efface le fichier du stockage.
+- **Téléchargement** : `GET /fichiers/<id>` (versions) et `GET /documents/<id>/fichier` vérifient que la personne est membre du projet, puis redirige vers une URL signée valable cinq minutes. Aucun lien public n’existe.
 - **Fichiers abandonnés** : envoyés mais jamais soumis, ils n’ont pas de fiche ; `npm run files:cleanup` les liste, et les supprime avec `--apply` après 24 heures.
 - **Quotas** : l’offre gratuite donne 1 Go et bloque l’espace au-delà de ses limites ; l’application refuse tout envoi qui ferait dépasser 800 Mo. Développement local et production partagent le même espace.
 - Le code métier ne dépend pas de Vercel : seul `src/server/files/blob-storage.ts` appelle `@vercel/blob`.

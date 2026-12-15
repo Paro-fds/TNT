@@ -52,9 +52,10 @@
 - **Fait** : phases 5 (recette du PFE et protocole de recette du réseau proposé) et 6 (cadre d’évaluation à remplir) dans l’espace Gestion de projet, avec export Word.
 - **Fait** : récupération d’accès en cas d’oubli (réinitialisation par le responsable sur `/equipe`, commande `npm run auth:reset` pour le responsable).
 - **Fait** : commentaires sur tâches, livrables et rencontres (une page par rencontre), sans modification ni suppression, journalisés, avec compteurs.
-- **Fait (tranche 1 du dépôt de fichiers)** : fichiers joints aux versions de livrables (5 au plus, 20 Mo chacun, plafond de 800 Mo), stockés en privé dans Vercel Blob, téléchargeables par les participants. Tranche 2 à venir : espace « Documents » partagé.
+- **Fait (tranche 1 du dépôt de fichiers)** : fichiers joints aux versions de livrables (5 au plus, 20 Mo chacun, plafond de 800 Mo), stockés en privé dans Vercel Blob, téléchargeables par les participants. 
+- **Fait (tranche 2)** : espace Documents (`/documents`) : dépôt par tout participant, catégories, exigences facultatives, filtres, espace utilisé, fiche avec téléchargement, commentaires et historique, modification et suppression par l’auteur ou le responsable.
 - Relier l’illustration de progression aux exigences et aux événements réels après définition de la règle qui détermine qu’une exigence est satisfaite.
 
 ## Hors MVP
 
-Prévisualisation intégrée de fichiers, antivirus, espace « Documents » partagé (tranche 2, à cadrer), notifications différées, multi-organisation, facturation, place de marché, tableaux de bord analytiques avancés.
+Prévisualisation intégrée de fichiers, antivirus, dossiers et versions de documents, notifications différées, multi-organisation, facturation, place de marché, tableaux de bord analytiques avancés.

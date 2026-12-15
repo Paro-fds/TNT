@@ -1,7 +1,7 @@
 "use client";
 
 import { put } from "@vercel/blob/client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   acceptAttribute,
   allowedTypesText,
@@ -10,15 +10,27 @@ import {
   formatBytes,
   MAX_FILE_BYTES,
   MAX_FILES_PER_SUBMISSION,
+  type UploadTarget,
 } from "@/server/domain/file-rules";
 
 type Item = { key: string; name: string; size: number; progress: number; pathname?: string; error?: string };
 
+type Props = {
+  target: UploadTarget;
+  onBusyChange: (busy: boolean) => void;
+  /** Prévenu quand la liste des fichiers reçus change (nombre de fichiers prêts). */
+  onReadyChange?: (ready: number) => void;
+  maxFiles?: number;
+  label?: string;
+  required?: boolean;
+  note?: string;
+};
+
 /**
- * Fichiers joints à une version : chaque fichier choisi est envoyé aussitôt au stockage,
- * après autorisation du serveur. Le champ caché `files` transmet à la soumission les fichiers reçus.
+ * Sélecteur de fichiers : chaque fichier choisi est envoyé aussitôt au stockage, après autorisation du serveur.
+ * Le champ caché `files` transmet au formulaire les fichiers reçus (versions de livrables ou documents).
  */
-export function FilePicker({ deliverableId, onBusyChange }: { deliverableId: string; onBusyChange: (busy: boolean) => void }) {
+export function FilePicker({ target, onBusyChange, onReadyChange, maxFiles = MAX_FILES_PER_SUBMISSION, label = "Fichiers", required = false, note = "Les fichiers joints ne pourront plus être retirés après la soumission." }: Props) {
   const [items, setItems] = useState<Item[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const busyCount = useRef(0);
@@ -35,7 +47,7 @@ export function FilePicker({ deliverableId, onBusyChange }: { deliverableId: str
       const response = await fetch("/api/fichiers/televersement", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ deliverableId, name: file.name, size: file.size }),
+        body: JSON.stringify({ target: target.kind, deliverableId: target.kind === "deliverable" ? target.deliverableId : undefined, name: file.name, size: file.size }),
       });
       const grant = (await response.json().catch(() => ({}))) as { pathname?: string; contentType?: string; token?: string; error?: string };
       if (!response.ok || !grant.token || !grant.pathname || !grant.contentType) {
@@ -64,7 +76,7 @@ export function FilePicker({ deliverableId, onBusyChange }: { deliverableId: str
       const key = `${file.name}-${file.size}-${Math.random().toString(36).slice(2)}`;
       const name = cleanDisplayName(file.name);
       let error: string | undefined;
-      if (active + added.filter((item) => !item.error).length >= MAX_FILES_PER_SUBMISSION) error = `Au plus ${MAX_FILES_PER_SUBMISSION} fichiers par version.`;
+      if (active + added.filter((item) => !item.error).length >= maxFiles) error = maxFiles === 1 ? "Un seul fichier : retirez d’abord le précédent." : `Au plus ${maxFiles} fichiers par version.`;
       else if (!contentTypeForName(name)) error = `Type non accepté (${allowedTypesText}).`;
       else if (file.size === 0) error = "Le fichier est vide.";
       else if (file.size > MAX_FILE_BYTES) error = `Plus de ${formatBytes(MAX_FILE_BYTES)} : déposez-le ailleurs et joignez son lien.`;
@@ -76,16 +88,29 @@ export function FilePicker({ deliverableId, onBusyChange }: { deliverableId: str
   }
 
   const received = items.filter((item) => item.pathname && !item.error).map((item) => ({ pathname: item.pathname, name: item.name }));
+  const readyCount = received.length;
+  const lastReady = useRef(0);
+  useEffect(() => {
+    if (lastReady.current === readyCount) return;
+    lastReady.current = readyCount;
+    onReadyChange?.(readyCount);
+  }, [readyCount, onReadyChange]);
+  const full = items.filter((item) => !item.error).length >= maxFiles;
 
   return (
     <div className="file-picker">
-      <span className="file-picker-label">Fichiers <small>facultatif · {MAX_FILES_PER_SUBMISSION} au plus, {formatBytes(MAX_FILE_BYTES)} chacun</small></span>
+      <span className="file-picker-label">
+        {label}{" "}
+        <small>{required ? "obligatoire" : "facultatif"} · {maxFiles === 1 ? `un fichier, ${formatBytes(MAX_FILE_BYTES)} au plus` : `${maxFiles} au plus, ${formatBytes(MAX_FILE_BYTES)} chacun`}</small>
+      </span>
       <input name="files" type="hidden" value={received.length ? JSON.stringify(received) : ""} />
-      <label className="file-picker-drop">
-        <input accept={acceptAttribute} multiple onChange={(event) => choose(event.target.files)} ref={inputRef} type="file" />
-        <span>Choisir des fichiers</span>
-        <small>{allowedTypesText}. Les fichiers joints ne pourront plus être retirés après la soumission.</small>
-      </label>
+      {full ? null : (
+        <label className="file-picker-drop">
+          <input accept={acceptAttribute} multiple={maxFiles > 1} onChange={(event) => choose(event.target.files)} ref={inputRef} type="file" />
+          <span>{maxFiles === 1 ? "Choisir un fichier" : "Choisir des fichiers"}</span>
+          <small>{allowedTypesText}.{note ? ` ${note}` : ""}</small>
+        </label>
+      )}
       {items.length ? (
         <ul className="file-picker-list">
           {items.map((item) => (

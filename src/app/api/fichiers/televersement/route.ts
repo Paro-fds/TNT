@@ -1,13 +1,14 @@
 import { getCurrentMember } from "@/server/auth/session";
 import { getDb } from "@/server/db";
 import { DeliverableRuleError } from "@/server/domain/deliverable-rules";
+import { DocumentRuleError } from "@/server/domain/document-rules";
 import { FileRuleError } from "@/server/domain/file-rules";
 import { createUploadToken, StorageUnavailableError } from "@/server/files/blob-storage";
-import { authorizeDeliverableUpload } from "@/server/files/file-store";
+import { authorizeUpload } from "@/server/files/file-store";
 
 /**
- * Autorisation d'envoi d'un fichier joint à la prochaine version d'un livrable.
- * Corps : { deliverableId, name, size }. Réponse : { pathname, contentType, token } ou { error }.
+ * Autorisation d'envoi d'un fichier : joint à la prochaine version d'un livrable, ou document de l'espace Documents.
+ * Corps : { target: "deliverable" | "document", deliverableId?, name, size }. Réponse : { pathname, contentType, token } ou { error }.
  * Le navigateur envoie ensuite le fichier directement au stockage avec ce jeton.
  */
 export async function POST(request: Request) {
@@ -23,12 +24,13 @@ export async function POST(request: Request) {
 
   try {
     const actor = { memberId: member.memberId, role: member.role, projectId: member.projectId };
-    const grant = await authorizeDeliverableUpload(getDb(), actor, { deliverableId: body.deliverableId, name: body.name, size: body.size });
+    const grant = await authorizeUpload(getDb(), actor, { target: body.target, deliverableId: body.deliverableId, name: body.name, size: body.size });
     const token = await createUploadToken(grant);
     return Response.json({ pathname: grant.pathname, contentType: grant.contentType, token }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
-    if (error instanceof FileRuleError || error instanceof DeliverableRuleError || error instanceof StorageUnavailableError) {
-      return Response.json({ error: error.message }, { status: error instanceof DeliverableRuleError ? 403 : 400 });
+    if (error instanceof FileRuleError || error instanceof DeliverableRuleError || error instanceof DocumentRuleError || error instanceof StorageUnavailableError) {
+      const forbidden = error instanceof DeliverableRuleError || error instanceof DocumentRuleError;
+      return Response.json({ error: error.message }, { status: forbidden ? 403 : 400 });
     }
     throw error;
   }

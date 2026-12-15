@@ -24,6 +24,9 @@ export async function addCommentAction(target: { kind: string; id: string }, pre
   } else if (kind === "deliverable") {
     revalidatePath(`/livrables/${id}`);
     revalidatePath("/livrables");
+  } else if (kind === "document") {
+    revalidatePath(`/documents/${id}`);
+    revalidatePath("/documents");
   } else {
     revalidatePath("/revues", "layout");
   }

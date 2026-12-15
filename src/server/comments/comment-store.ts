@@ -1,20 +1,21 @@
 /**
- * Commentaires sur les tâches, livrables et rencontres (jalons), docs/02.
- * Tout participant du projet commente toute cible ; un commentaire publié n'est jamais modifié ni supprimé.
+ * Commentaires sur les tâches, livrables, rencontres (jalons) et documents, docs/02.
+ * Tout participant du projet commente toute cible ; un commentaire publié n'est jamais modifié ni supprimé
+ * (seule exception : la suppression d'un document emporte ses commentaires).
  * Chaque ajout est inscrit au journal (`activity_event`, type `comment.added`) sur le sujet commenté.
  */
 import { and, asc, count, eq, inArray, isNotNull } from "drizzle-orm";
 import type { Database } from "@/server/db/client";
-import { activityEvent, comment, deliverable, milestone, projectMember, task, user } from "@/server/db/schema";
+import { activityEvent, comment, deliverable, milestone, projectDocument, projectMember, task, user } from "@/server/db/schema";
 import type { Actor } from "@/server/tasks/task-store";
 
 type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type Executor = Database | Tx;
 
-export type CommentTargetKind = "task" | "deliverable" | "milestone";
+export type CommentTargetKind = "task" | "deliverable" | "milestone" | "document";
 export type CommentTarget = { kind: CommentTargetKind; id: string };
 
-export const commentKinds: readonly CommentTargetKind[] = ["task", "deliverable", "milestone"];
+export const commentKinds: readonly CommentTargetKind[] = ["task", "deliverable", "milestone", "document"];
 export const COMMENT_MAX_LENGTH = 4000;
 
 export class CommentInputError extends Error {
@@ -29,7 +30,10 @@ export type CommentView = { id: string; body: string; authorName: string; author
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function targetColumn(kind: CommentTargetKind) {
-  return kind === "task" ? comment.taskId : kind === "deliverable" ? comment.deliverableId : comment.milestoneId;
+  if (kind === "task") return comment.taskId;
+  if (kind === "deliverable") return comment.deliverableId;
+  if (kind === "document") return comment.documentId;
+  return comment.milestoneId;
 }
 
 export function normalizeCommentBody(value: unknown): string {
@@ -70,6 +74,10 @@ async function findTarget(tx: Executor, projectId: string, target: CommentTarget
     const [row] = await tx.select({ label: deliverable.title }).from(deliverable).where(and(eq(deliverable.projectId, projectId), eq(deliverable.id, target.id)));
     return row ?? null;
   }
+  if (target.kind === "document") {
+    const [row] = await tx.select({ label: projectDocument.title }).from(projectDocument).where(and(eq(projectDocument.projectId, projectId), eq(projectDocument.id, target.id)));
+    return row ?? null;
+  }
   const [row] = await tx.select({ label: milestone.subject, milestoneNumber: milestone.number }).from(milestone).where(and(eq(milestone.projectId, projectId), eq(milestone.id, target.id)));
   return row ?? null;
 }
@@ -92,6 +100,7 @@ export async function addComment(db: Database, actor: Actor, rawTarget: { kind: 
       taskId: kind === "task" ? id : null,
       deliverableId: kind === "deliverable" ? id : null,
       milestoneId: kind === "milestone" ? id : null,
+      documentId: kind === "document" ? id : null,
     });
     await tx.insert(activityEvent).values({
       projectId: actor.projectId,

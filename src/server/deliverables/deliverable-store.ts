@@ -33,6 +33,7 @@ import {
   reviewDecisions,
   statusAfterDecision,
 } from "@/server/domain/deliverable-rules";
+import { deliverableFilePrefix } from "@/server/domain/file-rules";
 import { AccessDeniedError } from "@/server/domain/permissions";
 import { type AttachmentSummary, attachFilesToSubmission, listAttachments, parseFileList, verifyUploadedFiles } from "@/server/files/file-store";
 import { listProjectMembers } from "@/server/tasks/task-store";
@@ -453,7 +454,7 @@ export async function submitDeliverable(
   const comment = cleanText(raw.comment, "Le commentaire", 4000, true)!;
   const externalUrl = normalizeUrl(raw.externalUrl);
   // Fichiers déjà envoyés au stockage par le navigateur : revérifiés ici, hors transaction (appels réseau).
-  const files = await verifyUploadedFiles(deliverableId, parseFileList(raw.files));
+  const files = await verifyUploadedFiles(deliverableFilePrefix(deliverableId), parseFileList(raw.files));
   await db.transaction(async (tx) => {
     const { row, assigneeIds } = await lockDeliverable(tx, actor.projectId, deliverableId);
     assertCanSubmit(actor, { status: row.status, assigneeIds });

@@ -4,7 +4,7 @@ import { getDb } from "@/server/db";
 import { addCommentAction } from "./actions";
 import { CommentForm } from "./comment-form";
 
-/** Fil de commentaires d'une tâche, d'un livrable ou d'une rencontre. */
+/** Fil de commentaires d'une tâche, d'un livrable, d'une rencontre ou d'un document. */
 export async function CommentThread({ projectId, target }: { projectId: string; target: CommentTarget }) {
   const comments = await listComments(getDb(), projectId, target);
   return (

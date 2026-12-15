@@ -1,15 +1,17 @@
 /**
- * Cas d'usage des fichiers joints aux versions de livrables.
+ * Cas d'usage communs aux fichiers du projet : fichiers joints aux versions de livrables et documents.
  *
- * Parcours : le navigateur demande une autorisation d'envoi (`authorizeDeliverableUpload`), envoie le fichier
- * directement à Vercel Blob, puis transmet les chemins obtenus avec la soumission. La soumission revérifie
- * chaque fichier dans le stockage (`verifyUploadedFiles`) et enregistre les fiches dans sa transaction.
- * Un fichier envoyé mais jamais soumis n'a pas de fiche : `npm run files:cleanup` le supprime.
+ * Parcours : le navigateur demande une autorisation d'envoi (`authorizeUpload`), envoie le fichier
+ * directement à Vercel Blob, puis transmet le chemin obtenu avec le formulaire (soumission d'une version
+ * ou dépôt d'un document). Le serveur revérifie chaque fichier dans le stockage (`verifyUploadedFiles`)
+ * et enregistre sa fiche dans la transaction de l'opération.
+ * Un fichier envoyé mais jamais rattaché n'a pas de fiche : `npm run files:cleanup` le supprime.
  */
 import { and, eq, inArray, sum } from "drizzle-orm";
 import type { Database } from "@/server/db/client";
-import { deliverable, deliverableAssignment, fileAttachment, submission } from "@/server/db/schema";
+import { deliverable, deliverableAssignment, fileAttachment, projectDocument, submission } from "@/server/db/schema";
 import { assertCanSubmit } from "@/server/domain/deliverable-rules";
+import { canUploadDocument, DocumentRuleError } from "@/server/domain/document-rules";
 import {
   allowedTypesText,
   assertFileSize,
@@ -17,9 +19,10 @@ import {
   cleanDisplayName,
   contentTypeForName,
   deliverableFilePrefix,
+  documentFilePrefix,
   FileRuleError,
   fileExtension,
-  isPathInDeliverable,
+  isPathInFolder,
   MAX_FILE_BYTES,
   MAX_FILES_PER_SUBMISSION,
   STORAGE_QUOTA_BYTES,
@@ -33,42 +36,54 @@ type Executor = Database | Tx;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** Espace occupé par les fichiers joints du projet, en octets. */
+/** Espace occupé par tous les fichiers du projet (versions de livrables et documents), en octets. */
 export async function storageUsedBytes(db: Executor, projectId: string): Promise<number> {
-  const [row] = await db.select({ total: sum(fileAttachment.sizeBytes) }).from(fileAttachment).where(eq(fileAttachment.projectId, projectId));
-  return Number(row?.total ?? 0);
+  const [[attachments], [documents]] = await Promise.all([
+    db.select({ total: sum(fileAttachment.sizeBytes) }).from(fileAttachment).where(eq(fileAttachment.projectId, projectId)),
+    db.select({ total: sum(projectDocument.sizeBytes) }).from(projectDocument).where(eq(projectDocument.projectId, projectId)),
+  ]);
+  return Number(attachments?.total ?? 0) + Number(documents?.total ?? 0);
 }
 
 export type UploadGrant = { pathname: string; contentType: string; maximumSizeInBytes: number };
 
-/**
- * Autorise l'envoi d'un fichier pour la prochaine version d'un livrable :
- * mêmes droits que la soumission, type accepté, taille et plafond respectés.
- * Le serveur choisit le chemin, dans le dossier du livrable ; le stockage y ajoute un suffixe aléatoire.
- */
-export async function authorizeDeliverableUpload(db: Database, actor: Actor, input: { deliverableId: unknown; name: unknown; size: unknown }): Promise<UploadGrant> {
-  assertStorageConfigured();
-  const deliverableId = String(input.deliverableId ?? "");
+/** Vérifie les droits d'envoi vers la destination et renvoie le dossier de stockage. */
+async function uploadFolder(db: Database, actor: Actor, target: unknown, rawDeliverableId: unknown): Promise<string> {
+  if (target === "document") {
+    if (!canUploadDocument(actor.role)) throw new DocumentRuleError("Vous ne pouvez pas déposer de document.");
+    return documentFilePrefix(actor.projectId);
+  }
+  const deliverableId = String(rawDeliverableId ?? "");
   if (!UUID.test(deliverableId)) throw new FileRuleError("Livrable inconnu.");
-  const name = cleanDisplayName(String(input.name ?? ""));
-  const contentType = contentTypeForName(name);
-  if (!name || !contentType) throw new FileRuleError(`« ${name || "Ce fichier"} » : type non accepté (${allowedTypesText}).`);
-  assertFileSize(Number(input.size));
-
   const [row] = await db.select({ status: deliverable.status }).from(deliverable).where(and(eq(deliverable.projectId, actor.projectId), eq(deliverable.id, deliverableId)));
   if (!row) throw new FileRuleError("Ce livrable n’existe plus.");
   const assignees = await db.select({ memberId: deliverableAssignment.memberId }).from(deliverableAssignment).where(eq(deliverableAssignment.deliverableId, deliverableId));
   assertCanSubmit(actor, { status: row.status, assigneeIds: assignees.map((a) => a.memberId) });
+  return deliverableFilePrefix(deliverableId);
+}
+
+/**
+ * Autorise l'envoi d'un fichier, pour la prochaine version d'un livrable (mêmes droits que la soumission)
+ * ou pour l'espace Documents (tout participant) : type accepté, taille et plafond respectés.
+ * Le serveur choisit le chemin dans le dossier de la destination ; le stockage y ajoute un suffixe aléatoire.
+ */
+export async function authorizeUpload(db: Database, actor: Actor, input: { target: unknown; deliverableId?: unknown; name: unknown; size: unknown }): Promise<UploadGrant> {
+  assertStorageConfigured();
+  const name = cleanDisplayName(String(input.name ?? ""));
+  const contentType = contentTypeForName(name);
+  if (!name || !contentType) throw new FileRuleError(`« ${name || "Ce fichier"} » : type non accepté (${allowedTypesText}).`);
+  assertFileSize(Number(input.size));
+  const folder = await uploadFolder(db, actor, input.target, input.deliverableId);
 
   const remaining = STORAGE_QUOTA_BYTES - (await storageUsedBytes(db, actor.projectId));
   if (remaining < Number(input.size)) assertQuota(STORAGE_QUOTA_BYTES - remaining, Number(input.size));
-  return { pathname: deliverableFilePrefix(deliverableId) + storageFileName(name), contentType, maximumSizeInBytes: Math.min(MAX_FILE_BYTES, remaining) };
+  return { pathname: folder + storageFileName(name), contentType, maximumSizeInBytes: Math.min(MAX_FILE_BYTES, remaining) };
 }
 
 export type VerifiedFile = { pathname: string; name: string; contentType: string; sizeBytes: number };
 
 /** Lit la liste envoyée par le formulaire (JSON `[{ pathname, name }]`). */
-export function parseFileList(raw: unknown): { pathname: string; name: string }[] {
+export function parseFileList(raw: unknown, maxFiles = MAX_FILES_PER_SUBMISSION): { pathname: string; name: string }[] {
   const text = String(raw ?? "").trim();
   if (!text) return [];
   let value: unknown;
@@ -78,7 +93,7 @@ export function parseFileList(raw: unknown): { pathname: string; name: string }[
     throw new FileRuleError("Liste de fichiers illisible.");
   }
   if (!Array.isArray(value)) throw new FileRuleError("Liste de fichiers illisible.");
-  if (value.length > MAX_FILES_PER_SUBMISSION) throw new FileRuleError(`Au plus ${MAX_FILES_PER_SUBMISSION} fichiers par version.`);
+  if (value.length > maxFiles) throw new FileRuleError(maxFiles === 1 ? "Un seul fichier par document." : `Au plus ${maxFiles} fichiers par version.`);
   const files = value.map((item) => {
     const entry = (item ?? {}) as Record<string, unknown>;
     return { pathname: String(entry.pathname ?? ""), name: cleanDisplayName(String(entry.name ?? "")) };
@@ -88,15 +103,15 @@ export function parseFileList(raw: unknown): { pathname: string; name: string }[
 }
 
 /**
- * Vérifie dans le stockage chaque fichier annoncé : dossier du livrable, existence, taille et type réels.
- * Appelé hors transaction (appels réseau), avant l'enregistrement de la version.
+ * Vérifie dans le stockage chaque fichier annoncé : dossier attendu, existence, taille et type réels.
+ * Appelé hors transaction (appels réseau), avant l'enregistrement.
  */
-export async function verifyUploadedFiles(deliverableId: string, files: { pathname: string; name: string }[]): Promise<VerifiedFile[]> {
+export async function verifyUploadedFiles(folder: string, files: { pathname: string; name: string }[]): Promise<VerifiedFile[]> {
   if (!files.length) return [];
   assertStorageConfigured();
   return Promise.all(
     files.map(async ({ pathname, name }) => {
-      if (!isPathInDeliverable(pathname, deliverableId)) throw new FileRuleError("Un fichier n’appartient pas à ce livrable.");
+      if (!isPathInFolder(pathname, folder)) throw new FileRuleError("Un fichier n’a pas été envoyé pour cet emplacement.");
       const contentType = contentTypeForName(pathname);
       if (!contentType || !name || fileExtension(name) !== fileExtension(pathname)) throw new FileRuleError(`Type de fichier refusé : ${name || pathname}.`);
       const stored = await statStoredFile(pathname);
