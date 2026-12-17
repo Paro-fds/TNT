@@ -1,6 +1,6 @@
 /* Espace « Gestion de projet » (pages /gestion-projet) et énoncé de la Fiche projet. */
 
-.pm-page { display: grid; gap: 14px; }
+.pm-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .pm-hero { position: relative; display: flex; min-height: 165px; align-items: center; justify-content: space-between; gap: 20px; overflow: hidden; border: 1px solid #e8eeec; border-radius: 12px; background: linear-gradient(105deg, #fff 0%, #fff 58%, #f0f8f6 100%); padding: 21px 29px; }
 .pm-hero h1 { margin-top: 12px; font-size: clamp(27px, 2.8vw, 36px); }
 .pm-hero .welcome-description { max-width: 760px; margin-bottom: 0; font-size: 11px; }
@@ -258,6 +258,8 @@
 
 @media (max-width: 820px) {
   .pm-phase-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pm-section-nav { flex-wrap: nowrap; overflow-x: auto; }
+  .pm-section-nav a { flex: 0 0 auto; padding: 9px 10px; }
   .pm-roadmap, .pm-roadmap.pm-roadmap-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
   .pm-collect-list { grid-template-columns: 1fr; }
   .pm-statement-body, .pm-verdict { grid-template-columns: 1fr; }

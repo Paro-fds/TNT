@@ -51,6 +51,7 @@ Ne pas inventer de tâches, phases officielles, dates calendaires, courriels, é
 - Le tableau de bord est dans `src/app/page.tsx`, avec styles responsive dans `src/app/globals.css`.
 - Les cartes « Explorer le projet » du tableau de bord ouvrent directement leurs pages Planification, Tâches, Exigences, Livrables et Revues.
 - La navigation partagée et ses icônes `SignalMark`/`SidebarIcon` exportées sont dans `src/components/project-shell.tsx` ; le tableau de bord les importe directement.
+- Menu : entrées directes « Vue d’ensemble » et « Documents », sous-menus « Le projet » (Fiche projet, Gestion de projet, Équipe), « Organisation » (Planification, Tâches) et « Suivi » (Exigences, Livrables, Revues), en `<details>` dont un seul est ouvert à la fois ; celui de la page courante est déplié. Jusqu’à 820 px de large, la barre latérale devient un bandeau avec un bouton « Menu » (`src/components/sidebar-menu.tsx`).
 - `project-shell.tsx` exporte aussi `PageFooter`, pied de page commun à toutes les pages ; le shell utilise `<main>` pour le contenu seulement et tire ses avatars de `projectMembers`.
 - Sources uniques : les membres (nom, initiales, domaine long `domain` et court `shortDomain`) sont dans `team.ts` et réutilisés par `plan.ts` et les filtres ; les semaines de jalon viennent de `milestoneWeeks` (dérivé de `projectWeeks`) ; les exigences d’une semaine sont une liste typée `RequirementRef[]`, affichée via `formatRequirementRefs` de `requirements.ts`.
 - La légende de la frise du tableau de bord indique S1–S18 / S19–S24, sans libellés de phases.

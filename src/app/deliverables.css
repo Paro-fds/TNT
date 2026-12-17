@@ -121,7 +121,7 @@ a.metric-card:focus-visible { outline: 3px solid #8bd2c9; outline-offset: 2px; }
 .file-picker-remove { width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; color: #8a9a9b; font-size: 16px; line-height: 1; cursor: pointer; }
 .file-picker-remove:hover { background: #f0f4f3; color: var(--ink-strong); }
 
-.deliverable-files { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.deliverable-files { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
 .deliverable-files a { display: inline-flex; max-width: 100%; align-items: center; gap: 8px; border: 1px solid #e3ecea; border-radius: 7px; background: #f8fbfa; padding: 5px 9px; color: var(--ink-strong); font-size: 12px; text-decoration: none; }
 .deliverable-files a:hover { border-color: #8cc9c0; background: #f1f8f6; }
 .deliverable-file-type { border-radius: 4px; background: #eaf5f3; padding: 1px 5px; color: #25867c; font-size: 9.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }

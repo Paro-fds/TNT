@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { signOut } from "@/app/connexion/actions";
+import { SidebarMenu } from "@/components/sidebar-menu";
 import { projectMembers } from "@/entities/project/model/team";
 import { requireMember } from "@/server/auth/session";
 import { roleLabels } from "@/server/domain/permissions";
@@ -43,18 +44,50 @@ export function SidebarIcon({ kind }: { kind: string }) {
   );
 }
 
-const navigation = [
+type NavigationItem = { label: string; href: string; icon: string };
+type NavigationGroup = { group: string; icon: string; items: { label: string; href: string }[] };
+
+/** Entrées directes et sous-menus, dans l’ordre d’affichage. */
+const navigation: (NavigationItem | NavigationGroup)[] = [
   { label: "Vue d’ensemble", href: "/", icon: "overview" },
-  { label: "Fiche projet", href: "/projet", icon: "project" },
-  { label: "Gestion de projet", href: "/gestion-projet", icon: "phases" },
-  { label: "Équipe", href: "/equipe", icon: "team" },
-  { label: "Planification", href: "/planification", icon: "plan" },
-  { label: "Tâches", href: "/taches", icon: "tasks" },
-  { label: "Exigences", href: "/exigences", icon: "requirements" },
-  { label: "Livrables", href: "/livrables", icon: "deliverables" },
-  { label: "Revues", href: "/revues", icon: "reviews" },
+  {
+    group: "Le projet",
+    icon: "project",
+    items: [
+      { label: "Fiche projet", href: "/projet" },
+      { label: "Gestion de projet", href: "/gestion-projet" },
+      { label: "Équipe", href: "/equipe" },
+    ],
+  },
+  {
+    group: "Organisation",
+    icon: "plan",
+    items: [
+      { label: "Planification", href: "/planification" },
+      { label: "Tâches", href: "/taches" },
+    ],
+  },
+  {
+    group: "Suivi",
+    icon: "requirements",
+    items: [
+      { label: "Exigences", href: "/exigences" },
+      { label: "Livrables", href: "/livrables" },
+      { label: "Revues", href: "/revues" },
+    ],
+  },
   { label: "Documents", href: "/documents", icon: "documents" },
 ];
+
+function NavigationLink({ currentPage, href, icon, label }: { currentPage: string; href: string; icon?: string; label: string }) {
+  const active = currentPage === label;
+  return (
+    <Link aria-current={active ? "page" : undefined} className={`nav-link${icon ? "" : " nav-sublink"}${active ? " active" : ""}`} href={href}>
+      {icon ? <SidebarIcon kind={icon} /> : null}
+      <span>{label}</span>
+    </Link>
+  );
+}
 
 /** Cadre des pages du projet : exige une personne connectée, membre du projet, à chaque rendu. */
 export async function ProjectShell({ children, currentPage }: ProjectShellProps) {
@@ -67,27 +100,34 @@ export async function ProjectShell({ children, currentPage }: ProjectShellProps)
           <span className="brand-copy"><strong>Suivi PFE</strong><small>Génie électronique</small></span>
         </Link>
 
-        <div className="nav-caption">ESPACE PROJET</div>
-        <nav aria-label="Navigation principale" className="main-nav">
-          {navigation.map((item) => (
-            <Link
-              aria-current={currentPage === item.label ? "page" : undefined}
-              className={`nav-link${currentPage === item.label ? " active" : ""}`}
-              href={item.href}
-              key={item.label}
-            >
-              <SidebarIcon kind={item.icon} />
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </nav>
+        <SidebarMenu>
+          <div className="nav-caption">ESPACE PROJET</div>
+          <nav aria-label="Navigation principale" className="main-nav">
+            {navigation.map((entry) => {
+              if (!("group" in entry)) return <NavigationLink currentPage={currentPage} key={entry.label} {...entry} />;
+              const current = entry.items.some((item) => item.label === currentPage);
+              return (
+                <details className={`nav-group${current ? " is-current" : ""}`} key={entry.group} name="menu-projet" open={current}>
+                  <summary className="nav-link">
+                    <SidebarIcon kind={entry.icon} />
+                    <span>{entry.group}</span>
+                    <svg aria-hidden="true" className="nav-chevron" fill="none" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4" /></svg>
+                  </summary>
+                  <div className="nav-submenu">
+                    {entry.items.map((item) => <NavigationLink currentPage={currentPage} key={item.label} {...item} />)}
+                  </div>
+                </details>
+              );
+            })}
+          </nav>
 
-        <div className="sidebar-project">
-          <div className="sidebar-project-icon"><SignalMark /></div>
-          <p>Projet de migration TNT</p>
-          <span>Port-au-Prince · ATSC</span>
-        </div>
-        <div className="sidebar-bottom"><span className="status-dot" /><span>Espace du groupe</span></div>
+          <div className="sidebar-project">
+            <div className="sidebar-project-icon"><SignalMark /></div>
+            <p>Projet de migration TNT</p>
+            <span>Port-au-Prince · ATSC</span>
+          </div>
+          <div className="sidebar-bottom"><span className="status-dot" /><span>Espace du groupe</span></div>
+        </SidebarMenu>
       </aside>
 
       <main className="main-area">
